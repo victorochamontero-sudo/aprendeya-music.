@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="94.1-dev"><style>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="94.2-dev"><style>
 *{box-sizing:border-box}body{margin:0;background:#100f1c;color:#f7f5ff;font:16px system-ui}button,input,select{font:inherit}button{cursor:pointer;border:0;color:inherit;background:#302840;border-radius:14px;padding:12px}button:hover{background:#51416e}button:focus-visible,input:focus-visible{outline:3px solid #c6a5ff}header,main{max-width:1100px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center}header b{font-size:24px}em{color:#c6a5ff;font-style:normal}main{padding-bottom:220px}.hero{background:linear-gradient(115deg,#6235b5,#b63879);border-radius:26px;padding:28px;position:relative;overflow:hidden}.hero:after{content:'♫';position:absolute;right:20px;bottom:-45px;font-size:190px;opacity:.17;pointer-events:none}h1{font-size:clamp(28px,5vw,46px);margin:0}h2{font-size:21px}p{color:#d6cce8}input,select{background:#242033;color:white;border:1px solid #554768;border-radius:14px;padding:13px;min-width:0}input[type=search]{width:100%;margin:15px 0}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}.tile{text-align:left;min-height:95px;font-weight:bold;font-size:18px}.tile span{display:block;font-size:26px}.track{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #30283f}.track .info{flex:1;min-width:0;overflow-wrap:anywhere}.muted{color:#b9aecb;font-size:13px}.cover{background:linear-gradient(135deg,#7042b8,#df508e);border-radius:12px;width:48px;height:48px;display:grid;place-items:center;flex-shrink:0;font-size:24px}.player{position:fixed;bottom:0;left:0;right:0;background:#201a30;border-top:1px solid #51416e;padding:12px;z-index:2}.player>div{max-width:850px;margin:auto}.controls,nav,.line{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.controls button{padding:9px 15px}.primary{background:#bca0ff;color:#171025;font-weight:bold}.active{color:#ff85c0}audio{width:100%;height:36px;margin:8px 0}nav button{flex:1;font-size:13px;background:transparent}.hidden{display:none}#status{min-height:22px;color:#d5bfff}a{color:#d5bfff}dialog{background:#262035;color:white;border:1px solid #675383;border-radius:20px;max-width:90vw} @media(max-width:500px){header,main{padding:14px}main{padding-bottom:230px}.track button{padding:9px}.hero{padding:22px}.controls{gap:4px}}
 
 body{background:radial-gradient(ellipse at 80% 0,#292044 0,transparent 45%),#10101a;font-family:system-ui,sans-serif}header{padding:24px 28px}header b{letter-spacing:-1px}main{padding:0 28px 230px}.hero{min-height:260px;background:linear-gradient(110deg,#42256e 0%,#7337a2 48%,#d34f86 100%);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:35px;isolation:isolate}.hero:after{content:none}.hero>*:not(.heroart){z-index:1}.hero h1{max-width:65%;letter-spacing:-2px}.hero p{max-width:55%}.heroart{position:absolute;right:0;top:0;width:48%;height:100%;z-index:0;pointer-events:none}.hero small{letter-spacing:3px;font-weight:700;color:#e9cfff}.primary{background:#d9baff;color:#201333;border-radius:30px}.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tile{position:relative;overflow:hidden;min-height:112px;padding:16px;isolation:isolate;border:1px solid #ffffff15}.tile:after{content:attr(data-art);position:absolute;right:-4px;bottom:-25px;font-size:100px;opacity:.19;transform:rotate(-18deg);z-index:-1}.tile span{font-size:30px;margin-bottom:9px}.tile:hover{transform:translateY(-2px)}button{transition:transform .15s,background .15s}input[type=search]{border-radius:30px;background:#232333;padding:16px 22px;border:1px solid #ffffff16}.sectionlabel{font-size:12px;letter-spacing:2px;color:#bba8d9;font-weight:700;margin:22px 0 10px}.player{background:#181725ee;backdrop-filter:blur(18px);border-top:1px solid #ffffff20}.player>div{max-width:1050px}.controls .primary{min-width:60px}.track{background:#1c1b2a;border:1px solid #ffffff09;border-radius:15px;padding:12px;margin:8px 0}.track button{background:#302940}.track button:hover{background:#594478}#status:empty{display:none}.empty{padding:28px;border:1px dashed #514563;border-radius:18px;text-align:center}.empty b{display:block;font-size:20px;color:white}.genres{display:flex;gap:8px;overflow:auto;padding-bottom:5px}.genres button{white-space:nowrap;background:#28233a;border:1px solid #ffffff14;border-radius:30px}.genres button:hover{background:#63439a}nav button{color:#c9b9e7}nav button:hover{color:white}.cover{box-shadow:0 4px 15px #0003}.heroart svg{width:100%;height:100%}@media(max-width:600px){header{padding:16px}main{padding:0 14px 240px}.hero{min-height:220px;padding:20px}.hero h1{font-size:32px;max-width:72%}.hero p{font-size:14px;max-width:62%}.heroart{width:53%;right:-12px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{min-height:85px;font-size:15px;padding:11px}.tile span{font-size:23px;margin-bottom:3px}.track{padding:8px;gap:6px}.track button{padding:9px}.controls button{padding:9px 12px}}
@@ -719,6 +719,62 @@ function pv94RenameList(id,value,expectedOwner=syncUser,expectedEpoch=syncEpoch)
  }
  if(media.addEventListener)media.addEventListener('change',update);else if(media.addListener)media.addListener(update);
  update();
+})();
+</script>
+<style id="pv942Fullscreen">
+#pv942FullscreenButton{display:none}
+@media (orientation:landscape) and (max-height:650px) and (any-pointer:coarse){
+ body.video44 #pv942FullscreenButton:not([hidden]){display:block;background:#4d3978;color:#fff;border:1px solid #b9a2e64a}
+}
+/* Native fullscreen can change the available viewport dimensions. Keep the player sized
+   to the actual fullscreen area, without hiding or moving anything inside the YouTube iframe. */
+.player:fullscreen{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;background:#07070a}
+.player:-webkit-full-screen{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;background:#07070a}
+body.pv942FullScreen #pv942FullscreenButton:not([hidden]){display:block}
+</style>
+<script id="pv942FullscreenBehavior">
+(()=>{
+ const player=document.querySelector('.player'),panel=$('ytpanel'),bar=panel?.querySelector(':scope > .line'),body=document.body;
+ if(!player||!panel||!bar)return;
+ const button=document.createElement('button');button.id='pv942FullscreenButton';button.type='button';
+ button.textContent='⛶ Pantalla';button.title='Pantalla completa: ocultar la barra del navegador';button.setAttribute('aria-label',button.title);button.setAttribute('aria-pressed','false');bar.append(button);
+ const portrait=window.matchMedia('(orientation:portrait)');
+ const fullscreenElement=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+ const ours=()=>fullscreenElement()===player;
+ let pending=false,leaving=false;
+ const hint=()=>{$('videoStatus').textContent='Este navegador no permite ampliar toda la aplicación. Usa el botón de pantalla completa del propio video.'};
+ async function leave(){
+  if(!ours()||leaving)return;
+  const exit=document.exitFullscreen||document.webkitExitFullscreen;
+  if(typeof exit!=='function')return;
+  leaving=true;try{await exit.call(document)}catch{ $('videoStatus').textContent='Usa el botón Atrás o la opción de salir de pantalla completa del navegador.' }finally{leaving=false}
+ }
+ function sync(){
+  const active=ours();if(body.classList.contains('pv942FullScreen')!==active)body.classList.toggle('pv942FullScreen',active);
+  button.textContent=active?'↙ Salir pantalla':'⛶ Pantalla';
+  button.title=active?'Salir de pantalla completa':'Pantalla completa: ocultar la barra del navegador';
+  button.setAttribute('aria-label',button.title);button.setAttribute('aria-pressed',String(active));
+  if(active&&(panel.hidden||!body.classList.contains('video44')||portrait.matches))leave();
+ }
+ button.onclick=async()=>{
+  if(pending)return;
+  if(ours()){await leave();sync();return}
+  if(fullscreenElement())return; // Native YouTube fullscreen is controlled by its own UI.
+  if(panel.hidden||!body.classList.contains('video44'))return;
+  const request=player.requestFullscreen||player.webkitRequestFullscreen;
+  if(typeof request!=='function'||(document.fullscreenEnabled===false&&!player.webkitRequestFullscreen)){hint();return}
+  pending=true;
+  try{
+   // Calling directly within the click preserves the browser's transient user activation.
+   if(player.requestFullscreen)await player.requestFullscreen({navigationUI:'hide'});
+   else await player.webkitRequestFullscreen();
+  }catch{hint()}finally{pending=false;sync()}
+ };
+ document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);
+ document.addEventListener('webkitfullscreenerror',()=>{if(!ours()&&pending)hint()});
+ if(portrait.addEventListener)portrait.addEventListener('change',sync);else portrait.addListener?.(sync);
+ if(typeof MutationObserver==='function'){const listener=new MutationObserver(sync);listener.observe(body,{attributes:true,attributeFilter:['class']});listener.observe(panel,{attributes:true,attributeFilter:['hidden']})}
+ sync();
 })();
 </script>
 </body></html>
