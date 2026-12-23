@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="101-dev"><style>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="103-dev"><style>
 *{box-sizing:border-box}body{margin:0;background:#100f1c;color:#f7f5ff;font:16px system-ui}button,input,select{font:inherit}button{cursor:pointer;border:0;color:inherit;background:#302840;border-radius:14px;padding:12px}button:hover{background:#51416e}button:focus-visible,input:focus-visible{outline:3px solid #c6a5ff}header,main{max-width:1100px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center}header b{font-size:24px}em{color:#c6a5ff;font-style:normal}main{padding-bottom:220px}.hero{background:linear-gradient(115deg,#6235b5,#b63879);border-radius:26px;padding:28px;position:relative;overflow:hidden}.hero:after{content:'♫';position:absolute;right:20px;bottom:-45px;font-size:190px;opacity:.17;pointer-events:none}h1{font-size:clamp(28px,5vw,46px);margin:0}h2{font-size:21px}p{color:#d6cce8}input,select{background:#242033;color:white;border:1px solid #554768;border-radius:14px;padding:13px;min-width:0}input[type=search]{width:100%;margin:15px 0}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}.tile{text-align:left;min-height:95px;font-weight:bold;font-size:18px}.tile span{display:block;font-size:26px}.track{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #30283f}.track .info{flex:1;min-width:0;overflow-wrap:anywhere}.muted{color:#b9aecb;font-size:13px}.cover{background:linear-gradient(135deg,#7042b8,#df508e);border-radius:12px;width:48px;height:48px;display:grid;place-items:center;flex-shrink:0;font-size:24px}.player{position:fixed;bottom:0;left:0;right:0;background:#201a30;border-top:1px solid #51416e;padding:12px;z-index:2}.player>div{max-width:850px;margin:auto}.controls,nav,.line{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.controls button{padding:9px 15px}.primary{background:#bca0ff;color:#171025;font-weight:bold}.active{color:#ff85c0}audio{width:100%;height:36px;margin:8px 0}nav button{flex:1;font-size:13px;background:transparent}.hidden{display:none}#status{min-height:22px;color:#d5bfff}a{color:#d5bfff}dialog{background:#262035;color:white;border:1px solid #675383;border-radius:20px;max-width:90vw} @media(max-width:500px){header,main{padding:14px}main{padding-bottom:230px}.track button{padding:9px}.hero{padding:22px}.controls{gap:4px}}
 
 body{background:radial-gradient(ellipse at 80% 0,#292044 0,transparent 45%),#10101a;font-family:system-ui,sans-serif}header{padding:24px 28px}header b{letter-spacing:-1px}main{padding:0 28px 230px}.hero{min-height:260px;background:linear-gradient(110deg,#42256e 0%,#7337a2 48%,#d34f86 100%);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:35px;isolation:isolate}.hero:after{content:none}.hero>*:not(.heroart){z-index:1}.hero h1{max-width:65%;letter-spacing:-2px}.hero p{max-width:55%}.heroart{position:absolute;right:0;top:0;width:48%;height:100%;z-index:0;pointer-events:none}.hero small{letter-spacing:3px;font-weight:700;color:#e9cfff}.primary{background:#d9baff;color:#201333;border-radius:30px}.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tile{position:relative;overflow:hidden;min-height:112px;padding:16px;isolation:isolate;border:1px solid #ffffff15}.tile:after{content:attr(data-art);position:absolute;right:-4px;bottom:-25px;font-size:100px;opacity:.19;transform:rotate(-18deg);z-index:-1}.tile span{font-size:30px;margin-bottom:9px}.tile:hover{transform:translateY(-2px)}button{transition:transform .15s,background .15s}input[type=search]{border-radius:30px;background:#232333;padding:16px 22px;border:1px solid #ffffff16}.sectionlabel{font-size:12px;letter-spacing:2px;color:#bba8d9;font-weight:700;margin:22px 0 10px}.player{background:#181725ee;backdrop-filter:blur(18px);border-top:1px solid #ffffff20}.player>div{max-width:1050px}.controls .primary{min-width:60px}.track{background:#1c1b2a;border:1px solid #ffffff09;border-radius:15px;padding:12px;margin:8px 0}.track button{background:#302940}.track button:hover{background:#594478}#status:empty{display:none}.empty{padding:28px;border:1px dashed #514563;border-radius:18px;text-align:center}.empty b{display:block;font-size:20px;color:white}.genres{display:flex;gap:8px;overflow:auto;padding-bottom:5px}.genres button{white-space:nowrap;background:#28233a;border:1px solid #ffffff14;border-radius:30px}.genres button:hover{background:#63439a}nav button{color:#c9b9e7}nav button:hover{color:white}.cover{box-shadow:0 4px 15px #0003}.heroart svg{width:100%;height:100%}@media(max-width:600px){header{padding:16px}main{padding:0 14px 240px}.hero{min-height:220px;padding:20px}.hero h1{font-size:32px;max-width:72%}.hero p{font-size:14px;max-width:62%}.heroart{width:53%;right:-12px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{min-height:85px;font-size:15px;padding:11px}.tile span{font-size:23px;margin-bottom:3px}.track{padding:8px;gap:6px}.track button{padding:9px}.controls button{padding:9px 12px}}
@@ -372,7 +372,7 @@ function skipUnavailable401(t,token,code){
  videoPlaying=false;syncPlay();
  $('videoStatus').textContent='No se pudo reproducir este video (código '+code+'). Puedes reintentar o elegir Siguiente.';
  msg('Video no disponible. La cola se conserva.');
- const retry=document.createElement('button');retry.textContent='Reintentar';retry.onclick=()=>{if(token!==videoToken)return;const items=[...queue];closeVideo();play(t,items)};$('videoStatus').append(' ',retry);
+ const retry=document.createElement('button');retry.textContent='Reintentar';retry.onclick=()=>{if(token!==videoToken||current!==t.id)return;const items=[...queue];closeVideo();play(t,items)};$('videoStatus').append(' ',retry);
 }
 // V92: let the official, visible YouTube player advance its own video playlist.
 let pv92Session=null;
@@ -439,7 +439,7 @@ function pv92Load(s,plan,position,autoplay){
  s.player.setLoop(plan.loop);
 }
 function pv92Reconcile(){
- const s=pv92Session;if(!s?.ready||s.token!==videoToken||s.failed)return;
+ const s=pv92Session;if(!s?.ready||s.token!==videoToken||s.failed||s.pv102Selecting)return;
  const t=queue.find(x=>x.id===current);if(!t||!t.video)return;
  const plan=pv92Plan(t,queue);
  try{
@@ -449,23 +449,63 @@ function pv92Reconcile(){
   s.autoplay=autoplay;pv92Load(s,plan,position,autoplay);
  }catch(e){$('videoStatus').textContent='No se pudo aplicar el cambio de cola. Selecciona una canción para continuar.'}
 }
+// V102: reuse the normal, visible YouTube IFrame player for explicit track changes.
+// No ad controls or ad detection; YouTube owns all playback and advertising.
+function pv102Queue(t,items){
+ const group=[...(Array.isArray(items)?items:[])];if(!group.some(x=>x.id===t.id))group.push(t);return group;
+}
+function pv102Reuse(t,items){
+ const s=pv92Session;
+ if(!s||s.token!==videoToken||$('ytpanel').hidden||!current?.startsWith('yt:'))return false;
+ if(!s.ready&&s.failed||s.ready&&(!s.player||s.player!==videoPlayer))return false;
+ const group=pv102Queue(t,items),plan=pv92Plan(t,group);
+ if(plan.index<0)return false;
+ const previous=s.plan,p=s.player;
+ let same=false;
+ if(s.ready&&pv92SamePlan(previous,plan)&&typeof p.playVideoAt==='function'){
+  try{
+   const actual=p.getPlaylist();
+   same=Array.isArray(actual)&&actual.length===plan.ids.length&&actual.every((id,i)=>id===plan.ids[i]);
+  }catch{}
+ }
+ pv944CancelEnd(s);
+ s.pv102Selecting=true;s.pv102Target=t.id;
+ s.requested=t;s.started=false;s.lastStarted=null;s.ended=false;s.failed=false;s.loading=true;s.autoplay=true;
+ queue=group;pv92Show(t);videoPlaying=false;
+ $('videoStatus').textContent='Cargando '+t.title+'…';
+ try{
+  // If the API hasn't initialized yet, onReady will load the latest requested song.
+  if(s.ready){
+   if(same){
+    s.plan=plan;p.setLoop(plan.loop);p.playVideoAt(plan.index);
+   }else pv92Load(s,plan,0,true);
+  }
+  refreshQueue();syncPlay();return true;
+ }catch{
+  // Explicit user selection may recover a broken API instance via normal reinitialization.
+  return false;
+ }finally{s.pv102Selecting=false}
+}
 async function playVideo(t,a){
  if(current===t.id){toggle();return}
- audio.pause();const expanded51=document.body.classList.contains('video44');closeVideo();
+ audio.pause();if(pv102Reuse(t,a))return;const expanded51=document.body.classList.contains('video44');closeVideo();
  const token=videoToken,s={token,ready:false,plan:null,started:false,ended:false,failed:false,lastStarted:null,loading:true,autoplay:true,requested:t};pv92Session=s;
- queue=[...a];if(!queue.some(x=>x.id===t.id))queue.push(t);pv92Show(t);refreshQueue();$('ytpanel').hidden=false;if(expanded51)expand44(true);$('ytframe').replaceChildren();
+ queue=pv102Queue(t,a);pv92Show(t);refreshQueue();$('ytpanel').hidden=false;if(expanded51)expand44(true);$('ytframe').replaceChildren();
  const host=document.createElement('div');$('ytframe').append(host);$('videoStatus').textContent='Cargando video…';
  const alive=()=>pv92Session===s&&token===videoToken;
  try{
   await loadYT();if(!alive())return;
   videoPlayer=new YT.Player(host,{playerVars:{playsinline:1,controls:1,origin:location.origin},events:{
-   onReady:e=>{if(!alive())return;s.player=e.target;s.ready=true;try{e.target.setVolume(Number($('volume17').value));pv92Load(s,pv92Plan(t,queue),0,true)}catch{skipUnavailable401(t,token,'conexión')}},
+   onReady:e=>{if(!alive())return;s.player=e.target;s.ready=true;try{e.target.setVolume(Number($('volume17').value));pv92Load(s,pv92Plan(s.requested,queue),0,true)}catch{skipUnavailable401(s.requested||t,token,'conexión')}},
    onAutoplayBlocked:()=>{if(!alive())return;pv944CancelEnd(s);s.ended=true;s.loading=false;s.autoplay=false;videoPlaying=false;syncPlay();$('videoStatus').textContent='El navegador bloqueó el inicio automático. Pulsa Escuchar para continuar.'},
    onStateChange:e=>{
     if(!alive()||!s.ready)return;
     const player=e.target,status=e.data,track=pv92Track(s,player);
+    // A queued event from the old playlist index must not replace the latest selection.
+    if(s.pv102Target&&track&&track.id!==s.pv102Target)return;
     if(status===1){
      pv944CancelEnd(s);if(!track)return;
+     s.pv102Target=null;
      if(!vm36Allowed()){vm36Refresh();return}
      const recovered=pv97LearnTrack(track,player);if(current!==track.id||recovered){pv92Show(track);refreshQueue()}
      s.started=true;s.ended=false;s.failed=false;s.loading=false;videoPlaying=true;syncPlay();
@@ -482,14 +522,16 @@ async function playVideo(t,a){
    },
    onError:e=>{
     if(!alive())return;
-    const track=pv92Track(s,e.target)||(!s.started?s.requested:null);
+    const reported=pv92Track(s,e.target);
+    if(s.pv102Target&&reported&&reported.id!==s.pv102Target)return;
+    const track=reported||(!s.started?s.requested:null);s.pv102Target=null;
     pv944CancelEnd(s);s.failed=true;s.loading=false;s.autoplay=false;
     if(!track){videoPlaying=false;syncPlay();$('videoStatus').textContent='Video no disponible. Selecciona otra canción de la cola.';return}
     if(current!==track.id){pv92Show(track);refreshQueue()}
     skipUnavailable401(track,token,e.data);
    }
   }});
- }catch(e){if(alive())skipUnavailable401(t,token,'conexión')}
+ }catch(e){if(alive()){s.failed=true;s.loading=false;skipUnavailable401(s.requested||t,token,'conexión')}}
 }
 function setVolume17(){let v=Number($('volume17').value);audio.volume=v/100;try{videoPlayer?.setVolume(v)}catch(e){}}
 function refreshQueue(){let el=$('queue17');el.replaceChildren();if(!queue.length){el.textContent='Sin canciones en cola';return}queue.forEach((t,i)=>{let b=document.createElement('button');b.style.cssText='display:block;width:100%;text-align:left;margin:3px 0';b.textContent=(t.id===current?'▶ ':'')+(i+1)+'. '+t.title;b.onclick=()=>selectVideo51(t,queue);el.append(b)})}
@@ -2203,6 +2245,69 @@ body.pv100HomeReset{overflow-anchor:none}
  }
  const priorRefresh=refreshQueue;refreshQueue=function(...args){const result=priorRefresh.apply(this,args);queueCaption();return result};
  queueCaption();
+})();
+</script>
+<style id="pv103PinnedQueue">
+/* Keep the original accessible details/summary control visible within its own scroll area. */
+.player #queuePanel30[open]>summary{
+ position:sticky;top:0;z-index:4;margin:0;
+ background:#6334a7;color:#f5edff;
+ box-shadow:0 4px 0 #17141f;
+}
+.player #queuePanel30[open] .controls{
+ position:relative;top:auto;z-index:2;
+ background:#201a30;
+}
+/* On very short screens keep the close control pinned, but let the other
+   controls scroll so at least one song remains reachable. */
+.player #queuePanel30[open].pv103PinControls .controls{
+ position:sticky;top:var(--pv103-summary-height,44px);z-index:3;
+}
+#queuePanel30[open]{scroll-padding-top:var(--pv103-header-clearance,44px)}
+/* The notebook and mobile landscape use the right rail as the scroll container.
+   Do not create an extra nested scrollbar or move anything over the video. */
+@media (min-width:768px) and (hover:hover) and (pointer:fine),
+       (orientation:landscape) and (max-height:650px) and (any-pointer:coarse){
+ body.video44 #more{
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  scroll-padding-top:var(--pv103-header-clearance,44px)
+ }
+ body.video44 #queuePanel30[open]{max-height:none;overflow:visible}
+ body.video44 #queuePanel30[open] #queue17{max-height:none;overflow:visible}
+}
+</style>
+<script id="pv103QueueBehavior">
+(()=>{
+ const panel=$('queuePanel30'),rail=$('more'),summary=panel?.querySelector('summary'),controls=panel?.querySelector('.controls');
+ if(!panel||!rail||!summary||!controls)return;
+ const side=window.matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine), (orientation:landscape) and (max-height:650px) and (any-pointer:coarse)');
+ let frame=0,previousHeight=-1,previousClearance=-1;
+ function measure(){
+  frame=0;
+  if(!panel.open||panel.hidden){panel.classList.remove('pv103PinControls');return}
+  const h=Math.ceil(summary.getBoundingClientRect().height);
+  const c=Math.ceil(controls.getBoundingClientRect().height);
+  if(!h)return;
+  const sidebar=side.matches&&document.body.classList.contains('video44');
+  const available=(sidebar?rail:panel).clientHeight;
+  const pin=available>=h+c+52;
+  panel.classList.toggle('pv103PinControls',pin);
+  const clearance=h+(pin?c:0)+4;
+  if(previousHeight!==h){previousHeight=h;rail.style.setProperty('--pv103-summary-height',h+'px')}
+  if(previousClearance!==clearance){previousClearance=clearance;rail.style.setProperty('--pv103-header-clearance',clearance+'px')}
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(measure)}
+ if(typeof ResizeObserver==='function'){
+  const ro=new ResizeObserver(schedule);
+  [rail,panel,summary,controls].forEach(el=>ro.observe(el));
+ }
+ panel.addEventListener('toggle',schedule);
+ window.addEventListener('resize',schedule,{passive:true});
+ document.addEventListener('fullscreenchange',schedule);
+ document.addEventListener('webkitfullscreenchange',schedule);
+ if(side.addEventListener)side.addEventListener('change',schedule);
+ else side.addListener?.(schedule);
+ schedule();
 })();
 </script>
 </body></html>
