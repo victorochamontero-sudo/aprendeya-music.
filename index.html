@@ -1,4 +1,4 @@
-<!doctype html><html lang="es" class="pv106Boot pv106NoMotion"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="106-dev">
+<!doctype html><html lang="es" class="pv106Boot pv106NoMotion"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="107-dev">
 
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" as="script">
 <script id="pv106BootGuard">
@@ -1115,7 +1115,7 @@ function pv104Watch(s){
   s.pv104Timer=null;
   if(pv92Session!==s||s.token!==videoToken||current!==id||s.failed||!s.loading)return;
   s.pv104Slow=true;
-  $('videoStatus').textContent='El video tarda en iniciar. Si aparece ▶ en el video, tócalo; también puedes reintentar.';
+  $('videoStatus').textContent=pv92Track(s,s.player)?.id===id?'El video tarda en iniciar. Si aparece ▶ en el video, tócalo; también puedes reintentar.':'El video seleccionado todavía no inició. Pulsa Escuchar o Reintentar.';
   pv104Actions(s.requested,s.token);
  },25000)
 }
@@ -1166,7 +1166,7 @@ function pv106ResumeGesture(){
  try{
   // Both methods run synchronously inside the user's own click.
   // Never replay a different video whose identity is stale or unknown.
-  if(actual?.id===current)player.playVideo();
+  if(actual?.id===current&&status!==0)player.playVideo();
   else{const plan=pv92Plan(t,queue);if(plan.index<0)throw Error('Cola inválida');pv92Load(s,plan,0,true)}
  }catch{s.pv104Technical=true;pv104Fail(s,t,'conexión')}
  return true;
@@ -1182,12 +1182,24 @@ function pv104Fail(s,t,code){
  pv944CancelEnd(s);pv104StopWatch(s);s.failed=true;s.loading=false;s.autoplay=false;s.pv102Target=null;
  if(t&&current===t.id)skipUnavailable401(t,s.token,code);
 }
+// V107: on touch-first devices maintain the app's queue and load one video
+// at a time in the same official visible iframe. Desktop keeps native playlists.
+function pv107Mobile(){
+ try{return !!window.matchMedia?.('(hover: none) and (pointer: coarse)')?.matches||navigator.userAgentData?.mobile===true||(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'')&&navigator.maxTouchPoints>0)}catch{return false}
+}
+function pv107VideoId(player){
+ try{const url=new URL(player.getVideoUrl());const id=url.searchParams.get('v')||(url.hostname==='youtu.be'?url.pathname.slice(1):url.pathname.match(/^\/(?:embed|shorts|live)\/([-_A-Za-z0-9]{11})(?:\/|$)/)?.[1]);return /^[-_A-Za-z0-9]{11}$/.test(id||'')?id:null}catch{return null}
+}
+function pv107PendingLabel(){
+ return current?.startsWith('yt:')&&pv92Session?.lastStarted!==current?'Seleccionada · pendiente':'Canción actual';
+}
 function pv92Plan(t,items){
  const valid=x=>x&&/^[-_A-Za-z0-9]{11}$/.test(x.video||'');
  const all=items.length>0&&items.every(valid)&&new Set(items.map(x=>x.video)).size===items.length&&items.some(x=>x.id===t.id);
- const native=all&&!repeatOne;
+ const direct=!!pv92Session?.pv107Direct&&valid(t);
+ const native=all&&!repeatOne&&!direct;
  const group=native?items.slice():[t];
- return {group,ids:group.map(x=>x.video),index:group.findIndex(x=>x.id===t.id),loop:repeatOne||(native&&repeatList),native};
+ return {group,ids:group.map(x=>x.video),index:group.findIndex(x=>x.id===t.id),loop:repeatOne||((native||(direct&&items.length===1))&&repeatList),native,direct};
 }
 function pv944CancelEnd(s){if(s.endTimer!=null){clearTimeout(s.endTimer);s.endTimer=null}}
 function pv944Next(s,endedId,playlist){
@@ -1217,7 +1229,11 @@ function pv944ScheduleEnd(s,player){
    if(!next){s.ended=true;if(!plan.loop)$('videoStatus').textContent='Fin de la cola de reproducción.';return}
    s.ended=true;
    // playVideoAt uses the existing playlist and player. Do not recreate the iframe.
-   if(next.rebuild&&next.index>=0){
+   if(plan.direct){
+    // A single-video repeat is initiated only after the player's confirmed END.
+    pv104Transition(s,next.track);
+    pv92Load(s,plan,0,true);
+   }else if(next.rebuild&&next.index>=0){
     pv104Transition(s,next.track);
     player.loadPlaylist(plan.ids,next.index,0);player.setLoop(plan.loop);
    }else if(typeof player.playVideoAt==='function'){
@@ -1228,12 +1244,16 @@ function pv944ScheduleEnd(s,player){
   }catch{s.pv104Technical=true;pv104Fail(s,queue.find(t=>t.id===current),'conexión')}
  },2000);
 }
-function pv92SamePlan(a,b){return !!a&&a.native===b.native&&a.ids.length===b.ids.length&&a.ids.every((id,i)=>id===b.ids[i])}
+function pv92SamePlan(a,b){return !!a&&a.native===b.native&&a.direct===b.direct&&a.ids.length===b.ids.length&&a.ids.every((id,i)=>id===b.ids[i])}
 function pv92Track(s,player){
  if(!s.plan)return null;
+ // The actual video URL takes precedence over a playlist index, which can
+ // advance before the iframe has changed. Never confirm the wrong track.
+ const actual=pv107VideoId(player);
+ if(actual)return s.plan.group.find(t=>t.video===actual)||null;
+ if(s.plan.direct)return null; // Direct mode requires verification by video ID.
  try{const ids=player.getPlaylist(),i=player.getPlaylistIndex();if(Array.isArray(ids)&&Number.isInteger(i)&&i>=0&&i<ids.length&&ids.every(id=>s.plan.ids.includes(id))){const track=s.plan.group.find(t=>t.video===ids[i]);if(track)return track}}catch{}
- // Public API URL is a second source of identity, never guess a track from its title.
- try{const url=new URL(player.getVideoUrl());const id=url.searchParams.get('v')||(url.hostname==='youtu.be'?url.pathname.slice(1):url.pathname.match(/^\/(?:embed|shorts|live)\/([-_A-Za-z0-9]{11})(?:\/|$)/)?.[1]);return s.plan.group.find(t=>t.video===id)||null}catch{return null}
+ return null;
 }
 function pv92Show(t){
  current=t.id;$('now').textContent=t.title+(t.preview?' · Muestra':'');showArt(t);$('heart').textContent=state.fav.includes(current)?'♥':'♡';
@@ -1242,6 +1262,13 @@ function pv92Load(s,plan,position,autoplay){
  pv944CancelEnd(s);s.plan=plan;s.ended=false;s.started=false;s.failed=false;s.loading=true;s.autoplay=autoplay;s.requested=plan.group[plan.index];s.pv105Paused=!autoplay;s.pv105Blocked=false;
  if(autoplay)pv104Watch(s);else{pv104StopWatch(s);s.loading=false}
  // Updating the queue must not resume a song the user paused.
+ if(plan.direct){
+  const method=autoplay?'loadVideoById':'cueVideoById';
+  if(typeof s.player[method]==='function'){
+   s.player[method]({videoId:plan.ids[plan.index],startSeconds:position});return;
+  }
+  // Compatibility with an older player API: use its single-item playlist.
+ }
  if(autoplay)s.player.loadPlaylist(plan.ids,plan.index,position);else s.player.cuePlaylist(plan.ids,plan.index,position);
  s.player.setLoop(plan.loop);
 }
@@ -1250,7 +1277,7 @@ function pv92Reconcile(){
  const t=queue.find(x=>x.id===current);if(!t||!t.video)return;
  const plan=pv92Plan(t,queue);
  try{
-  if(pv92SamePlan(s.plan,plan)){if(s.plan.loop!==plan.loop){s.player.setLoop(plan.loop);s.plan.loop=plan.loop}return}
+  if(pv92SamePlan(s.plan,plan)){if(s.plan.loop!==plan.loop){if(!plan.direct)s.player.setLoop(plan.loop);s.plan.loop=plan.loop}return}
   const position=Math.max(0,Number(s.player.getCurrentTime())||0),status=s.player.getPlayerState();
   const autoplay=status===1||status===3||s.loading&&s.autoplay;
   s.autoplay=autoplay;pv92Load(s,plan,position,autoplay);
@@ -1269,7 +1296,7 @@ function pv102Reuse(t,items){
  if(plan.index<0)return false;
  const previous=s.plan,p=s.player;
  let same=false;
- if(s.ready&&pv92SamePlan(previous,plan)&&typeof p.playVideoAt==='function'){
+ if(s.ready&&!plan.direct&&pv92SamePlan(previous,plan)&&typeof p.playVideoAt==='function'){
   try{
    const actual=p.getPlaylist();
    same=Array.isArray(actual)&&actual.length===plan.ids.length&&actual.every((id,i)=>id===plan.ids[i]);
@@ -1331,17 +1358,19 @@ function pv105CheckEnd(){
 }
 function pv105State(s,player,status){
     if(pv92Session!==s||s.token!==videoToken||!s.ready||s.player!==player)return;
-    const track=pv92Track(s,player);const token=s.token;
+    const track=pv92Track(s,player),actualId=pv107VideoId(player);const token=s.token;
     // A queued event from the old playlist index must not replace the latest selection.
-    if(s.pv102Target&&track&&track.id!==s.pv102Target)return;
+    if(s.pv102Target&&(track&&track.id!==s.pv102Target||actualId&&actualId!==s.requested?.video))return;
     if(status===1){
      pv944CancelEnd(s);if(!track)return;
      pv104StopWatch(s);s.pv104Technical=false;s.pv102Target=null;s.pv105Paused=false;s.pv105Blocked=false;
      if(!vm36Allowed()){vm36Refresh();return}
-     const recovered=pv97LearnTrack(track,player);if(current!==track.id||recovered){pv92Show(track);refreshQueue()}
+     const recovered=pv97LearnTrack(track,player),needsQueue=current!==track.id||recovered||!s.started||s.loading||s.lastStarted!==track.id;
+     if(current!==track.id||recovered)pv92Show(track);
      s.started=true;s.ended=false;s.failed=false;s.loading=false;videoPlaying=true;syncPlay();
      window.vmStoryStart?.(track,token);
      if(s.lastStarted!==track.id){s.lastStarted=track.id;window.vm37Event?.('started');recordHistory(track.id)}
+     if(needsQueue)refreshQueue();
      const duration=Number(player.getDuration());$('videoStatus').textContent=duration>0?'Duración: '+Math.floor(duration/60)+':'+String(Math.floor(duration%60)).padStart(2,'0'):'';
     }else{
      videoPlaying=false;syncPlay();
@@ -1358,7 +1387,7 @@ function pv105State(s,player,status){
 async function playVideo(t,a,force=false){
  if(current===t.id&&!force){toggle();return}
  audio.pause();if(!force&&pv102Reuse(t,a))return;const expanded51=document.body.classList.contains('video44');closeVideo();
- const token=videoToken,s={token,ready:false,plan:null,started:false,ended:false,failed:false,lastStarted:null,loading:true,autoplay:true,requested:t,pv102Target:t.id};pv92Session=s;
+ const token=videoToken,s={token,ready:false,plan:null,started:false,ended:false,failed:false,lastStarted:null,loading:true,autoplay:true,requested:t,pv102Target:t.id,pv107Direct:pv107Mobile()};pv92Session=s;
  queue=pv102Queue(t,a);pv92Show(t);refreshQueue();$('ytpanel').hidden=false;if(expanded51)expand44(true);$('ytframe').replaceChildren();
  const host=document.createElement('div');$('ytframe').append(host);$('videoStatus').textContent='Cargando video…';
  const alive=()=>pv92Session===s&&token===videoToken;
@@ -1367,12 +1396,12 @@ async function playVideo(t,a,force=false){
   await loadYT();if(!alive())return;
   videoPlayer=new YT.Player(host,{playerVars:{playsinline:1,controls:1,origin:location.origin},events:{
    onReady:e=>{if(!alive())return;s.player=e.target;s.ready=true;try{e.target.setVolume(Number($('volume17').value))}catch{}try{pv92Load(s,pv92Plan(s.requested,queue),0,true)}catch{s.pv104Technical=true;pv104Fail(s,s.requested||t,'conexión')}},
-   onAutoplayBlocked:()=>{if(!alive())return;s.pv105Blocked=true;pv944CancelEnd(s);pv104StopWatch(s);s.ended=true;s.loading=false;s.autoplay=false;videoPlaying=false;syncPlay();$('videoStatus').textContent='Pulsa Escuchar o el botón ▶ del video para iniciar. El navegador requiere tu toque.'},
+   onAutoplayBlocked:()=>{if(!alive())return;s.pv105Blocked=true;pv944CancelEnd(s);pv104StopWatch(s);s.ended=true;s.loading=false;s.autoplay=false;videoPlaying=false;syncPlay();const actual=pv92Track(s,s.player);$('videoStatus').textContent=actual?.id===current?'Pulsa Escuchar o el botón ▶ del video para iniciar. El navegador requiere tu toque.':'Pulsa Escuchar para iniciar la canción seleccionada. El navegador requiere tu toque.'},
    onStateChange:e=>{if(alive())pv105State(s,e.target,e.data)},
    onError:e=>{
     if(!alive())return;
-    const reported=pv92Track(s,e.target);
-    if(s.pv102Target&&reported&&reported.id!==s.pv102Target)return;
+    const reported=pv92Track(s,e.target),actualId=pv107VideoId(e.target);
+    if(s.pv102Target&&(reported&&reported.id!==s.pv102Target||actualId&&actualId!==s.requested?.video))return;
     const track=reported||(!s.started?s.requested:null);s.pv102Target=null;
     pv944CancelEnd(s);pv104StopWatch(s);s.failed=true;s.loading=false;s.autoplay=false;
     s.pv104Technical=![100,101,150].includes(Number(e.data));
@@ -1427,7 +1456,7 @@ render=function(){baseRender();if(['fav','local','history','home'].includes(view
 row=function(t,r,a){baseRow(t,r,a);let d=r.lastElementChild;let b=d.querySelector('.menu');let old=b.onclick;b.onclick=()=>{old();let context=view, dismiss=$('optDismiss');dismiss.hidden=!['search','history','home','fav'].includes(context);dismiss.textContent=context==='fav'?'× Eliminar de favoritos':context==='search'?'× Quitar de esta búsqueda':'× Eliminar del historial';dismiss.onclick=()=>{ $('options').close();if(context==='fav'){removeFavorite(t.id)}else if(context==='search'){let i=a.findIndex(x=>x.id===t.id);if(i>=0)a.splice(i,1);d.remove();pv93Dismiss($('q').value,t.id);msg('Canción retirada de esta búsqueda')}else{state.history=state.history.filter(id=>id!==t.id);save();render();msg('Canción eliminada del historial')}};$('optQueue').onclick=()=>{$('options').close();enqueue([t])};$('optFirst').onclick=()=>{$('options').close();enqueue([t],true)};$('optExport').hidden=!t.blob;$('optExport').onclick=()=>{let u=URL.createObjectURL(t.blob),link=document.createElement('a');link.href=u;link.download=t.blob.name||t.title+(t.blob.type.startsWith('video')?'.mp4':'.mp3');link.click();setTimeout(()=>URL.revokeObjectURL(u),30000)};$('optDelete').hidden=!t.blob;$('optDelete').onclick=()=>{if(!confirm('¿Eliminar archivo de la biblioteca?'))return;$('options').close();if(current===t.id){audio.pause();lv.pause();current=null;lv.hidden=true;$('now').textContent='Elige una canción'}let tr=db.transaction('tracks','readwrite');tr.objectStore('tracks').delete(t.id);tr.oncomplete=()=>{queue=queue.filter(x=>x.id!==t.id);state.fav=state.fav.filter(x=>x!==t.id);state.history=state.history.filter(x=>x!==t.id);state.lists.forEach(l=>l.ids=l.ids.filter(x=>x!==t.id));save();refreshQueue();load()}}};if(['fav','local'].includes(view)||view.startsWith('list:')){let ids=view==='fav'?state.fav:view==='local'?(state.localOrder=localIds()):state.lists.find(l=>l.id===view.slice(5)).ids;for(let n of [-1,1]){let x=document.createElement('button');x.textContent=n<0?'↑':'↓';x.title=n<0?'Subir canción':'Bajar canción';x.setAttribute('aria-label',x.title);x.disabled=a.findIndex(v=>v.id===t.id)+n<0||a.findIndex(v=>v.id===t.id)+n>=a.length;x.onclick=()=>{let k=a.findIndex(v=>v.id===t.id),other=a[k+n];if(!other)return;let i=ids.indexOf(t.id),j=ids.indexOf(other.id);if(i>=0&&j>=0){[ids[i],ids[j]]=[ids[j],ids[i]];save();render()}};d.append(x)}}};
 play=function(t,a){if(current===t.id){toggle();return}lv.pause();lv.hidden=true;lv.removeAttribute('src');lv.load();if(t.blob&&(t.blob.type.startsWith('video')||/\.mp4$/i.test(t.blob.name||''))){audio.pause();closeVideo();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(t.blob);current=t.id;queue=[...a];lv.src=url;lv.hidden=false;lv.loop=repeatOne;lv.volume=Number($('volume17').value)/100;$('now').textContent=t.title;showArt(t);$('heart').textContent=state.fav.includes(current)?'♥':'♡';refreshQueue();lv.play().catch(()=>msg('No se pudo reproducir el MP4'));return}basePlay(t,[...a]);refreshQueue()};
 toggle=function(){if(!lv.hidden){if(lv.paused)lv.play().catch(()=>msg('Video no disponible'));else lv.pause();return}if(!current&&queue.length){play(queue[0],queue);return}if(pv105ContinueEnded()||pv106ResumeGesture()||pv104RecoverCurrent())return;baseToggle()};syncPlay=function(){baseSync();if(!lv.hidden)$('playbtn').textContent=lv.paused?'▶ Escuchar':'⏸ Pausa'};lv.onplay=()=>{syncPlay();recordHistory(current)};lv.onpause=syncPlay;lv.onended=()=>advanceAuto();
-refreshQueue=function(){let el=$('queue17');el.replaceChildren();persistQueue();$('shuffle').classList.toggle('active',shuffling);$('ordered30').classList.toggle('active',!shuffling&&!repeatOne);$('repeat').classList.toggle('active',repeatOne||repeatList);$('repeat').textContent=repeatOne?'↻ Canción':repeatList?'↻ Lista':'↻ Sin repetir';queue.forEach((t,i)=>{let d=document.createElement('div');d.className='qrow';const active=t.id===current;d.classList.toggle('qactive441',active);let b=document.createElement('button');b.className='qt';b.textContent=(active?'▶ ':'')+(i+1)+'. '+t.title;if(active){b.setAttribute('aria-current','true');let label=document.createElement('span');label.className='qlabel441';label.textContent='Canción actual';b.append(label)}b.onclick=()=>selectVideo51(t,queue);d.append(b);for(let n of [-1,1,0]){let x=document.createElement('button');x.textContent=n===-1?'↑':n===1?'↓':'×';x.disabled=n===0?t.id===current:i+n<0||i+n>=queue.length;
+refreshQueue=function(){let el=$('queue17');el.replaceChildren();persistQueue();$('shuffle').classList.toggle('active',shuffling);$('ordered30').classList.toggle('active',!shuffling&&!repeatOne);$('repeat').classList.toggle('active',repeatOne||repeatList);$('repeat').textContent=repeatOne?'↻ Canción':repeatList?'↻ Lista':'↻ Sin repetir';queue.forEach((t,i)=>{let d=document.createElement('div');d.className='qrow';const active=t.id===current;d.classList.toggle('qactive441',active);let b=document.createElement('button');b.className='qt';b.textContent=(active?'▶ ':'')+(i+1)+'. '+t.title;if(active){b.setAttribute('aria-current','true');let label=document.createElement('span');label.className='qlabel441';label.textContent=pv107PendingLabel();b.append(label)}b.onclick=()=>selectVideo51(t,queue);d.append(b);for(let n of [-1,1,0]){let x=document.createElement('button');x.textContent=n===-1?'↑':n===1?'↓':'×';x.disabled=n===0?t.id===current:i+n<0||i+n>=queue.length;
  x.title=n===0?'Quitar canción de la cola':n===-1?'Subir canción':'Bajar canción';x.setAttribute('aria-label',x.title);
  x.onclick=()=>{if(n===0){pv99QueueRemove(t);return}const j=queue.findIndex(a=>a.id===t.id);if(j<0||j+n<0||j+n>=queue.length)return;[queue[j],queue[j+n]]=[queue[j+n],queue[j]];refreshQueue()};d.append(x)}el.append(d)});if(!queue.length)el.textContent='Sin canciones en cola';pv92Reconcile()};
 step=function(n){let i=queue.findIndex(t=>t.id===current),j=i+n;if(j>=0&&j<queue.length)play(queue[j],queue);else if(repeatList&&queue.length){let t=queue[(j+queue.length)%queue.length];if(t.id===current){if(!lv.hidden){lv.currentTime=0;lv.play()}else if(current.startsWith('yt:')){videoPlayer?.seekTo(0,true);videoPlayer?.playVideo()}else{audio.currentTime=0;audio.play()}}else play(t,queue)}};advanceAuto=function(endedId=current){if(!queue.length||!endedId||endedId!==current||!queue.some(t=>t.id===endedId))return;const next=nextAvailable401(queue,endedId,new Set(),repeatList);if(next)play(next,queue);else if(repeatList&&queue.length===1)step(1)};
