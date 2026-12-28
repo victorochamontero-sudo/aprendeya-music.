@@ -1,4 +1,4 @@
-<!doctype html><html lang="es" class="pv106Boot pv106NoMotion"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="128-dev">
+<!doctype html><html lang="es" class="pv106Boot pv106NoMotion"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="129-dev">
 <meta name="theme-color" content="#15131f">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./pv-icon-192.png">
@@ -6,6 +6,22 @@
 
 
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" as="script">
+<script id="pv129InstallEarly">
+// Listen before the application starts. Installation is always initiated by a user gesture.
+const pv129InstallState={prompt:null,accepted:false,installed:false,busy:false,refresh:null};
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();
+ pv129InstallState.prompt=event;
+ // A new prompt means Chrome considers this page eligible again.
+ if(!pv129InstallState.installed)pv129InstallState.accepted=false;
+ pv129InstallState.refresh?.();
+});
+window.addEventListener('appinstalled',()=>{
+ pv129InstallState.installed=true;
+ pv129InstallState.prompt=null;
+ pv129InstallState.refresh?.();
+});
+</script>
 <script id="pv106BootGuard">
 (()=>{const root=document.documentElement;const noMotion=()=>root.classList.remove('pv106NoMotion');
  let revealed=false;window.pv106Reveal=()=>{if(revealed)return;revealed=true;clearTimeout(failsafe);root.classList.remove('pv106Boot');requestAnimationFrame(()=>requestAnimationFrame(noMotion));setTimeout(noMotion,350)};
@@ -1173,9 +1189,41 @@ dialog.pv114Party{width:min(780px,calc(100% - 24px));max-height:88dvh;box-sizing
 @media(max-width:420px){#pv128ShareButton{width:34px;min-height:34px}}
 @media(max-width:375px){#pv128ShareButton{display:none}#pv128TinyShare{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:12px 0 0;min-height:40px;background:#3d2d54;border:1px solid #c5a8ff35;border-radius:11px;color:#e9ddff;font-size:13px;font-weight:600}#pv128Share .pv128ShareAction{font-size:13px;padding:8px 5px}}
 </style>
+<style id="pv129InstallStyle">
+#pv129InstallBar{margin:3px 0 14px}
+#pv129InstallBar[hidden]{display:none!important}
+#pv129InstallButton{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:8px 13px;border-radius:13px;border:1px solid #c5a8ff55;background:#3d2b56;color:#f3eaff;font-size:14px;font-weight:650;line-height:1.25;text-align:left}
+#pv129InstallButton img{width:31px;height:31px;flex:none;object-fit:contain}
+#pv129InstallButton svg{width:20px;height:20px;flex:none;margin-left:8px}
+#pv129InstallButton:focus-visible,#pv129InstallHelp button:focus-visible{outline:2px solid #d8bfff;outline-offset:3px}
+#pv129InstallButton:disabled{opacity:.75;cursor:default}
+@media(hover:hover){#pv129InstallButton:hover:not(:disabled){background:#50396f;border-color:#c5a8ff88}}
+#pv129InstallHelp{width:min(490px,calc(100% - 28px));max-width:none;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);padding:18px;overflow:auto;overscroll-behavior:contain;margin:auto;border:1px solid #c5a8ff42;border-radius:20px;background:#1e1a2a;color:#f8f4ff;box-shadow:0 20px 80px #0009}
+#pv129InstallHelp::backdrop{background:#090711c9}
+#pv129InstallHelp .pv129InstallHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 13px}
+#pv129InstallTitle{font-size:19px;font-weight:650;margin:0;line-height:1.25;letter-spacing:-.03em}
+#pv129InstallHelp .pv129InstallHead form{margin:0;flex:none}
+#pv129InstallHelp .pv129InstallClose{min-height:37px;padding:8px 12px;background:#633044;border:1px solid #a65c75;color:#fff1f4;border-radius:10px;font-size:13px;font-weight:600}
+#pv129InstallHelp .pv129InstallHero{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #c5a8ff22;border-radius:15px;background:linear-gradient(135deg,#3b2b52,#262133)}
+#pv129InstallHelp .pv129InstallHero img{width:52px;height:52px;object-fit:contain;flex:none}
+#pv129InstallHelp .pv129InstallHero p{font-size:14px;line-height:1.45;color:#e4d9f0;margin:0}
+#pv129InstallHelp .pv129InstallDevice{font-size:16px;color:#e1ccff;font-weight:650;margin:16px 0 8px}
+#pv129InstallHelp .pv129InstallSteps{display:grid;gap:9px;list-style:none;padding:0;margin:0;counter-reset:pv129-install-step}
+#pv129InstallHelp .pv129InstallSteps li{counter-increment:pv129-install-step;display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.45;color:#efe7f7;border:1px solid #ffffff13;background:#ffffff05;padding:10px;border-radius:11px}
+#pv129InstallHelp .pv129InstallSteps li::before{content:counter(pv129-install-step);background:#523b72;color:#f6ecff;display:grid;place-items:center;border-radius:50%;width:24px;height:24px;font-size:12px;font-weight:700;flex:none}
+#pv129InstallHelp .pv129InstallNote{font-size:13px;line-height:1.5;color:#cfc4df;margin:12px 0 0}
+#pv129InstallHelp .pv129InstallCopy{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;margin-top:12px;padding:9px;background:#352946;border:1px solid #c5a8ff35;color:#e9dcff;border-radius:10px;font-size:13px;font-weight:600}
+#pv129InstallHelp #pv129InstallURL{width:100%;min-width:0;margin-top:8px;padding:9px;background:#252130;border:1px solid #ffffff1c;border-radius:9px;color:#efe6ff;font-size:12px;user-select:all}
+#pv129InstallHelp #pv129InstallURL[hidden]{display:none!important}
+#pv129InstallHelp #pv129InstallStatus{color:#d9c8fb;font-size:12px;line-height:1.4;margin:8px 0 0}
+#pv129InstallHelp #pv129InstallStatus:empty{display:none}
+@media(max-width:767px){#pv129InstallBar{margin:2px 0 12px}#pv129InstallButton{width:100%;min-height:46px}#pv129InstallButton svg{margin-left:auto}#pv129InstallHelp{padding:15px}#pv129InstallTitle{font-size:17px}}
+/* Hide the invitation in a launched installed app, even before initialization. */
+@media(display-mode:standalone),(display-mode:minimal-ui),(display-mode:window-controls-overlay){#pv129InstallBar{display:none!important}}
+</style>
 </head><body>
 <header><b class="pvbrand"><span class="pvlogo" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" fill="currentColor"><rect x="5" y="15.0" width="4" height="10" rx="2"/><rect x="11" y="10.5" width="4" height="19" rx="2"/><rect x="17" y="5.0" width="4" height="30" rx="2"/><rect x="23" y="10.5" width="4" height="19" rx="2"/><rect x="29" y="15.0" width="4" height="10" rx="2"/></svg></span><span>Popular<em>Video</em><small>by Aprendeya</small></span></b><button id="pv125AboutButton" type="button" title="Acerca de PopularVideo" aria-label="Acerca de PopularVideo" aria-haspopup="dialog" aria-controls="pv125About" onclick="document.getElementById('pv125About').showModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span>Acerca de</span></button><button id="pv128ShareButton" type="button" aria-haspopup="dialog" aria-controls="pv128Share" aria-label="Compartir PopularVideo" title="Compartir aplicación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Compartir</span></button></header><main><input id="files" type="file" accept="audio/*,video/mp4,.mp3,.mp4,.m4a,.flac,.ogg,.wav" multiple hidden><form id="searchform"><input id="q" type="search" placeholder="¿Qué quieres escuchar?" aria-label="Buscar música"><button type="button" id="clearSearch" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">×</button><button class="primary">Buscar</button></form><div id="sources" hidden><button id="ytmode">YouTube</button><button id="amode">Audius</button></div>
-<section id="welcome"><h1>Tu música. Tu estilo.</h1><div class="quick"><button onclick="go('fav')">♥ Favoritos</button><button onclick="go('lists')">♫ Mis listas</button><button onclick="go('history')">◷ Historial</button><button onclick="go('stats')">▥ Estadísticas</button></div></section>
+<section id="welcome"><h1>Tu música. Tu estilo.</h1><div id="pv129InstallBar" hidden><button id="pv129InstallButton" type="button" aria-label="Instalar PopularVideo" aria-controls="pv129InstallHelp"><img src="./pv-icon-192.png" width="31" height="31" alt=""><span>Instalar PopularVideo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button></div><div class="quick"><button onclick="go('fav')">♥ Favoritos</button><button onclick="go('lists')">♫ Mis listas</button><button onclick="go('history')">◷ Historial</button><button onclick="go('stats')">▥ Estadísticas</button></div></section>
 <div id="librarytabs" hidden><button onclick="go('fav')">♥ Favoritos</button><button onclick="go('lists')">♫ Listas</button><button onclick="go('history')">◷ Historial</button><button onclick="go('stats')">▥ Estadísticas</button></div><p id="status" role="status"></p><h2 id="heading"></h2><div id="extra"></div><div id="quick29" class="quick29" hidden></div><div id="results"></div></main><div class="player"><div><section id="ytpanel" hidden><div class="line" style="justify-content:space-between"><strong id="pv123PlayerBrand">Popular<span>Video</span></strong><button id="pv123CloseVideo" onclick="closeVideo()">Cerrar ×</button><button id="expand44" onclick="expand44()">Ampliar ⛶</button></div><div id="ytframe"></div><p id="videoStatus" role="status"></p></section><div class="line mini" hidden><div class="cover" id="nowart">♫</div><strong id="now">Elige una canción</strong><button id="heart" onclick="favorite(current)" aria-label="Favorito">♡</button><button id="playbtn" class="primary" onclick="toggle()" aria-label="Reproducir o pausar">▶ Escuchar</button><button onclick="pv111UserStep(1)" aria-label="Siguiente">⏭</button></div><div id="more"><video id="localVideo" controls playsinline hidden style="width:100%;max-height:30vh"></video><audio id="audio" preload="metadata" hidden></audio><details id="queuePanel30" hidden><summary>♫ Cola de reproducción</summary><div class="controls"><button id="shuffle" onclick="shuffling=!shuffling;this.classList.toggle('active',shuffling)">⤨ Aleatorio</button><button onclick="pv111UserStep(-1)">⏮ Anterior</button><button id="repeat" onclick="repeatOne=!repeatOne;audio.loop=repeatOne;this.classList.toggle('active',repeatOne)">↻ Sin repetir</button><button id="ordered30" onclick="shuffling=false;repeatOne=false;audio.loop=lv.loop=false;refreshQueue()">▶ En orden</button></div><input id="volume17" type="hidden" value="100"><div id="queue17"></div></details></div><nav><button id="navhome" onclick="go('home')">⌂<br>Inicio</button><button id="navsearch" onclick="go('search');$('q').focus()">⌕<br>Buscar</button><button id="navlib" onclick="go('fav')">▤<br>Tu biblioteca</button></nav></div></div><dialog id="dlg"><h2>Agregar a una lista</h2><p id="listSong"></p><label for="pick">Carpeta existente</label><select id="pick" onchange="$('saveExisting').disabled=!this.value"></select><button id="saveExisting" onclick="addToList()" disabled>Guardar en carpeta seleccionada</button><hr><form id="createFromSong"><label for="folderName">Crear nueva carpeta</label><input id="folderName" placeholder="Ej.: Chayanne" maxlength="100" required><button class="primary" type="submit">Crear carpeta y guardar canción</button></form><p id="folderError" role="status"></p><button onclick="dlg.close()">Cancelar</button></dialog><dialog id="options"><h2 id="optTitle"></h2><button id="optPreview">▶ Escuchar muestra</button><button id="optQueue">＋ Añadir a la cola</button><button id="optFirst">↑ Reproducir a continuación</button><button id="pv109FirstLibrary" hidden>↑ Mover al inicio de Favoritos</button><button id="optExport" hidden>↓ Descargar archivo al dispositivo</button><button id="optDelete" hidden>Eliminar archivo local</button><button id="optList">＋ Agregar o crear carpeta</button><button id="optDismiss" hidden>Eliminar</button><button id="optRemove" hidden>− Quitar de esta carpeta</button><button onclick="$('options').close()">Cerrar</button></dialog><script>
 const $=id=>document.getElementById(id),audio=$('audio'),dlg=$('dlg');let repeatOne=false;let db,tracks=[],state={fav:[],lists:[],history:[]},view='home',current=null,queue=[],shuffling=false,url=null,pending=null,searchSeq=0;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function msg(s){$('status').textContent=s}function pv95Time(value){return Number.isFinite(value)&&value>0?value:0}
 function pv95HistoryData(ids,dates={}){
@@ -1585,7 +1633,7 @@ function pv116Trace(event,s,code=null){
 }
 function pv116Report(){
  if(!pv116Events.length)return 'Sin eventos de reproducción en esta sesión.';
- return ['PopularVideo V128 · diagnóstico local', 'Estado: -1 sin iniciar, 0 finalizado, 1 reproduciendo, 2 pausa, 3 cargando, 5 preparado.',
+ return ['PopularVideo V129 · diagnóstico local', 'Estado: -1 sin iniciar, 0 finalizado, 1 reproduciendo, 2 pausa, 3 cargando, 5 preparado.',
   ...pv116Events.map(r=>new Date(r.time).toLocaleTimeString('es-CL')+' | '+r.event+' | '+r.visibility+' | '+r.mode+' | cola '+(r.position??'—')+'/'+r.total+' | player '+(r.playerPosition??'—')+'/'+(r.playerTotal??'—')+' | estado '+(r.state??'—')+(r.code===null?'':' | código '+r.code))].join('\n');
 }
 // V111: a click in the queue selects its actual video ID, not a possibly
@@ -4432,6 +4480,86 @@ function pv128ShareData(){
    try{await navigator.share({title:data.title,text:data.text,url:data.url});status.textContent='Invitación preparada.'}
    catch(e){if(e?.name!=='AbortError')status.textContent='No se pudo abrir el menú de compartir. Elige WhatsApp, Correo o Copiar enlace.'}
  };
+})();
+</script>
+<dialog id="pv129InstallHelp" aria-labelledby="pv129InstallTitle">
+<div class="pv129InstallHead"><h2 id="pv129InstallTitle">Instala PopularVideo</h2><form method="dialog"><button class="pv129InstallClose" type="submit" autofocus>Cerrar ×</button></form></div>
+<div class="pv129InstallHero"><img src="./pv-icon-192.png" alt="" width="52" height="52"><p>Ten nuestro icono morado en tu dispositivo y abre PopularVideo directamente, sin buscar el enlace cada vez.</p></div>
+<h3 id="pv129InstallDevice" class="pv129InstallDevice"></h3>
+<ol id="pv129InstallSteps" class="pv129InstallSteps"></ol>
+<p id="pv129InstallNote" class="pv129InstallNote"></p>
+<button type="button" id="pv129InstallCopy" class="pv129InstallCopy">Copiar enlace para abrir en el navegador</button>
+<input id="pv129InstallURL" type="text" readonly hidden aria-label="Enlace oficial de PopularVideo">
+<p id="pv129InstallStatus" role="status" aria-live="polite"></p>
+</dialog>
+<script id="pv129InstallController">
+function pv129Platform(nav){
+ const ua=String(nav.userAgent||'');
+ if(/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(String(nav.platform||'')+' '+ua)&&Number(nav.maxTouchPoints)>1))return 'ios';
+ if(/Android/i.test(ua))return 'android';
+ return 'desktop';
+}
+function pv129ManualSteps(platform){
+ if(platform==='ios')return {
+  title:'En iPhone o iPad · Safari',
+  steps:['Abre PopularVideo en Safari.','Toca Compartir (el cuadrado con la flecha hacia arriba).','Busca y toca Agregar a Inicio o Añadir a pantalla de inicio.','Si aparece Abrir como app web, actívalo. Luego confirma con Agregar.'],
+  note:'Si llegaste desde WhatsApp y no aparece esta opción, abre el enlace en Safari o cópialo y pégalo allí. Si no ves Agregar a Inicio en el menú Compartir, revisa Editar acciones.'
+ };
+ if(platform==='android')return {
+  title:'En Android · Chrome',
+  steps:['Abre PopularVideo en Google Chrome.','Toca los tres puntos ⋮ de Chrome.','Selecciona Instalar y crear acceso directo, Instalar aplicación o Agregar a pantalla de inicio, según tu versión.','Confirma con Instalar o Agregar y busca el icono morado.'],
+  note:'¿Llegaste desde WhatsApp u otra app? Si no ves estas opciones, usa Abrir en Chrome o copia el enlace y pégalo en Chrome. Si ya está instalada, busca PopularVideo en tu pantalla de inicio.'
+ };
+ return {
+  title:'En tu computador · Chrome o Edge',
+  steps:['Abre PopularVideo en Chrome o Microsoft Edge.','En Chrome, abre el menú ⋮ y busca la opción de instalar la página como aplicación. En Edge, busca Aplicaciones.','Confirma la instalación y abre PopularVideo desde el escritorio o el menú de aplicaciones.'],
+  note:'Si tu navegador no ofrece instalar aplicaciones web, puedes continuar usando PopularVideo en una pestaña. La disponibilidad depende de tu navegador y dispositivo.'
+ };
+}
+(()=>{
+ const s=pv129InstallState,el=id=>document.getElementById(id);
+ const bar=el('pv129InstallBar'),button=el('pv129InstallButton'),dialog=el('pv129InstallHelp');
+ const title=el('pv129InstallDevice'),steps=el('pv129InstallSteps'),note=el('pv129InstallNote'),url=el('pv129InstallURL'),status=el('pv129InstallStatus');
+ // Reuse the same public invitation URL; never copy room tokens or account callbacks.
+ const official=typeof pv128ShareData==='function'?pv128ShareData().url:'https://victorochamontero-sudo.github.io/aprendeya-music./';
+ const modes=['standalone','minimal-ui','window-controls-overlay'].map(mode=>window.matchMedia?.('(display-mode: '+mode+')')).filter(Boolean);
+ const installed=()=>s.installed||s.accepted||navigator.standalone===true||modes.some(q=>q.matches);
+ function refresh(){
+  const hidden=installed();
+  bar.hidden=hidden;
+  button.disabled=s.busy;
+  if(hidden&&dialog.open)dialog.close();
+ }
+ s.refresh=refresh;
+ modes.forEach(q=>{if(typeof q.addEventListener==='function')q.addEventListener('change',refresh);else q.addListener?.(refresh)});
+ function help(){
+  if(installed())return;
+  const guide=pv129ManualSteps(pv129Platform(navigator));title.textContent=guide.title;
+  steps.replaceChildren();for(const step of guide.steps){const li=document.createElement('li');li.textContent=step;steps.append(li)}
+  note.textContent=guide.note;status.textContent='';url.hidden=true;url.value=official;
+  if(!dialog.open)dialog.showModal();
+ }
+ button.onclick=async()=>{
+  if(s.busy||installed())return;
+  const event=s.prompt;
+  if(!event){help();return}
+  s.prompt=null;s.busy=true;refresh();
+  try{
+   // Call synchronously during the click; the browser must ask for confirmation.
+   const response=await event.prompt();
+   const choice=event.userChoice?await event.userChoice:response;
+   if(choice?.outcome==='accepted')s.accepted=true;
+   // Dismissing leaves the person free to use the app; do not prompt again automatically.
+  }catch{help()}
+  finally{s.busy=false;refresh()}
+ };
+ el('pv129InstallCopy').onclick=async()=>{
+  try{if(typeof navigator.clipboard?.writeText==='function'){await navigator.clipboard.writeText(official);status.textContent='Enlace copiado. Pégalo en tu navegador.';return}}catch{}
+  url.hidden=false;url.focus();url.select();
+  try{if(document.execCommand?.('copy')){status.textContent='Enlace copiado. Pégalo en tu navegador.';return}}catch{}
+  status.textContent='Enlace seleccionado. Mantén presionado para copiar o pulsa Ctrl+C.';
+ };
+ refresh();
 })();
 </script>
 </body></html>
