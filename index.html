@@ -824,17 +824,45 @@ function pv94ListKey(name){return pv94CleanName(name).toLocaleLowerCase('es')}
 function pv94FindList(name,exceptId=null){const key=pv94ListKey(name);return key?state.lists.find(l=>l.id!==exceptId&&pv94ListKey(l.name)===key):undefined}
 function pv94TrackMap(){return new Map(tracks.map(t=>[t.id,t]))}
 // V97: an ID in a saved folder is still a valid reference when the local catalog is incomplete.
-function pv97GoodTrack(t,id){return !!t&&t.id===id&&!t.deleted&&!t.pv97Recovered&&typeof t.title==='string'&&!!t.title.trim()&&(t.video||t.src||t.blob)}
+// V112: a saved yt:<id> is the authoritative video reference. No search
+// substitutions, no deletion, and no malformed values sent to the iframe.
+function pv112ExactId(v){return typeof v==='string'&&v.length===11&&/^[A-Za-z0-9_-]+$/.test(v)}
+function pv112ReferenceId(v){
+ if(typeof v!=='string')return null;
+ const value=v.trim();if(pv112ExactId(value))return value;
+ try{
+  const u=new URL(value),host=u.hostname.toLowerCase().replace(/^www\./,'');
+  if(u.protocol!=='https:'&&u.protocol!=='http:')return null;
+  let id=null;
+  if(host==='youtu.be')id=u.pathname.split('/')[1];
+  else if(['youtube.com','m.youtube.com','music.youtube.com','youtube-nocookie.com'].includes(host)){
+   if(u.pathname==='/watch')id=u.searchParams.get('v');
+   else id=u.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)\/?$/)?.[1];
+  }
+  return pv112ExactId(id)?id:null;
+ }catch{return null}
+}
+function pv112NormalizeTrack(t){
+ if(!t||typeof t!=='object')return t;
+ const key=typeof t.id==='string'&&t.id.startsWith('yt:')?pv112ReferenceId(t.id.slice(3)):null;
+ const video=key||pv112ReferenceId(t.video);
+ return video&&t.video!==video?{...t,video}:t;
+}
+function pv97GoodTrack(t,id){
+ if(!t||t.id!==id||t.deleted||t.pv97Recovered||typeof t.title!=='string'||!t.title.trim())return false;
+ const normalized=pv112NormalizeTrack(t);
+ return typeof id==='string'&&id.startsWith('yt:')?pv112ExactId(normalized.video):!!(pv112ExactId(normalized.video)||t.src||t.blob);
+}
 function pv97CachedTrack(id){
- try{const pending=syncPending['t:'+id],base=syncBase['t:'+id];return pv97GoodTrack(pending,id)?pending:pv97GoodTrack(base,id)?base:null}catch{return null}
+ try{const pending=syncPending['t:'+id],base=syncBase['t:'+id];return pv97GoodTrack(pending,id)?pv112NormalizeTrack(pending):pv97GoodTrack(base,id)?pv112NormalizeTrack(base):null}catch{return null}
 }
 function pv97ResolveTrack(id,index){
- const local=index.get(id);
+ const local=pv112NormalizeTrack(index.get(id));
  if(pv97GoodTrack(local,id))return local;
  const cached=pv97CachedTrack(id);if(cached)return cached;
  // Only reconstruct a YouTube reference from its exact saved ID. Never use a search
  // result or invent a title for a missing song.
- if(typeof id==='string'&&/^yt:[A-Za-z0-9_-]{11}$/.test(id)){
+ if(typeof id==='string'&&id.startsWith('yt:')&&pv112ExactId(id.slice(3))){
   const video=id.slice(3);return {id,video,title:'Video guardado · '+video,artist:'Título pendiente de recuperar',art:'https://i.ytimg.com/vi/'+video+'/mqdefault.jpg',pv97Recovered:true};
  }
  return local&&!local.deleted?local:null;
@@ -1117,8 +1145,8 @@ function skipUnavailable401(t,token,code,verified=true){
  if(token!==videoToken||current!==t.id)return;
  if(verified&&[100,101,150].includes(Number(code))){remember458(t.id);if(view==='search'){document.querySelectorAll("[data-play-id]").forEach(e=>{if(e.dataset.playId===t.id)e.closest(".track")?.remove()})}}
  videoPlaying=false;syncPlay();
- $('videoStatus').textContent=Number(code)===153?'YouTube no aceptó la conexión del reproductor (153). Reintenta o comprueba el navegador.':[100,101,150].includes(Number(code))?'Este video no está disponible (código '+code+').':'No se pudo cargar el video ('+code+').';
- msg('Video no disponible. La cola se conserva.');
+ $('videoStatus').textContent=Number(code)===153?'YouTube no aceptó la conexión del reproductor (153). Reintenta o comprueba el navegador.':[100,101,150].includes(Number(code))?'Este video no está disponible (código '+code+').':Number(code)===2?'YouTube rechazó la referencia (2). ID: '+(pv112NormalizeTrack(t)?.video||'sin ID válido')+' · '+(pv92Session?.pv107Direct?'Directo':'Lista')+' · V112.':'No se pudo cargar el video ('+code+').';
+ msg(Number(code)===2?'Error de referencia. La lista y las canciones se conservan.':'Video no disponible. La cola se conserva.');
  pv104Actions(t,token);
 }
 // V92: let the official, visible YouTube player advance its own video playlist.
@@ -1148,7 +1176,7 @@ function pv111QueueSelect(t){
   // A repeat click on the selected but not-yet-started native item should
   // retry that ID rather than resume an old playlist index.
   if(t?.video&&current===t.id&&s&&!s.pv107Direct&&!s.started){
-   if(!pv102Reuse(t,queue))playVideo(t,queue.slice(),true);
+   if(!pv107Mobile()||!pv102Reuse(t,queue))playVideo(t,queue.slice(),true);
    if(!$('ytpanel').hidden&&!document.body.classList.contains('video44'))expand44(true);
    return;
   }
@@ -1163,13 +1191,13 @@ function pv104Actions(t,token){
  retry.onclick=()=>{if(token!==videoToken||current!==t.id||!pv92Session?.failed&&!pv92Session?.pv104Slow)return;pv104Retry(t)};
  actions.append(retry);
  const next=nextAvailable401(queue,t.id,new Set(),repeatList);
- if(next){const b=document.createElement('button');b.type='button';b.textContent='Siguiente';b.onclick=()=>{if(token===videoToken&&current===t.id){const candidate=nextAvailable401(queue,t.id,new Set(),repeatList);if(candidate)play(candidate,queue)}};actions.append(b)}
+ if(next){const b=document.createElement('button');b.type='button';b.textContent='Siguiente';b.onclick=()=>{if(token===videoToken&&current===t.id){const candidate=nextAvailable401(queue,t.id,new Set(),repeatList);if(candidate)pv111WithMode(pv92Session?.pv107Direct||pv92Session?.pv112LastError===2?'direct':pv111Mode,()=>play(candidate,queue))}};actions.append(b)}
  status.append(' ',actions);
 }
 function pv104Retry(t){
  if(!t?.video||current!==t.id||!vm36Allowed())return;
  // Explicit user retry: preserve queue order, selection and expanded view.
- pv111WithMode(pv111Mode==='direct'||pv92Session?.pv107Direct?'direct':null,()=>playVideo(t,queue.slice(),true));
+ pv111WithMode(pv111Mode==='direct'||pv92Session?.pv107Direct||pv92Session?.pv112LastError===2?'direct':null,()=>playVideo(t,queue.slice(),true));
 }
 function pv104Watch(s){
  pv104StopWatch(s);
@@ -1258,7 +1286,8 @@ function pv107PendingLabel(){
  return current?.startsWith('yt:')&&pv92Session?.lastStarted!==current?'Seleccionada · pendiente':'Canción actual';
 }
 function pv92Plan(t,items){
- const valid=x=>x&&/^[-_A-Za-z0-9]{11}$/.test(x.video||'');
+ t=pv112NormalizeTrack(t);items=items.map(pv112NormalizeTrack);
+ const valid=x=>!!x&&pv112ExactId(x.video);
  const all=items.length>0&&items.every(valid)&&new Set(items.map(x=>x.video)).size===items.length&&items.some(x=>x.id===t.id);
  const direct=!!pv92Session?.pv107Direct&&valid(t);
  const native=all&&!repeatOne&&!direct;
@@ -1322,14 +1351,22 @@ function pv92Track(s,player){
 function pv92Show(t){
  current=t.id;$('now').textContent=t.title+(t.preview?' · Muestra':'');showArt(t);$('heart').textContent=state.fav.includes(current)?'♥':'♡';
 }
-function pv92Load(s,plan,position,autoplay){
+function pv92Load(s,plan,position,autoplay,seeded=false){
+ if(!plan||!Array.isArray(plan.ids)||!plan.ids.length||!plan.ids.every(pv112ExactId)||!Number.isInteger(plan.index)||plan.index<0||plan.index>=plan.ids.length)throw Error('Referencia de video inválida');
+ position=Number.isFinite(position)&&position>=0?position:0;
  pv944CancelEnd(s);s.plan=plan;s.ended=false;s.started=false;s.failed=false;s.loading=true;s.autoplay=autoplay;s.requested=plan.group[plan.index];s.pv105Paused=!autoplay;s.pv105Blocked=false;
  if(autoplay)pv104Watch(s);else{pv104StopWatch(s);s.loading=false}
  // Updating the queue must not resume a song the user paused.
  if(plan.direct){
   const method=autoplay?'loadVideoById':'cueVideoById';
   if(typeof s.player[method]==='function'){
-   s.player[method]({videoId:plan.ids[plan.index],startSeconds:position});return;
+   const id=plan.ids[plan.index];
+   // A freshly initialized desktop iframe already containing the requested
+   // ID only needs the normal play command. Mobile retains its original API.
+   if(seeded&&!pv107Mobile()&&autoplay&&position===0&&pv107VideoId(s.player)===id&&typeof s.player.playVideo==='function'){s.player.playVideo();return}
+   if(pv107Mobile())s.player[method]({videoId:id,startSeconds:position});
+   else s.player[method](id,position);
+   return;
   }
   // Compatibility with an older player API: use its single-item playlist.
  }
@@ -1350,9 +1387,10 @@ function pv92Reconcile(){
 // V102: reuse the normal, visible YouTube IFrame player for explicit track changes.
 // No ad controls or ad detection; YouTube owns all playback and advertising.
 function pv102Queue(t,items){
- const group=[...(Array.isArray(items)?items:[])];if(!group.some(x=>x.id===t.id))group.push(t);return group;
+ const selected=pv112NormalizeTrack(t),group=(Array.isArray(items)?items:[]).map(x=>x?.id===selected.id?selected:pv112NormalizeTrack(x));if(!group.some(x=>x?.id===selected.id))group.push(selected);return group;
 }
 function pv102Reuse(t,items){
+ t=pv112NormalizeTrack(t);
  const s=pv92Session;
  if(!s||s.token!==videoToken||$('ytpanel').hidden||!current?.startsWith('yt:'))return false;
  if(!s.ready&&s.failed||s.ready&&(!s.player||s.player!==videoPlayer)||s.pv104Slow||(s.failed&&s.pv104Technical))return false;
@@ -1369,7 +1407,7 @@ function pv102Reuse(t,items){
  }
  pv944CancelEnd(s);
  s.pv102Selecting=true;s.pv102Target=t.id;
- s.requested=t;s.started=false;s.lastStarted=null;s.ended=false;s.failed=false;s.loading=true;s.autoplay=true;s.pv105Paused=false;s.pv105Blocked=false;
+ s.requested=t;s.started=false;s.lastStarted=null;s.ended=false;s.failed=false;s.loading=true;s.autoplay=true;s.pv105Paused=false;s.pv105Blocked=false;s.pv112Recovered=false;s.pv112LastError=null;
  queue=group;pv92Show(t);videoPlaying=false;
  $('videoStatus').textContent='Cargando '+t.title+'…';
  try{
@@ -1449,25 +1487,39 @@ function pv105State(s,player,status){
     }
 
 }
-async function playVideo(t,a,force=false){
+async function playVideo(t,a,force=false,parameterRecovery=false){
+ t=pv112NormalizeTrack(t);
+ if(!pv112ExactId(t?.video)){msg('Esta referencia no tiene un ID de video válido. Se conserva en tu lista.');$('videoStatus').textContent='Referencia de YouTube inválida · V112';return}
  if(current===t.id&&!force){toggle();return}
- audio.pause();if(!force&&pv102Reuse(t,a))return;const expanded51=document.body.classList.contains('video44');closeVideo();
- const token=videoToken,s={token,ready:false,plan:null,started:false,ended:false,failed:false,lastStarted:null,loading:true,autoplay:true,requested:t,pv102Target:t.id,pv107Direct:pv107Mobile()||pv111Mode==='direct'};pv92Session=s;
+ const freshDesktop=pv111Mode==='direct'&&!pv107Mobile()&&pv92Session&&!pv92Session.pv107Direct;
+ audio.pause();if(!force&&!freshDesktop&&pv102Reuse(t,a))return;const expanded51=document.body.classList.contains('video44');closeVideo();
+ const token=videoToken,s={token,ready:false,plan:null,started:false,ended:false,failed:false,lastStarted:null,loading:true,autoplay:true,requested:t,pv102Target:t.id,pv107Direct:pv107Mobile()||pv111Mode==='direct',pv112Recovered:parameterRecovery,pv112LastError:null};pv92Session=s;
  queue=pv102Queue(t,a);pv92Show(t);refreshQueue();$('ytpanel').hidden=false;if(expanded51)expand44(true);$('ytframe').replaceChildren();
  const host=document.createElement('div');$('ytframe').append(host);$('videoStatus').textContent='Cargando video…';
  const alive=()=>pv92Session===s&&token===videoToken;
  pv104Watch(s);
  try{
   await loadYT();if(!alive())return;
-  videoPlayer=new YT.Player(host,{playerVars:{playsinline:1,controls:1,origin:location.origin},events:{
-   onReady:e=>{if(!alive())return;s.player=e.target;s.ready=true;try{e.target.setVolume(Number($('volume17').value))}catch{}try{pv92Load(s,pv92Plan(s.requested,queue),0,true)}catch{s.pv104Technical=true;pv104Fail(s,s.requested||t,'conexión')}},
+  const initialVideo=pv112NormalizeTrack(s.requested)?.video;
+  if(!pv112ExactId(initialVideo))throw Error('Referencia inválida');
+  videoPlayer=new YT.Player(host,{videoId:initialVideo,playerVars:{autoplay:0,playsinline:1,controls:1,origin:location.origin},events:{
+   onReady:e=>{if(!alive())return;s.player=e.target;s.ready=true;try{e.target.setVolume(Number($('volume17').value))}catch{}try{pv92Load(s,pv92Plan(s.requested,queue),0,true,true)}catch{s.pv104Technical=true;pv104Fail(s,s.requested||t,'conexión')}},
    onAutoplayBlocked:()=>{if(!alive())return;s.pv105Blocked=true;pv944CancelEnd(s);pv104StopWatch(s);s.ended=true;s.loading=false;s.autoplay=false;videoPlaying=false;syncPlay();const actual=pv92Track(s,s.player);$('videoStatus').textContent=actual?.id===current?'Pulsa Escuchar o el botón ▶ del video para iniciar. El navegador requiere tu toque.':'Pulsa Escuchar para iniciar la canción seleccionada. El navegador requiere tu toque.'},
    onStateChange:e=>{if(alive())pv105State(s,e.target,e.data)},
    onError:e=>{
     if(!alive())return;
     const reported=pv92Track(s,e.target),actualId=pv107VideoId(e.target);
     if(s.pv102Target&&(reported&&reported.id!==s.pv102Target||actualId&&actualId!==s.requested?.video))return;
-    const track=reported||(!s.started?s.requested:null);s.pv102Target=null;
+    const track=reported||(!s.started?s.requested:null);
+    s.pv112LastError=Number(e.data);
+    // One bounded technical repair for the desktop invalid-parameter error,
+    // only while the user's selected video is still pending. Not an autoplay
+    // workaround, never used for restricted, private or deleted videos.
+    if(Number(e.data)===2&&!pv107Mobile()&&!s.pv112Recovered&&!s.pv105Blocked&&!s.started&&s.requested?.id===current&&pv112ExactId(pv112NormalizeTrack(s.requested)?.video)){
+     s.pv112Recovered=true;const exact=pv112NormalizeTrack(s.requested);
+     pv111WithMode('direct',()=>playVideo(exact,queue.slice(),true,true));return;
+    }
+    s.pv102Target=null;
     pv944CancelEnd(s);pv104StopWatch(s);s.failed=true;s.loading=false;s.autoplay=false;
     s.pv104Technical=![100,101,150].includes(Number(e.data));
     if(!track){videoPlaying=false;syncPlay();$('videoStatus').textContent='No se pudo reproducir el video. Reintenta o selecciona otro.';const selected=queue.find(x=>x.id===current);if(selected)pv104Actions(selected,token);return}
