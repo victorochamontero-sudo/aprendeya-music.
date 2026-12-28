@@ -1479,7 +1479,7 @@ function pv116Trace(event,s,code=null){
 }
 function pv116Report(){
  if(!pv116Events.length)return 'Sin eventos de reproducción en esta sesión.';
- return ['PopularVideo V119 · diagnóstico local', 'Estado: -1 sin iniciar, 0 finalizado, 1 reproduciendo, 2 pausa, 3 cargando, 5 preparado.',
+ return ['PopularVideo V120 · diagnóstico local', 'Estado: -1 sin iniciar, 0 finalizado, 1 reproduciendo, 2 pausa, 3 cargando, 5 preparado.',
   ...pv116Events.map(r=>new Date(r.time).toLocaleTimeString('es-CL')+' | '+r.event+' | '+r.visibility+' | '+r.mode+' | cola '+(r.position??'—')+'/'+r.total+' | player '+(r.playerPosition??'—')+'/'+(r.playerTotal??'—')+' | estado '+(r.state??'—')+(r.code===null?'':' | código '+r.code))].join('\n');
 }
 // V111: a click in the queue selects its actual video ID, not a possibly
@@ -1492,6 +1492,7 @@ function pv111WithMode(mode,action){
 function pv111ApplyMode(s){
  if(!s||pv111Mode===null)return;
  s.pv107Direct=pv107Mobile()||pv111Mode==='direct';
+ if(pv111Mode==='native')s.pv120NativeFallbacks=0;
 }
 function pv111QueueSelect(t){
  return pv111WithMode('direct',()=>{
@@ -1544,10 +1545,12 @@ function pv104Transition(s,t){
 function pv115Continue(s,next){
  if(!next)return;
  const items=queue.map(pv112NormalizeTrack);
- const native=!pv107Mobile()&&!repeatOne&&!s?.pv115NativeRejected&&
+ const native=!pv107Mobile()&&!repeatOne&&!s?.pv115NativeRejected&&(s?.pv120NativeFallbacks||0)<2&&
   s?.plan?.direct&&items.length>1&&items.every(t=>pv112ExactId(t?.video))&&
   new Set(items.map(t=>t.video)).size===items.length&&items.some(t=>t.id===next.id);
- return pv111WithMode(native?'native':null,()=>play(next,queue));
+ const fallbacks=s?.pv120NativeFallbacks||0;
+ try{return pv111WithMode(native?'native':null,()=>play(next,queue))}
+ finally{if(native&&pv92Session===s)s.pv120NativeFallbacks=fallbacks}
 }
 function pv105ContinueEnded(){
  const s=pv92Session;
@@ -1661,25 +1664,29 @@ function pv944ScheduleEnd(s,player){
    let actual;try{actual=player.getPlaylist()}catch{actual=null}const next=pv944Next(s,endedId,actual);
    if(!next){s.ended=true;if(!plan.loop)$('videoStatus').textContent='Fin de la cola de reproducción.';return}
    s.ended=true;
-   // V117: a native end-screen fallback must not depend on playVideoAt:
-   // the provider can retain the old video even when its playlist index moves.
-   if(plan.direct){
-    // A single-video repeat is initiated only after the player's confirmed END.
-    pv104Transition(s,next.track);
-    pv92Load(s,plan,0,true);
-   }else if(plan.native&&next.index>=0){
-    pv104Transition(s,next.track);
-    // Reload the validated list at the exact next reference on the SAME iframe.
-    // Single bounded visible request; no retry after autoplay is blocked.
-    pv92Load(s,{...plan,index:next.index},0,true);
-   }else if(next.rebuild&&next.index>=0){
-    pv104Transition(s,next.track);
-    player.loadPlaylist(plan.ids,next.index,0);player.setLoop(plan.loop);
-   }else if(typeof player.playVideoAt==='function'){
-    pv104Transition(s,next.track);
-    player.playVideoAt(next.index);
-   }else if(next.track.id===endedId){pv104Transition(s,next.track);player.seekTo(0,true);player.playVideo()}
-   else $('videoStatus').textContent='Pulsa Siguiente para continuar.';
+   // V120: the old picture can remain after loadPlaylist or playVideoAt.
+   // Commit the selected item and the provider command together. In particular,
+   // do not let refreshQueue reconcile a new plan using the finished video's time.
+   const selecting=s.pv102Selecting;s.pv102Selecting=true;
+   try{
+    if(plan.native&&!pv107Mobile()&&typeof player.loadVideoById==='function'){
+     s.pv107Direct=true;s.pv120NativeFallbacks=(s.pv120NativeFallbacks||0)+1;
+     const exact=pv92Plan(next.track,queue);
+     if(!exact.direct||exact.index<0)throw Error('Referencia inválida');
+     pv116Trace('final confirmado: siguiente por ID exacto',s);
+     pv104Transition(s,next.track);pv92Load(s,exact,0,true);
+    }else if(plan.direct){
+     pv104Transition(s,next.track);pv92Load(s,plan,0,true);
+    }else if(plan.native&&next.index>=0){
+     pv104Transition(s,next.track);pv92Load(s,{...plan,index:next.index},0,true);
+    }else if(next.rebuild&&next.index>=0){
+     pv104Transition(s,next.track);
+     player.loadPlaylist(plan.ids,next.index,0);player.setLoop(plan.loop);
+    }else if(typeof player.playVideoAt==='function'){
+     pv104Transition(s,next.track);player.playVideoAt(next.index);
+    }else if(next.track.id===endedId){pv104Transition(s,next.track);player.seekTo(0,true);player.playVideo()}
+    else $('videoStatus').textContent='Pulsa Siguiente para continuar.';
+   }finally{s.pv102Selecting=selecting}
   }catch{s.pv104Technical=true;pv104Fail(s,queue.find(t=>t.id===current),'conexión')}
  },2000);
 }
@@ -1719,7 +1726,7 @@ function pv119RepairPending(s,player,status){
  if(!vm36Allowed()){s.pv119Pending=null;vm36Refresh();return true}
  // Same iframe, one exact-ID load. If it remains idle, the existing slow
  // indicator and explicit Escuchar/Reintentar controls remain available.
- s.pv119Pending=null;s.pv107Direct=true;
+ s.pv119Pending=null;s.pv107Direct=true;s.pv120NativeFallbacks=2;
  pv116Trace('transición pendiente: referencia directa visible',s);
  try{
   const plan=pv92Plan(t,queue);if(!plan.direct||plan.index<0)throw Error('Referencia inválida');
