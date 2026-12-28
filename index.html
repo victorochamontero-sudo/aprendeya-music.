@@ -1,4 +1,4 @@
-<!doctype html><html lang="es" class="pv106Boot pv106NoMotion"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="126-dev">
+<!doctype html><html lang="es" class="pv106Boot pv106NoMotion"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="128-dev">
 <meta name="theme-color" content="#15131f">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./pv-icon-192.png">
@@ -1122,8 +1122,59 @@ dialog.pv114Party{width:min(780px,calc(100% - 24px));max-height:88dvh;box-sizing
 @media(max-width:540px){#pv125About{width:calc(100% - 20px);border-radius:18px}#pv125About .pv125AboutTop{padding:10px 13px}#pv125About .pv125AboutScroll{padding:14px}#pv125About .pv125AboutHero{padding:14px;gap:11px}#pv125About .pv125AboutHero img{width:52px;height:52px}#pv125About .pv125AboutFeatures{grid-template-columns:1fr}}
 @media(max-width:420px){header .pvbrand{font-size:19px;gap:6px}header .pvlogo{width:32px;height:32px;flex:none}header #pvBack71{width:32px;height:32px;flex-basis:32px}header #vmAccount{min-width:0;max-width:28%;padding-inline:6px;font-size:11px}#pv125AboutButton{width:34px;min-height:34px}}
 </style>
+<style id="pv127Guides">
+/* Inline, optional help: scoped to Fiesta and Comunidad only. */
+:is(.pv114Party,.pv108Community) .pv127Help{--pv127-border:#ad8feb55;--pv127-bg:#302640;--pv127-text:#e4d5ff;display:block;box-sizing:border-box;min-width:0;border:1px solid var(--pv127-border);background:var(--pv127-bg);border-radius:12px;margin:5px 0 10px;overflow:hidden;text-align:left}
+.pv108Community .pv127Help{--pv127-border:#70bfd455;--pv127-bg:#21333c;--pv127-text:#c5eff9}
+:is(.pv114Party,.pv108Community) .pv127Help>summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;min-height:43px;padding:9px 13px;font-size:14px;font-weight:650;line-height:1.3;color:var(--pv127-text)}
+:is(.pv114Party,.pv108Community) .pv127Help>summary::-webkit-details-marker{display:none}
+:is(.pv114Party,.pv108Community) .pv127Help>summary::before{content:"ⓘ";font-size:18px;flex:none}
+:is(.pv114Party,.pv108Community) .pv127Help>summary::after{content:"▾";font-size:16px;margin-left:auto;flex:none}
+:is(.pv114Party,.pv108Community) .pv127Help[open]>summary::after{content:"▴"}
+:is(.pv114Party,.pv108Community) .pv127Help>summary:focus-visible{outline:2px solid var(--pv127-text);outline-offset:-3px;border-radius:11px}
+@media (hover:hover){:is(.pv114Party,.pv108Community) .pv127Help>summary:hover{background:#ffffff08}}
+:is(.pv114Party,.pv108Community) .pv127HelpBody{border-top:1px solid var(--pv127-border);padding:13px 14px 15px;color:#e1dce9;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+:is(.pv114Party,.pv108Community) .pv127HelpBody h3{font-size:15px;font-weight:650;color:var(--pv127-text);margin:14px 0 7px}
+:is(.pv114Party,.pv108Community) .pv127HelpBody>p{font-size:14px;line-height:1.55;margin:0 0 10px}
+:is(.pv114Party,.pv108Community) .pv127HelpBody ol{margin:0;padding-inline-start:22px}
+:is(.pv114Party,.pv108Community) .pv127HelpBody li{margin:0 0 7px;padding-left:2px}
+:is(.pv114Party,.pv108Community) .pv127HelpBody strong{color:#fcf9ff;font-weight:650}
+:is(.pv114Party,.pv108Community) .pv127HelpBody .pv127HelpNote{font-size:12px;line-height:1.55;color:#c8bfd6;margin:12px 0 0;padding-top:9px;border-top:1px solid #ffffff19}
+@media(max-width:480px){:is(.pv114Party,.pv108Community) .pv127Help>summary{padding:10px;font-size:14px}:is(.pv114Party,.pv108Community) .pv127HelpBody{padding:12px;font-size:14px}}
+</style>
+<style id="pv128ShareStyle">
+/* Discreet app sharing; no changes to playback, navigation or account logic. */
+#pv128ShareButton{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 13px;border:1px solid #c5a8ff35;border-radius:12px;color:#e4d6ff;background:#ffffff08;font-size:13px;font-weight:600;white-space:nowrap}
+#pv128ShareButton svg,#pv128TinyShare svg{width:19px;height:19px;flex:none}
+#pv128TinyShare{display:none}
+#pv128Share{width:min(460px,calc(100% - 28px));max-width:none;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);padding:20px;overflow:auto;overscroll-behavior:contain;margin:auto;border:1px solid #c5a8ff42;border-radius:20px;background:#1e1a2a;color:#f8f4ff;box-shadow:0 20px 80px #0009}
+#pv128Share::backdrop{background:#090711c9}
+#pv128Share .pv128ShareHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+#pv128Share h2{font-size:20px;font-weight:650;margin:0;line-height:1.25;letter-spacing:-.03em}
+#pv128Share .pv128ShareHead form{margin:0;flex:none}
+#pv128Share .pv128ShareClose{min-height:38px;padding:8px 12px;background:#633044;border:1px solid #a65c75;color:#fff1f4;border-radius:10px;font-size:13px;font-weight:600}
+#pv128Share .pv128ShareIntro{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #c5a8ff22;border-radius:15px;background:linear-gradient(135deg,#3b2b52,#262133)}
+#pv128Share .pv128ShareIntro img{width:52px;height:52px;flex:none;object-fit:contain}
+#pv128Share .pv128ShareIntro strong{font-size:17px;display:block;line-height:1.2}
+#pv128Share .pv128ShareIntro strong span{color:#c9adfa}
+#pv128Share .pv128ShareIntro p{font-size:13px;line-height:1.45;color:#dfd3ed;margin:4px 0 0}
+#pv128Share .pv128ShareOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+#pv128Share .pv128ShareAction{min-height:51px;width:100%;min-width:0;display:flex;align-items:center;gap:8px;justify-content:center;padding:10px;border:1px solid #c5a8ff29;border-radius:12px;text-align:center;background:#30283f;color:#f2eaff;text-decoration:none;font-size:14px;font-weight:600;line-height:1.25}
+#pv128Share .pv128ShareAction svg{width:19px;height:19px;flex:none}
+#pv128Share .pv128ShareAction[hidden]{display:none!important}
+#pv128Share .pv128ShareWhats{background:#1e4538;border-color:#73c7a944;color:#d3f5e6}
+#pv128Share .pv128ShareLabel{display:block;margin:15px 0 6px;color:#cfc4e0;font-size:12px;font-weight:600}
+#pv128Share #pv128ShareURL{width:100%;min-width:0;padding:10px;border:1px solid #ffffff1c;border-radius:10px;background:#252130;color:#efe7ff;font:12px system-ui,sans-serif;user-select:all;text-overflow:ellipsis}
+#pv128Share #pv128ShareStatus{font-size:13px;line-height:1.4;color:#d9c7ff;margin:8px 0 0;min-height:0}
+#pv128Share #pv128ShareStatus:empty{display:none}
+:is(#pv128ShareButton,#pv128TinyShare,#pv128Share .pv128ShareAction,#pv128Share .pv128ShareClose):focus-visible{outline:2px solid #dac5ff;outline-offset:2px}
+@media(hover:hover){#pv128ShareButton:hover,#pv128TinyShare:hover,#pv128Share .pv128ShareAction:hover{background:#46365c;border-color:#c5a8ff78}#pv128Share .pv128ShareWhats:hover{background:#285a47;border-color:#73c7a977}}
+@media(max-width:767px){#pv128ShareButton{width:38px;min-height:38px;padding:0}#pv128ShareButton span{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}#pv128Share{padding:15px}#pv128Share h2{font-size:18px}}
+@media(max-width:420px){#pv128ShareButton{width:34px;min-height:34px}}
+@media(max-width:375px){#pv128ShareButton{display:none}#pv128TinyShare{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:12px 0 0;min-height:40px;background:#3d2d54;border:1px solid #c5a8ff35;border-radius:11px;color:#e9ddff;font-size:13px;font-weight:600}#pv128Share .pv128ShareAction{font-size:13px;padding:8px 5px}}
+</style>
 </head><body>
-<header><b class="pvbrand"><span class="pvlogo" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" fill="currentColor"><rect x="5" y="15.0" width="4" height="10" rx="2"/><rect x="11" y="10.5" width="4" height="19" rx="2"/><rect x="17" y="5.0" width="4" height="30" rx="2"/><rect x="23" y="10.5" width="4" height="19" rx="2"/><rect x="29" y="15.0" width="4" height="10" rx="2"/></svg></span><span>Popular<em>Video</em><small>by Aprendeya</small></span></b><button id="pv125AboutButton" type="button" title="Acerca de PopularVideo" aria-label="Acerca de PopularVideo" aria-haspopup="dialog" aria-controls="pv125About" onclick="document.getElementById('pv125About').showModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span>Acerca de</span></button></header><main><input id="files" type="file" accept="audio/*,video/mp4,.mp3,.mp4,.m4a,.flac,.ogg,.wav" multiple hidden><form id="searchform"><input id="q" type="search" placeholder="¿Qué quieres escuchar?" aria-label="Buscar música"><button type="button" id="clearSearch" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">×</button><button class="primary">Buscar</button></form><div id="sources" hidden><button id="ytmode">YouTube</button><button id="amode">Audius</button></div>
+<header><b class="pvbrand"><span class="pvlogo" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" fill="currentColor"><rect x="5" y="15.0" width="4" height="10" rx="2"/><rect x="11" y="10.5" width="4" height="19" rx="2"/><rect x="17" y="5.0" width="4" height="30" rx="2"/><rect x="23" y="10.5" width="4" height="19" rx="2"/><rect x="29" y="15.0" width="4" height="10" rx="2"/></svg></span><span>Popular<em>Video</em><small>by Aprendeya</small></span></b><button id="pv125AboutButton" type="button" title="Acerca de PopularVideo" aria-label="Acerca de PopularVideo" aria-haspopup="dialog" aria-controls="pv125About" onclick="document.getElementById('pv125About').showModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span>Acerca de</span></button><button id="pv128ShareButton" type="button" aria-haspopup="dialog" aria-controls="pv128Share" aria-label="Compartir PopularVideo" title="Compartir aplicación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Compartir</span></button></header><main><input id="files" type="file" accept="audio/*,video/mp4,.mp3,.mp4,.m4a,.flac,.ogg,.wav" multiple hidden><form id="searchform"><input id="q" type="search" placeholder="¿Qué quieres escuchar?" aria-label="Buscar música"><button type="button" id="clearSearch" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">×</button><button class="primary">Buscar</button></form><div id="sources" hidden><button id="ytmode">YouTube</button><button id="amode">Audius</button></div>
 <section id="welcome"><h1>Tu música. Tu estilo.</h1><div class="quick"><button onclick="go('fav')">♥ Favoritos</button><button onclick="go('lists')">♫ Mis listas</button><button onclick="go('history')">◷ Historial</button><button onclick="go('stats')">▥ Estadísticas</button></div></section>
 <div id="librarytabs" hidden><button onclick="go('fav')">♥ Favoritos</button><button onclick="go('lists')">♫ Listas</button><button onclick="go('history')">◷ Historial</button><button onclick="go('stats')">▥ Estadísticas</button></div><p id="status" role="status"></p><h2 id="heading"></h2><div id="extra"></div><div id="quick29" class="quick29" hidden></div><div id="results"></div></main><div class="player"><div><section id="ytpanel" hidden><div class="line" style="justify-content:space-between"><strong id="pv123PlayerBrand">Popular<span>Video</span></strong><button id="pv123CloseVideo" onclick="closeVideo()">Cerrar ×</button><button id="expand44" onclick="expand44()">Ampliar ⛶</button></div><div id="ytframe"></div><p id="videoStatus" role="status"></p></section><div class="line mini" hidden><div class="cover" id="nowart">♫</div><strong id="now">Elige una canción</strong><button id="heart" onclick="favorite(current)" aria-label="Favorito">♡</button><button id="playbtn" class="primary" onclick="toggle()" aria-label="Reproducir o pausar">▶ Escuchar</button><button onclick="pv111UserStep(1)" aria-label="Siguiente">⏭</button></div><div id="more"><video id="localVideo" controls playsinline hidden style="width:100%;max-height:30vh"></video><audio id="audio" preload="metadata" hidden></audio><details id="queuePanel30" hidden><summary>♫ Cola de reproducción</summary><div class="controls"><button id="shuffle" onclick="shuffling=!shuffling;this.classList.toggle('active',shuffling)">⤨ Aleatorio</button><button onclick="pv111UserStep(-1)">⏮ Anterior</button><button id="repeat" onclick="repeatOne=!repeatOne;audio.loop=repeatOne;this.classList.toggle('active',repeatOne)">↻ Sin repetir</button><button id="ordered30" onclick="shuffling=false;repeatOne=false;audio.loop=lv.loop=false;refreshQueue()">▶ En orden</button></div><input id="volume17" type="hidden" value="100"><div id="queue17"></div></details></div><nav><button id="navhome" onclick="go('home')">⌂<br>Inicio</button><button id="navsearch" onclick="go('search');$('q').focus()">⌕<br>Buscar</button><button id="navlib" onclick="go('fav')">▤<br>Tu biblioteca</button></nav></div></div><dialog id="dlg"><h2>Agregar a una lista</h2><p id="listSong"></p><label for="pick">Carpeta existente</label><select id="pick" onchange="$('saveExisting').disabled=!this.value"></select><button id="saveExisting" onclick="addToList()" disabled>Guardar en carpeta seleccionada</button><hr><form id="createFromSong"><label for="folderName">Crear nueva carpeta</label><input id="folderName" placeholder="Ej.: Chayanne" maxlength="100" required><button class="primary" type="submit">Crear carpeta y guardar canción</button></form><p id="folderError" role="status"></p><button onclick="dlg.close()">Cancelar</button></dialog><dialog id="options"><h2 id="optTitle"></h2><button id="optPreview">▶ Escuchar muestra</button><button id="optQueue">＋ Añadir a la cola</button><button id="optFirst">↑ Reproducir a continuación</button><button id="pv109FirstLibrary" hidden>↑ Mover al inicio de Favoritos</button><button id="optExport" hidden>↓ Descargar archivo al dispositivo</button><button id="optDelete" hidden>Eliminar archivo local</button><button id="optList">＋ Agregar o crear carpeta</button><button id="optDismiss" hidden>Eliminar</button><button id="optRemove" hidden>− Quitar de esta carpeta</button><button onclick="$('options').close()">Cerrar</button></dialog><script>
 const $=id=>document.getElementById(id),audio=$('audio'),dlg=$('dlg');let repeatOne=false;let db,tracks=[],state={fav:[],lists:[],history:[]},view='home',current=null,queue=[],shuffling=false,url=null,pending=null,searchSeq=0;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function msg(s){$('status').textContent=s}function pv95Time(value){return Number.isFinite(value)&&value>0?value:0}
@@ -1534,7 +1585,7 @@ function pv116Trace(event,s,code=null){
 }
 function pv116Report(){
  if(!pv116Events.length)return 'Sin eventos de reproducción en esta sesión.';
- return ['PopularVideo V126 · diagnóstico local', 'Estado: -1 sin iniciar, 0 finalizado, 1 reproduciendo, 2 pausa, 3 cargando, 5 preparado.',
+ return ['PopularVideo V128 · diagnóstico local', 'Estado: -1 sin iniciar, 0 finalizado, 1 reproduciendo, 2 pausa, 3 cargando, 5 preparado.',
   ...pv116Events.map(r=>new Date(r.time).toLocaleTimeString('es-CL')+' | '+r.event+' | '+r.visibility+' | '+r.mode+' | cola '+(r.position??'—')+'/'+r.total+' | player '+(r.playerPosition??'—')+'/'+(r.playerTotal??'—')+' | estado '+(r.state??'—')+(r.code===null?'':' | código '+r.code))].join('\n');
 }
 // V111: a click in the queue selects its actual video ID, not a possibly
@@ -2694,11 +2745,37 @@ function pv119RecommendVariant(seeds,styles,related,day,variant=0,previous=[]){
 const btn=(s,f)=>{const b=document.createElement('button');b.textContent=s;b.onclick=f;return b};
 const panel=document.createElement('dialog');panel.classList.add('social53','pv108Community');panel.style.cssText='width:min(650px,94vw);max-height:85dvh;overflow:auto';document.body.append(panel);
 let seq=0,feedMode='all',feedOwner='';const table='vm42_public_lists';
+function pv127CommunityGuide(){
+ const root=document.createElement('details');root.className="pv127Help pv127CommunityHelp";
+ const summary=document.createElement('summary');summary.textContent="¿Cómo usar Comunidad?";root.append(summary);
+ const body=document.createElement('div');body.className='pv127HelpBody';
+ const add=(tag,text,parent=body)=>{const node=document.createElement(tag);node.textContent=text;parent.append(node);return node};
+ add('p',"Descubre la música que comparten otras personas y publica tus propias selecciones.");
+ for(const [heading,steps] of [["Descubre y guarda música",[["Inicia sesión gratis.","En Comunidad encontrarás canciones y listas que otras personas han publicado."],["Busca y abre una publicación.","Pulsa Abrir y elige un video para escucharlo."],["Guarda lo que te guste.","Pulsa Guardar copia en Mis listas para añadir las canciones a tu biblioteca. Con Guardar publicación podrás volver a encontrarla en la pestaña Guardadas."],["Sigue a tus autores favoritos.","Pulsa Seguir autor dentro de una publicación; revisa sus publicaciones desde Siguiendo."]]],["Comparte tus gustos",[["Publica una canción.","Usa Buscar música para publicar. En los tres puntos de un resultado, elige Publicar en Comunidad."],["Publica una lista.","En Mis listas, selecciona Comunidad en la tarjeta de tu lista. Escribe un alias público y confirma la publicación."],["Retira lo que ya no quieras compartir.","En tus propias publicaciones, pulsa Retirar. Tu lista privada no se borra."]]]]){
+  add('h3',heading);const list=add('ol','');
+  for(const [heading,description] of steps){const li=add('li','',list);add('strong',heading+' ',li);add('span',description,li)}
+ }
+ const note=add('p',"Tu alias y los nombres y referencias de videos publicados serán visibles en Comunidad. No se comparte tu correo ni archivos personales. Las preferencias de Seguir y Guardadas se conservan en este dispositivo.");note.className='pv127HelpNote';root.append(body);return root;
+}
+
+function pv127PublishGuide(){
+ const root=document.createElement('details');root.className="pv127Help pv127PublishHelp";
+ const summary=document.createElement('summary');summary.textContent="¿Cómo publicar?";root.append(summary);
+ const body=document.createElement('div');body.className='pv127HelpBody';
+ const add=(tag,text,parent=body)=>{const node=document.createElement(tag);node.textContent=text;parent.append(node);return node};
+ add('p',"Comparte la música que te gusta con otros usuarios.");
+ for(const [heading,steps] of [["Publica en tres pasos",[["Escribe tu alias público.","Usa un nombre o apodo, no tu dirección de correo."],["Confirma la publicación.","La canción o lista quedará visible para los usuarios de Comunidad."],["Retira cuando quieras.","En Comunidad, pulsa Retirar en tu publicación. Tu lista personal se conserva."]]]]){
+  add('h3',heading);const list=add('ol','');
+  for(const [heading,description] of steps){const li=add('li','',list);add('strong',heading+' ',li);add('span',description,li)}
+ }
+ const note=add('p',"No se publican archivos musicales ni tu correo; solo referencias de videos, nombre de la publicación y alias.");note.className='pv127HelpNote';root.append(body);return root;
+}
+
 function open(title){panel.replaceChildren();const h=document.createElement('h2');h.textContent=title;panel.append(h,btn('Cerrar',()=>{seq++;panel.close()}),btn('🎵 Descubre música',()=>{seq++;panel.close();nav45('community',browse);window.openDiscovery75()}));if(title==='Aprendeya Comunidad')panel.append(btn('Buscar música para publicar',()=>{seq++;panel.close();go('search');nav45('community',browse);$('q').focus()}));if(!panel.open)panel.showModal();}
 function note(s){const p=document.createElement('p');p.textContent=s;panel.append(p)}
 function valid(v){return typeof v==='string'&&/^[A-Za-z0-9_-]{11}$/.test(v)}
 function ids(l){return [...new Set(l.ids.filter(x=>typeof x==='string'&&x.startsWith('yt:')).map(x=>x.slice(3)).filter(valid))].slice(0,100)}
-async function publish(l){open(l.single45?'Publicar canción en Comunidad':'Publicar lista en Comunidad');if(!syncUser){note('Inicia sesión para publicar.');return}const user=syncUser,token=++seq;const videos=ids(l);if(!videos.length){note('Agrega videos de YouTube primero.');return}note('Solo se publicarán el alias, el nombre y hasta 100 referencias de videos. No se publica tu correo ni tus archivos personales.');const alias=document.createElement('input');alias.placeholder='Alias público (no uses tu correo)';alias.maxLength=40;panel.append(alias);const b=btn('Confirmar publicación',async()=>{if(user!==syncUser||token!==seq)return;if(!alias.value.trim())return note('Escribe un alias.');b.disabled=true;try{const r=await syncClient.from(table).upsert({owner_id:user,list_id:l.id,alias:alias.value.trim(),title:l.name.slice(0,100),videos,updated_at:new Date().toISOString()});if(r.error)throw r.error;if(token===seq&&user===syncUser)note('Lista publicada. Puedes retirarla desde Comunidad.');}catch{if(token===seq)note('No se pudo publicar. Comprueba Supabase.')}finally{b.disabled=false}});panel.append(b)}
+async function publish(l){open(l.single45?'Publicar canción en Comunidad':'Publicar lista en Comunidad');if(!syncUser){note('Inicia sesión para publicar.');return}const user=syncUser,token=++seq;const videos=ids(l);if(!videos.length){note('Agrega videos de YouTube primero.');return}note('Solo se publicarán el alias, el nombre y hasta 100 referencias de videos. No se publica tu correo ni tus archivos personales.');panel.append(pv127PublishGuide());const alias=document.createElement('input');alias.placeholder='Alias público (no uses tu correo)';alias.maxLength=40;panel.append(alias);const b=btn('Confirmar publicación',async()=>{if(user!==syncUser||token!==seq)return;if(!alias.value.trim())return note('Escribe un alias.');b.disabled=true;try{const r=await syncClient.from(table).upsert({owner_id:user,list_id:l.id,alias:alias.value.trim(),title:l.name.slice(0,100),videos,updated_at:new Date().toISOString()});if(r.error)throw r.error;if(token===seq&&user===syncUser)note('Lista publicada. Puedes retirarla desde Comunidad.');}catch{if(token===seq)note('No se pudo publicar. Comprueba Supabase.')}finally{b.disabled=false}});panel.append(b)}
 function communityThumb(video){
   const cover=document.createElement('div');cover.className='pv108Thumb';
   const fallback=document.createElement('span');fallback.textContent='♫';fallback.setAttribute('aria-hidden','true');cover.append(fallback);
@@ -2724,7 +2801,7 @@ function communityPost(l,user){
 async function browse(mode=feedMode){
   const user=syncUser;if(user!==feedOwner){feedOwner=user;feedMode='all'}
   else if(['all','follow','saved'].includes(mode))feedMode=mode;
-  const selected=feedMode;open('Aprendeya Comunidad');const token=++seq;
+  const selected=feedMode;open('Aprendeya Comunidad');const token=++seq;panel.append(pv127CommunityGuide());
   if(!user){note('Inicia sesión gratis para descubrir y publicar listas.');return}
   const prefs=pv119CommunityRead(user),tabs=document.createElement('div');tabs.className='pv119FeedTabs';
   for(const [key,label] of [['all','Todas'],['follow','Siguiendo'],['saved','Guardadas']]){
@@ -2804,6 +2881,19 @@ function pv114PartyAnnouncement(room,id,isPlaying){
 (()=>{
  let room=null,owner=null,epoch=-1,context=0,mode=null,actionBusy=false,pollInFlight=null,painted='',draftText='',draftVideo='',lobby={name:'',alias:'',code:'',controlled:true},hostExpanded=false,tabMode='queue';
  const d=document.createElement('dialog');d.classList.add('social53','pv114Party');d.setAttribute('aria-label','Popular Fiesta');document.body.append(d);
+function pv127PartyGuide(opened=false){
+ const root=document.createElement('details');root.className="pv127Help pv127PartyHelp";root.open=!!opened;
+ const summary=document.createElement('summary');summary.textContent="¿Cómo usar Fiesta?";summary.dataset.pv114Focus='pv127help';root.append(summary);
+ const body=document.createElement('div');body.className='pv127HelpBody';
+ const add=(tag,text,parent=body)=>{const node=document.createElement(tag);node.textContent=text;parent.append(node);return node};
+ add('p',"Crea una sala musical con tus amigos. Todos pueden ayudar a elegir las canciones y el anfitrión se encarga de reproducirlas.");
+ for(const [heading,steps] of [["Si quieres crear una fiesta",[["Inicia sesión y escribe tu alias.","Es el nombre con el que te verán tus invitados; no uses tu correo."],["Elige un nombre y un tipo de fiesta.","Controlada: tú apruebas las propuestas. Libre: todos pueden proponer sin aprobación previa."],["Presiona Crear fiesta.","Usa Copiar invitación o WhatsApp para enviar el enlace a tus amigos."],["Selecciona música.","En Buscar y proponer música, busca una canción y presiona 🎉 en el resultado."],["Reproduce como anfitrión.","En Canciones de la fiesta, acepta las pendientes si corresponde y pulsa ▶ en una canción aprobada. Puedes ordenar la cola, guardar la lista o finalizar la fiesta."]]],["Si te invitaron",[["Escribe tu alias y pega el código o enlace.","Pulsa Unirse. También puedes abrir directamente la invitación que te enviaron."],["Propón tus canciones.","Usa Buscar y proponer música y pulsa 🎉. Si es controlada, espera a que el anfitrión las acepte."],["Participa y comparte.","Cuando estén disponibles, los votos, reacciones y dedicatorias permiten participar desde tu dispositivo."]]]]){
+  add('h3',heading);const list=add('ol','');
+  for(const [heading,description] of steps){const li=add('li','',list);add('strong',heading+' ',li);add('span',description,li)}
+ }
+ const note=add('p',"La sala comparte propuestas y la cola de la fiesta; no sincroniza automáticamente el audio entre todos los teléfonos. Los votos y dedicatorias requieren que Fiesta 2.0 esté habilitada.");note.className='pv127HelpNote';root.append(body);return root;
+}
+
  const el=(tag,t='',parent=d,cls='')=>{const x=document.createElement(tag);if(t)x.textContent=t;if(cls)x.className=cls;parent.append(x);return x};
  const button=(t,f,parent=d,cls='',key='')=>{const b=el('button',t,parent,cls);b.type='button';b.onclick=f;if(key)b.dataset.pv114Focus=key;return b};
  const field=(tag,hint,value,parent,change)=>{const label=el('label',hint,parent),id='pv114-'+hint.replace(/[^a-zA-Z0-9]/g,'');const x=el(tag,'',parent);x.id=id;label.htmlFor=id;x.setAttribute('aria-label',hint);if(tag!=='select')x.placeholder=hint;x.value=value;x.oninput=()=>change(x.value);return x};
@@ -2866,15 +2956,17 @@ function pv114PartyAnnouncement(room,id,isPlaying){
  function section(parent,title){const s=el('section','',parent,'pv114PartySection');el('h3',title,s);return s}
  function songLabel(s){return String(s?.title||'Video guardado')}
  function paint(){
-  resetAccount();const s=capture();d.replaceChildren();
+  resetAccount();const s=capture();const guideOpen=!!d.querySelector('.pv127PartyHelp')?.open;d.replaceChildren();
   const head=el('div','',d,'pv114PartyHeader');el('h2','Popular Fiesta',head);button('Cerrar ×',()=>d.close(),head,'','close');
   status=el('p','',d,'pv114PartyStatus');status.setAttribute('role','status');
   if(!syncUser){
    setStatus('Inicia sesión gratis para crear una fiesta o participar.');
+   d.append(pv127PartyGuide(guideOpen));
    button('Mi cuenta',()=>{d.close();vm36Open(false)},d,'primary');painted='guest';restore(s);return;
   }
   if(!room){
    const f=el('div','',d,'pv114JoinForm');
+   f.append(pv127PartyGuide(guideOpen));
    const alias=field('input','Tu alias',lobby.alias,f,v=>lobby.alias=v);alias.maxLength=40;
    const name=field('input','Nombre de la fiesta',lobby.name,f,v=>lobby.name=v);name.maxLength=80;
    const modeSelect=field('select','Tipo de fiesta','',f,()=>{});modeSelect.append(new Option('Controlada · el anfitrión aprueba','true'),new Option('Libre · todos pueden proponer','false'));modeSelect.value=String(lobby.controlled);modeSelect.onchange=()=>lobby.controlled=modeSelect.value==='true';
@@ -2888,6 +2980,7 @@ function pv114PartyAnnouncement(room,id,isPlaying){
    const previous=savedRoom();if(previous)button('Recuperar última fiesta',()=>action('read',{},previous),join,'','resume');
    painted='lobby';restore(s);return;
   }
+  d.append(pv127PartyGuide(guideOpen));
   const songs=pv114PartySongs(room),approved=songs.filter(x=>x.approved),social=room.social&&typeof room.social==='object'?room.social:null;
   const hero=el('div','',d,'pv114RoomHero');el('h3',room.title||'Fiesta',hero);
   el('p',(room.host?'Anfitrión':'Invitado')+' · '+room.members+' participantes · '+(room.closed?'Finalizada':room.controlled?'Controlada':'Libre'),hero,'pv114RoomMeta');
@@ -4252,6 +4345,7 @@ function pv99AskRemove(track,list,fromQueue){
 <div class="pv125AboutTop"><h2 id="pv125AboutTitle">Acerca de PopularVideo</h2><form method="dialog"><button id="pv125AboutClose" type="submit" autofocus>Cerrar ×</button></form></div>
 <div class="pv125AboutScroll">
 <div class="pv125AboutHero"><img src="./pv-icon-192.png" width="72" height="72" alt=""><div><h3>Popular<span>Video</span></h3><p>by Aprendeya · Tu música. Tu estilo.</p></div></div>
+<button id="pv128TinyShare" type="button" aria-haspopup="dialog" aria-controls="pv128Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>Compartir aplicación</button>
 <div class="pv125AboutDate"><time datetime="2026-11-27">27 de noviembre de 2026</time> · Chile · Primera versión del proyecto</div>
 <p class="pv125AboutLead">La música que te acompaña, donde estés.</p>
 <p class="pv125AboutStory">El 27 de noviembre de 2026 nació la primera versión de Aprendeya Music, un proyecto chileno que comenzó con una idea muy sencilla: crear un espacio donde cada persona pudiera encontrar la música que ama, escucharla y organizarla a su manera. Con nuevas versiones, pruebas y mejoras, ese pequeño reproductor se transformó en PopularVideo by Aprendeya.</p>
@@ -4295,4 +4389,49 @@ function pv99AskRemove(track,list,fromQueue){
 </div>
 </div>
 </dialog>
+<dialog id="pv128Share" aria-labelledby="pv128ShareTitle">
+ <div class="pv128ShareHead"><h2 id="pv128ShareTitle">Compartir PopularVideo</h2><form method="dialog"><button class="pv128ShareClose" type="submit" autofocus>Cerrar ×</button></form></div>
+ <div class="pv128ShareIntro"><img src="./pv-icon-192.png" alt="" width="52" height="52"><div><strong>Popular<span>Video</span></strong><p>Invita a tus amigos a descubrir música, guardar sus listas y disfrutar sus videos favoritos.</p></div></div>
+ <div class="pv128ShareOptions">
+  <a id="pv128ShareWhats" class="pv128ShareAction pv128ShareWhats" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 11.6a8.7 8.7 0 0 1-13.1 7.5L3 20.5l1.4-4.6a8.7 8.7 0 1 1 16.3-4.3Z"/><path d="M8.4 8.1c.9 3.3 2.2 4.7 5.4 5.9l1.3-1.5 2.3 1.1c0 1.7-1.1 2.3-2.5 2.2-4.2-.6-7.5-3.9-8-7.1-.1-1.3.7-2.2 1.4-2.3l1.1 2.3-1 .9"/></svg> WhatsApp</a>
+  <a id="pv128ShareMail" class="pv128ShareAction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Correo</a>
+  <button id="pv128ShareCopy" type="button" class="pv128ShareAction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> Copiar enlace</button>
+  <button id="pv128ShareNative" type="button" class="pv128ShareAction" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg> Más opciones</button>
+ </div>
+ <label class="pv128ShareLabel" for="pv128ShareURL">Enlace de la aplicación</label>
+ <input id="pv128ShareURL" type="text" readonly inputmode="none" aria-label="Enlace de PopularVideo">
+ <p id="pv128ShareStatus" role="status" aria-live="polite"></p>
+</dialog>
+<script id="pv128ShareScript">
+// Use only the public landing page, never the account callback, current room or song.
+function pv128ShareData(){
+ const url='https://victorochamontero-sudo.github.io/aprendeya-music./';
+ const title='PopularVideo by Aprendeya';
+ const text='¡Te invito a conocer PopularVideo! Descubre música, crea tus listas y disfruta tus videos favoritos. Tu música. Tu estilo.';
+ const body=text+'\n\n'+url;
+ return {url,title,text,body,whatsapp:'https://wa.me/?text='+encodeURIComponent(body),mail:'mailto:?subject='+encodeURIComponent('Te invito a conocer '+title)+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n'))};
+}
+(()=>{
+ const el=id=>document.getElementById(id);
+ const d=el('pv128Share'),link=el('pv128ShareURL'),status=el('pv128ShareStatus'),native=el('pv128ShareNative');
+ const data=pv128ShareData();
+ link.value=data.url;
+ el('pv128ShareWhats').href=data.whatsapp;el('pv128ShareMail').href=data.mail;
+ const open=()=>{status.textContent='';if(!d.open)d.showModal()};
+ el('pv128ShareButton').onclick=open;el('pv128TinyShare').onclick=open;
+ function canNative(){try{return typeof navigator.share==='function'&&(!navigator.canShare||navigator.canShare({title:data.title,text:data.text,url:data.url}))}catch{return false}}
+ native.hidden=!canNative();
+ el('pv128ShareCopy').onclick=async()=>{
+   try{if(typeof navigator.clipboard?.writeText==='function'){await navigator.clipboard.writeText(data.url);status.textContent='Enlace copiado. ¡Ya puedes compartirlo!';return}}catch{}
+   // Manual selection is a fallback, including browsers that deny clipboard permission.
+   link.focus();link.select();try{if(document.execCommand?.('copy')){status.textContent='Enlace copiado. ¡Ya puedes compartirlo!';return}}catch{}
+   status.textContent='Enlace seleccionado. Pulsa Ctrl+C o mantén presionado para copiar.';
+ };
+ native.onclick=async()=>{
+   if(!canNative()){status.textContent='Usa WhatsApp, Correo o Copiar enlace.';return}
+   try{await navigator.share({title:data.title,text:data.text,url:data.url});status.textContent='Invitación preparada.'}
+   catch(e){if(e?.name!=='AbortError')status.textContent='No se pudo abrir el menú de compartir. Elige WhatsApp, Correo o Copiar enlace.'}
+ };
+})();
+</script>
 </body></html>
