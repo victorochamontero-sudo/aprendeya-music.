@@ -1,4 +1,4 @@
-<!doctype html><html lang="es" class="pv106Boot pv106NoMotion"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="124-dev">
+<!doctype html><html lang="es" class="pv106Boot pv106NoMotion"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="126-dev">
 <meta name="theme-color" content="#15131f">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./pv-icon-192.png">
@@ -1081,8 +1081,49 @@ dialog.pv114Party{width:min(780px,calc(100% - 24px));max-height:88dvh;box-sizing
 #ytpanel>.line #pv123CloseVideo:active{background:#542639}
 #ytpanel>.line #pv123CloseVideo:focus-visible{outline:2px solid #f5b1c5;outline-offset:2px}
 </style>
+<style id="pv125AboutStyle">
+/* V126: expanded welcome guide; scoped solely to the existing About dialog. */
+#pv125About .pv125AboutFeatures li{font-size:14px;line-height:1.55;padding:13px}
+#pv125About .pv125AboutFeatures strong{font-size:15px;margin-bottom:5px}
+#pv125About .pv125AboutHeading{margin-top:22px}
+#pv125About .pv126AboutStart{margin:20px 0 16px;padding:16px 18px;border:1px solid #c5a8ff29;background:#b99aff0b;border-radius:14px}
+#pv125About .pv126AboutStart h3{font-size:17px;margin:0 0 10px;color:#efe6ff}
+#pv125About .pv126AboutStart ol{margin:0;padding-inline-start:23px;color:#d9d3e5;font-size:14px;line-height:1.55}
+#pv125About .pv126AboutStart li{margin:6px 0}
+#pv125About .pv126AboutSignoff{margin:14px 0 0;color:#c9adfa;font-size:12px;line-height:1.6;text-align:center;font-weight:600}
+
+#pv125AboutButton{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 13px;border:1px solid #c5a8ff35;border-radius:12px;color:#e4d6ff;background:#ffffff08;font-size:13px;font-weight:600;white-space:nowrap}
+#pv125AboutButton svg{width:19px;height:19px;flex:none}
+@media(hover:hover){#pv125AboutButton:hover{background:#3a294e;border-color:#c5a8ff68}}
+#pv125AboutButton:focus-visible,#pv125AboutClose:focus-visible{outline:2px solid #d1baff;outline-offset:3px}
+#pv125About{width:min(700px,calc(100% - 28px));max-width:none;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);padding:0;overflow:hidden;margin:auto;border:1px solid #bda1ff42;border-radius:24px;background:#1a1724;color:#f7f4ff;box-shadow:0 24px 90px #000a}
+#pv125About::backdrop{background:#0a0811bf}
+#pv125About .pv125AboutBody{display:flex;flex-direction:column;max-height:calc(100vh - 30px);max-height:calc(100dvh - 30px)}
+#pv125About .pv125AboutTop{display:flex;flex:none;justify-content:space-between;align-items:center;gap:12px;padding:13px 22px;border-bottom:1px solid #ffffff13}
+#pv125About .pv125AboutTop h2{margin:0;font-size:15px;letter-spacing:0;font-weight:650}
+#pv125About .pv125AboutTop form{margin:0;flex:none}
+#pv125AboutClose{min-height:38px;padding:8px 13px;background:#633044;color:#fff1f4;border:1px solid #a65c75;border-radius:10px;font-weight:600;font-size:13px}
+#pv125About .pv125AboutScroll{min-height:0;overflow:auto;overscroll-behavior:contain;padding:22px;scrollbar-color:#7655a0 #1a1724}
+#pv125About .pv125AboutHero{display:flex;align-items:center;gap:16px;padding:22px;background:radial-gradient(ellipse at 85% 0%,#7041a54d,transparent 65%),linear-gradient(135deg,#36284c,#211b31);border:1px solid #c5a8ff29;border-radius:18px}
+#pv125About .pv125AboutHero img{width:72px;height:72px;object-fit:contain;flex:none}
+#pv125About .pv125AboutHero h3{font-size:clamp(24px,4vw,34px);letter-spacing:-.045em;margin:0;line-height:1.05;font-weight:750;overflow-wrap:normal}
+#pv125About .pv125AboutHero h3 span{color:#c9adfa}
+#pv125About .pv125AboutHero p{margin:7px 0 0;color:#dfd1f3;font-size:13px}
+#pv125About .pv125AboutDate{font-weight:600;color:#c6a8ff;margin-top:19px;font-size:12px}
+#pv125About .pv125AboutLead{font-size:19px;font-weight:650;letter-spacing:-.02em;margin:6px 0 8px}
+#pv125About .pv125AboutStory{font-size:14px;line-height:1.65;color:#d9d3e5;margin:0 0 18px}
+#pv125About .pv125AboutHeading{font-size:17px;margin:0 0 10px;font-weight:650}
+#pv125About .pv125AboutFeatures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 18px;padding:0;list-style:none}
+#pv125About .pv125AboutFeatures li{display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:12px;border:1px solid #ffffff13;background:#ffffff05;font-size:13px;line-height:1.45;color:#d1cbdd;overflow-wrap:anywhere}
+#pv125About .pv125AboutFeatures strong{display:block;color:#f5edff;font-size:13px;font-weight:650;margin-bottom:4px}
+#pv125About .pv125AboutGlyph{display:grid;place-items:center;flex:0 0 29px;width:29px;height:29px;border-radius:9px;background:#b99aff20;color:#d8bfff;font-size:17px;font-weight:650}
+#pv125About .pv125AboutNote{padding-top:12px;border-top:1px solid #ffffff17;margin:0;color:#aaa4b9;font-size:12px;line-height:1.6}
+@media(max-width:767px){#pv125AboutButton{width:38px;min-height:38px;padding:0}#pv125AboutButton span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}}
+@media(max-width:540px){#pv125About{width:calc(100% - 20px);border-radius:18px}#pv125About .pv125AboutTop{padding:10px 13px}#pv125About .pv125AboutScroll{padding:14px}#pv125About .pv125AboutHero{padding:14px;gap:11px}#pv125About .pv125AboutHero img{width:52px;height:52px}#pv125About .pv125AboutFeatures{grid-template-columns:1fr}}
+@media(max-width:420px){header .pvbrand{font-size:19px;gap:6px}header .pvlogo{width:32px;height:32px;flex:none}header #pvBack71{width:32px;height:32px;flex-basis:32px}header #vmAccount{min-width:0;max-width:28%;padding-inline:6px;font-size:11px}#pv125AboutButton{width:34px;min-height:34px}}
+</style>
 </head><body>
-<header><b class="pvbrand"><span class="pvlogo" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" fill="currentColor"><rect x="5" y="15.0" width="4" height="10" rx="2"/><rect x="11" y="10.5" width="4" height="19" rx="2"/><rect x="17" y="5.0" width="4" height="30" rx="2"/><rect x="23" y="10.5" width="4" height="19" rx="2"/><rect x="29" y="15.0" width="4" height="10" rx="2"/></svg></span><span>Popular<em>Video</em><small>by Aprendeya</small></span></b></header><main><input id="files" type="file" accept="audio/*,video/mp4,.mp3,.mp4,.m4a,.flac,.ogg,.wav" multiple hidden><form id="searchform"><input id="q" type="search" placeholder="¿Qué quieres escuchar?" aria-label="Buscar música"><button type="button" id="clearSearch" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">×</button><button class="primary">Buscar</button></form><div id="sources" hidden><button id="ytmode">YouTube</button><button id="amode">Audius</button></div>
+<header><b class="pvbrand"><span class="pvlogo" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" fill="currentColor"><rect x="5" y="15.0" width="4" height="10" rx="2"/><rect x="11" y="10.5" width="4" height="19" rx="2"/><rect x="17" y="5.0" width="4" height="30" rx="2"/><rect x="23" y="10.5" width="4" height="19" rx="2"/><rect x="29" y="15.0" width="4" height="10" rx="2"/></svg></span><span>Popular<em>Video</em><small>by Aprendeya</small></span></b><button id="pv125AboutButton" type="button" title="Acerca de PopularVideo" aria-label="Acerca de PopularVideo" aria-haspopup="dialog" aria-controls="pv125About" onclick="document.getElementById('pv125About').showModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span>Acerca de</span></button></header><main><input id="files" type="file" accept="audio/*,video/mp4,.mp3,.mp4,.m4a,.flac,.ogg,.wav" multiple hidden><form id="searchform"><input id="q" type="search" placeholder="¿Qué quieres escuchar?" aria-label="Buscar música"><button type="button" id="clearSearch" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">×</button><button class="primary">Buscar</button></form><div id="sources" hidden><button id="ytmode">YouTube</button><button id="amode">Audius</button></div>
 <section id="welcome"><h1>Tu música. Tu estilo.</h1><div class="quick"><button onclick="go('fav')">♥ Favoritos</button><button onclick="go('lists')">♫ Mis listas</button><button onclick="go('history')">◷ Historial</button><button onclick="go('stats')">▥ Estadísticas</button></div></section>
 <div id="librarytabs" hidden><button onclick="go('fav')">♥ Favoritos</button><button onclick="go('lists')">♫ Listas</button><button onclick="go('history')">◷ Historial</button><button onclick="go('stats')">▥ Estadísticas</button></div><p id="status" role="status"></p><h2 id="heading"></h2><div id="extra"></div><div id="quick29" class="quick29" hidden></div><div id="results"></div></main><div class="player"><div><section id="ytpanel" hidden><div class="line" style="justify-content:space-between"><strong id="pv123PlayerBrand">Popular<span>Video</span></strong><button id="pv123CloseVideo" onclick="closeVideo()">Cerrar ×</button><button id="expand44" onclick="expand44()">Ampliar ⛶</button></div><div id="ytframe"></div><p id="videoStatus" role="status"></p></section><div class="line mini" hidden><div class="cover" id="nowart">♫</div><strong id="now">Elige una canción</strong><button id="heart" onclick="favorite(current)" aria-label="Favorito">♡</button><button id="playbtn" class="primary" onclick="toggle()" aria-label="Reproducir o pausar">▶ Escuchar</button><button onclick="pv111UserStep(1)" aria-label="Siguiente">⏭</button></div><div id="more"><video id="localVideo" controls playsinline hidden style="width:100%;max-height:30vh"></video><audio id="audio" preload="metadata" hidden></audio><details id="queuePanel30" hidden><summary>♫ Cola de reproducción</summary><div class="controls"><button id="shuffle" onclick="shuffling=!shuffling;this.classList.toggle('active',shuffling)">⤨ Aleatorio</button><button onclick="pv111UserStep(-1)">⏮ Anterior</button><button id="repeat" onclick="repeatOne=!repeatOne;audio.loop=repeatOne;this.classList.toggle('active',repeatOne)">↻ Sin repetir</button><button id="ordered30" onclick="shuffling=false;repeatOne=false;audio.loop=lv.loop=false;refreshQueue()">▶ En orden</button></div><input id="volume17" type="hidden" value="100"><div id="queue17"></div></details></div><nav><button id="navhome" onclick="go('home')">⌂<br>Inicio</button><button id="navsearch" onclick="go('search');$('q').focus()">⌕<br>Buscar</button><button id="navlib" onclick="go('fav')">▤<br>Tu biblioteca</button></nav></div></div><dialog id="dlg"><h2>Agregar a una lista</h2><p id="listSong"></p><label for="pick">Carpeta existente</label><select id="pick" onchange="$('saveExisting').disabled=!this.value"></select><button id="saveExisting" onclick="addToList()" disabled>Guardar en carpeta seleccionada</button><hr><form id="createFromSong"><label for="folderName">Crear nueva carpeta</label><input id="folderName" placeholder="Ej.: Chayanne" maxlength="100" required><button class="primary" type="submit">Crear carpeta y guardar canción</button></form><p id="folderError" role="status"></p><button onclick="dlg.close()">Cancelar</button></dialog><dialog id="options"><h2 id="optTitle"></h2><button id="optPreview">▶ Escuchar muestra</button><button id="optQueue">＋ Añadir a la cola</button><button id="optFirst">↑ Reproducir a continuación</button><button id="pv109FirstLibrary" hidden>↑ Mover al inicio de Favoritos</button><button id="optExport" hidden>↓ Descargar archivo al dispositivo</button><button id="optDelete" hidden>Eliminar archivo local</button><button id="optList">＋ Agregar o crear carpeta</button><button id="optDismiss" hidden>Eliminar</button><button id="optRemove" hidden>− Quitar de esta carpeta</button><button onclick="$('options').close()">Cerrar</button></dialog><script>
 const $=id=>document.getElementById(id),audio=$('audio'),dlg=$('dlg');let repeatOne=false;let db,tracks=[],state={fav:[],lists:[],history:[]},view='home',current=null,queue=[],shuffling=false,url=null,pending=null,searchSeq=0;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function msg(s){$('status').textContent=s}function pv95Time(value){return Number.isFinite(value)&&value>0?value:0}
@@ -1493,7 +1534,7 @@ function pv116Trace(event,s,code=null){
 }
 function pv116Report(){
  if(!pv116Events.length)return 'Sin eventos de reproducción en esta sesión.';
- return ['PopularVideo V124 · diagnóstico local', 'Estado: -1 sin iniciar, 0 finalizado, 1 reproduciendo, 2 pausa, 3 cargando, 5 preparado.',
+ return ['PopularVideo V126 · diagnóstico local', 'Estado: -1 sin iniciar, 0 finalizado, 1 reproduciendo, 2 pausa, 3 cargando, 5 preparado.',
   ...pv116Events.map(r=>new Date(r.time).toLocaleTimeString('es-CL')+' | '+r.event+' | '+r.visibility+' | '+r.mode+' | cola '+(r.position??'—')+'/'+r.total+' | player '+(r.playerPosition??'—')+'/'+(r.playerTotal??'—')+' | estado '+(r.state??'—')+(r.code===null?'':' | código '+r.code))].join('\n');
 }
 // V111: a click in the queue selects its actual video ID, not a possibly
@@ -4206,4 +4247,52 @@ function pv99AskRemove(track,list,fromQueue){
  window.addEventListener('blur',close);window.addEventListener('resize',()=>{if(!dropdown.hidden&&!position())close()},{passive:true});window.visualViewport?.addEventListener('resize',()=>{if(!dropdown.hidden&&!position())close()},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)close()});
 })();
 
-</script><script id="pv106BootComplete">window.pv106Reveal?.();</script></body></html>
+</script><script id="pv106BootComplete">window.pv106Reveal?.();</script><dialog id="pv125About" aria-labelledby="pv125AboutTitle">
+<div class="pv125AboutBody">
+<div class="pv125AboutTop"><h2 id="pv125AboutTitle">Acerca de PopularVideo</h2><form method="dialog"><button id="pv125AboutClose" type="submit" autofocus>Cerrar ×</button></form></div>
+<div class="pv125AboutScroll">
+<div class="pv125AboutHero"><img src="./pv-icon-192.png" width="72" height="72" alt=""><div><h3>Popular<span>Video</span></h3><p>by Aprendeya · Tu música. Tu estilo.</p></div></div>
+<div class="pv125AboutDate"><time datetime="2026-11-27">27 de noviembre de 2026</time> · Chile · Primera versión del proyecto</div>
+<p class="pv125AboutLead">La música que te acompaña, donde estés.</p>
+<p class="pv125AboutStory">El 27 de noviembre de 2026 nació la primera versión de Aprendeya Music, un proyecto chileno que comenzó con una idea muy sencilla: crear un espacio donde cada persona pudiera encontrar la música que ama, escucharla y organizarla a su manera. Con nuevas versiones, pruebas y mejoras, ese pequeño reproductor se transformó en PopularVideo by Aprendeya.</p>
+<p class="pv125AboutStory">Hoy reunimos música, videos, listas personalizadas, descubrimiento musical y una comunidad de personas que disfrutan compartir sus gustos. Nuestro propósito es ofrecer una experiencia cercana, intuitiva y gratuita, pensada para acompañarte mientras trabajas, estudias, descansas o celebras con tus amigos. Seguimos mejorando gracias a quienes utilizan la aplicación.</p>
+<h3 class="pv125AboutHeading">Descubre y disfruta</h3>
+<ul class="pv125AboutFeatures">
+<li><span class="pv125AboutGlyph" aria-hidden="true">⌕</span><div><strong>Búsqueda inteligente</strong>Escribe el nombre de una canción, artista o grupo. Aprovecha las sugerencias y búsquedas recientes para encontrar lo que quieres escuchar con menos pasos.</div></li>
+<li><span class="pv125AboutGlyph" aria-hidden="true">♫</span><div><strong>Explora el universo musical</strong>Recorre artistas y grupos, géneros, estilos, épocas y estados de ánimo. Elige un artista recomendado o descubre nuevas canciones relacionadas con tus gustos.</div></li>
+<li><span class="pv125AboutGlyph" aria-hidden="true">✧</span><div><strong>Para descubrir hoy</strong>Encuentra recomendaciones basadas en tus favoritos e historial. Explora nuevas propuestas y vuelve a disfrutar tus estilos preferidos.</div></li>
+<li><span class="pv125AboutGlyph" aria-hidden="true">▶</span><div><strong>Reproducción a tu ritmo</strong>Elige cualquier video disponible y controla pausa, avance y retroceso. Usa la cola para escuchar en orden o aleatoriamente, repetir una canción o una lista, ordenar temas y saltar al siguiente.</div></li>
+<li><span class="pv125AboutGlyph" aria-hidden="true">⛶</span><div><strong>Videos a pantalla completa</strong>Amplía el video en tu notebook, gira el celular o utiliza Solo video para centrarte en la música. Reduce la vista para volver a navegar sin tener que empezar de nuevo.</div></li>
+<li><span class="pv125AboutGlyph" aria-hidden="true">↗</span><div><strong>Tu música mientras haces otras cosas</strong>Mantén PopularVideo abierto mientras trabajas o estudias en otra ventana. La reproducción consecutiva depende de las condiciones del navegador y del proveedor del video.</div></li>
+</ul>
+<h3 class="pv125AboutHeading">Construye tu biblioteca musical</h3>
+<ul class="pv125AboutFeatures">
+<li><span class="pv125AboutGlyph" aria-hidden="true">≡</span><div><strong>Mis listas</strong>Crea listas con los nombres que prefieras, desde tus artistas favoritos hasta música para estudiar, bailar o relajarte. Agrega canciones individualmente o guarda resultados de búsqueda, cambia el orden y quita las que ya no quieras.</div></li>
+<li><span class="pv125AboutGlyph" aria-hidden="true">♡</span><div><strong>Favoritos</strong>Marca el corazón de las canciones que más te gusten y encuéntralas después en Favoritos. También puedes reproducir tus favoritos desde una cola.</div></li>
+<li><span class="pv125AboutGlyph" aria-hidden="true">◷</span><div><strong>Historial</strong>Vuelve a encontrar los videos que escuchaste recientemente, con lo último arriba. Puedes borrar elementos de tu historial cuando lo necesites.</div></li>
+<li><span class="pv125AboutGlyph" aria-hidden="true">▥</span><div><strong>Mis estadísticas</strong>Conoce tus hábitos musicales: tiempo de escucha estimado en la aplicación y artistas destacados, según la actividad que quede registrada.</div></li>
+<li><span class="pv125AboutGlyph" aria-hidden="true">✦</span><div><strong>Mis recuerdos</strong>Revive tus periodos musicales cuando haya datos suficientes para preparar el resumen. Consulta los artistas más escuchados, tus videos destacados y tu Top 10; comparte un resumen o una tarjeta.</div></li>
+<li><span class="pv125AboutGlyph" aria-hidden="true">◎</span><div><strong>Tu cuenta, tus listas</strong>Crea una cuenta gratuita para acceder a las funciones de usuario registrado y sincronizar listas, favoritos e historial compatibles al iniciar sesión en otros dispositivos.</div></li>
+</ul>
+<h3 class="pv125AboutHeading">Comparte la música</h3>
+<ul class="pv125AboutFeatures">
+<li><span class="pv125AboutGlyph" aria-hidden="true">↗</span><div><strong>Comparte canciones y listas</strong>Envía a otras personas un enlace a una canción o lista, por ejemplo mediante WhatsApp. Puedes compartir tus selecciones y guardar las listas que te interesen iniciando sesión.</div></li>
+<li><span class="pv125AboutGlyph" aria-hidden="true">◎</span><div><strong>Comunidad</strong>Publica tus propias listas y descubre las de otros usuarios registrados. Sigue autores y guarda publicaciones para encontrarlas con mayor facilidad; estas preferencias se guardan en el dispositivo.</div></li>
+<li><span class="pv125AboutGlyph" aria-hidden="true">♪</span><div><strong>Popular Fiesta</strong>Crea una sala o participa mediante una invitación. Propón canciones para una cola compartida y, en una fiesta controlada, el anfitrión decide qué temas acepta. Las funciones dependen de la configuración del servicio.</div></li>
+<li><span class="pv125AboutGlyph" aria-hidden="true">▣</span><div><strong>Una aplicación en tu bolsillo</strong>Abre PopularVideo desde tu navegador o instálala desde un navegador compatible. Accede con su icono morado desde el celular o el escritorio, sin buscar la dirección cada vez.</div></li>
+</ul>
+<section class="pv126AboutStart" aria-labelledby="pv126AboutStartTitle">
+<h3 id="pv126AboutStartTitle">Empieza en pocos pasos</h3>
+<ol>
+<li>Busca tu canción favorita o elige una recomendación en Inicio.</li>
+<li>Presiona Escuchar y elige En orden o Aleatorio en la cola.</li>
+<li>Guarda lo que te gusta en Favoritos o en una lista personal.</li>
+<li>Crea tu cuenta gratuita para conservar tus listas compatibles y descubrir la Comunidad.</li>
+</ol>
+</section>
+<p class="pv125AboutNote"><strong>Transparencia:</strong> PopularVideo ofrece un periodo de prueba como invitado y registro gratuito. Los videos se reproducen mediante servicios externos como YouTube y requieren conexión a Internet; pueden incluir publicidad, limitaciones de reproducción y restricciones del proveedor. Las listas guardan referencias a videos, no descargas de sus archivos. Algunos recuerdos, estadísticas y preferencias se registran localmente en cada dispositivo. Los contenidos pertenecen a sus respectivos titulares.</p>
+<p class="pv126AboutSignoff">PopularVideo · Una creación de Aprendeya<br>Gracias por ser parte de nuestra historia musical.</p>
+</div>
+</div>
+</dialog>
+</body></html>
