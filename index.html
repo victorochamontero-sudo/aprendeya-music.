@@ -1,4 +1,4 @@
-<!doctype html><html lang="es" class="pv106Boot pv106NoMotion"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="114-dev">
+<!doctype html><html lang="es" class="pv106Boot pv106NoMotion"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="115-dev">
 
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" as="script">
 <script id="pv106BootGuard">
@@ -1378,6 +1378,17 @@ function pv104Transition(s,t){
  s.requested=t;s.pv102Target=t.id;s.loading=true;s.started=false;s.ended=false;s.autoplay=true;s.pv105Paused=false;s.pv105Blocked=false;
  pv92Show(t);refreshQueue();$('videoStatus').textContent='Continuando con '+t.title+'…';pv104Watch(s)
 }
+// V115: after a verified finish, desktop queues with fully valid references
+// can return to the ordinary YouTube playlist. Keep manual jumps and mobile
+// on their proven ID-based path, and respect a session's parameter failure.
+function pv115Continue(s,next){
+ if(!next)return;
+ const items=queue.map(pv112NormalizeTrack);
+ const native=!pv107Mobile()&&!repeatOne&&!s?.pv115NativeRejected&&
+  s?.plan?.direct&&items.length>1&&items.every(t=>pv112ExactId(t?.video))&&
+  new Set(items.map(t=>t.video)).size===items.length&&items.some(t=>t.id===next.id);
+ return pv111WithMode(native?'native':null,()=>play(next,queue));
+}
 function pv105ContinueEnded(){
  const s=pv92Session;
  if(!s?.ready||s.failed||s.pv104Slow||!s.started||s.lastStarted!==current||repeatOne)return false;
@@ -1385,7 +1396,7 @@ function pv105ContinueEnded(){
  const next=nextAvailable401(queue,current,new Set(),repeatList);
  if(!next)return false;
  if(!vm36Allowed()){vm36Refresh();return true}
- play(next,queue);return true;
+ pv115Continue(s,next);return true;
 }
 // V106: distinguish waiting for user interaction from a broken player.
 // Called only by the existing Escuchar control, not by a timer or autoplay event.
@@ -1465,8 +1476,12 @@ function pv944Next(s,endedId,playlist){
  const choices=plan.group.slice(at+1).concat(plan.loop?plan.group.slice(0,at):[]);
  if(plan.loop&&plan.group.length===1)choices.push(plan.group[0]);
  const available=choices.filter(t=>t.id===endedId||!blocked458(t.id));
- if(Array.isArray(playlist))for(const t of available){const index=playlist.indexOf(t.video);if(index>=0)return {track:t,index,rebuild:false}}
- const next=available[0];return next?{track:next,index:plan.ids.indexOf(next.video),rebuild:true}:null;
+ // Never skip an earlier eligible song because the provider returned a partial
+ // or reordered playlist. Rebuild from the current, validated plan if needed.
+ const next=available[0];if(!next)return null;
+ const index=plan.ids.indexOf(next.video);
+ const same=Array.isArray(playlist)&&playlist.length===plan.ids.length&&playlist.every((id,i)=>id===plan.ids[i]);
+ return {track:next,index,rebuild:!same};
 }
 function pv944ScheduleEnd(s,player){
  // Do not compete with YouTube's native transition or bypass autoplay restrictions.
@@ -1604,7 +1619,7 @@ function pv105ConfirmedEnd(s,player){
  if(!vm36Allowed()){vm36Refresh();return}
  s.ended=true;
  const next=nextAvailable401(queue,current,new Set(),repeatList);
- if(next){advanceAuto(current)}else $('videoStatus').textContent='Fin de la cola de reproducción.';
+ if(next){pv115Continue(s,next)}else $('videoStatus').textContent='Fin de la cola de reproducción.';
 }
 function pv105CheckEnd(){
  const s=pv92Session;
@@ -1656,7 +1671,7 @@ async function playVideo(t,a,force=false,parameterRecovery=false){
  if(current===t.id&&!force){toggle();return}
  const freshDesktop=pv111Mode==='direct'&&!pv107Mobile()&&pv92Session&&!pv92Session.pv107Direct;
  audio.pause();if(!force&&!freshDesktop&&pv102Reuse(t,a))return;const expanded51=document.body.classList.contains('video44');closeVideo();
- const token=videoToken,s={token,ready:false,plan:null,started:false,ended:false,failed:false,lastStarted:null,loading:true,autoplay:true,requested:t,pv102Target:t.id,pv107Direct:pv107Mobile()||pv111Mode==='direct',pv112Recovered:parameterRecovery,pv112LastError:null};pv92Session=s;
+ const token=videoToken,s={token,ready:false,plan:null,started:false,ended:false,failed:false,lastStarted:null,loading:true,autoplay:true,requested:t,pv102Target:t.id,pv107Direct:pv107Mobile()||pv111Mode==='direct',pv112Recovered:parameterRecovery,pv112LastError:null,pv115NativeRejected:parameterRecovery};pv92Session=s;
  queue=pv102Queue(t,a);pv92Show(t);refreshQueue();$('ytpanel').hidden=false;if(expanded51)expand44(true);$('ytframe').replaceChildren();
  const host=document.createElement('div');$('ytframe').append(host);$('videoStatus').textContent='Cargando video…';
  const alive=()=>pv92Session===s&&token===videoToken;
@@ -1678,7 +1693,7 @@ async function playVideo(t,a,force=false,parameterRecovery=false){
     // One bounded technical repair for the desktop invalid-parameter error,
     // only while the user's selected video is still pending. Not an autoplay
     // workaround, never used for restricted, private or deleted videos.
-    if(Number(e.data)===2&&!pv107Mobile()&&!s.pv112Recovered&&!s.pv105Blocked&&!s.started&&s.requested?.id===current&&pv112ExactId(pv112NormalizeTrack(s.requested)?.video)){
+    if(Number(e.data)===2&&!document.hidden&&!pv107Mobile()&&!s.pv112Recovered&&!s.pv105Blocked&&!s.started&&s.requested?.id===current&&pv112ExactId(pv112NormalizeTrack(s.requested)?.video)){
      s.pv112Recovered=true;const exact=pv112NormalizeTrack(s.requested);
      pv111WithMode('direct',()=>playVideo(exact,queue.slice(),true,true));return;
     }
@@ -1695,7 +1710,13 @@ async function playVideo(t,a,force=false,parameterRecovery=false){
 function setVolume17(){let v=Number($('volume17').value);audio.volume=v/100;try{videoPlayer?.setVolume(v)}catch(e){}}
 // Installed once for the entire app. No progress or time-based skipping.
 setInterval(pv105CheckEnd,1800);
-document.addEventListener('visibilitychange',pv105CheckEnd);
+function pv115Visibility(){
+ const s=pv92Session;
+ if(document.hidden){if(s)pv944CancelEnd(s);return}
+ pv105CheckEnd();
+}
+document.addEventListener('visibilitychange',pv115Visibility);
+window.addEventListener('pageshow',pv115Visibility);
 document.addEventListener('fullscreenchange',pv105CheckEnd);
 document.addEventListener('webkitfullscreenchange',pv105CheckEnd);
 window.addEventListener('focus',pv105CheckEnd);
