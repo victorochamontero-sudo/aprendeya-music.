@@ -1067,6 +1067,82 @@ dialog.pv114Party{width:min(780px,calc(100% - 24px));max-height:88dvh;box-sizing
  .pv119RecoActions{gap:6px}.pv119RecoActions button{padding:6px 9px;font-size:11px}
 }
 </style>
+<style id="pv121Work">
+/* A compact, visible workspace. Keep the original YouTube iframe accessible,
+   at least 200 x 200 CSS pixels, and never move/recreate it for layout. */
+#pv121WorkButton,#pv121WorkCinema{display:none}
+#pv121WorkButton[hidden],#pv121WorkCinema[hidden]{display:none!important}
+#pv121WorkHint[hidden]{display:none!important}
+@media (hover:hover) and (pointer:fine){
+ #ytpanel>.line #pv121WorkButton{display:block;background:#463563;color:#f4eaff;border:1px solid #c5a8ff55}
+ #pv114CinemaToolbar #pv121WorkCinema{display:block}
+}
+body.pv121Work{overflow:hidden;padding:0}
+body.pv121Work>header,body.pv121Work>main{display:none!important}
+body.pv121Work:not(.video44) .player:has(#ytpanel:not([hidden])){
+ position:fixed!important;inset:0!important;z-index:30;width:100%!important;height:100dvh!important;max-height:none!important;
+ background:radial-gradient(ellipse at 50% 0%,#302440 0%,#191722 50%,#14131c 100%);
+ padding:10px!important;box-sizing:border-box;overflow:auto
+}
+body.pv121Work:not(.video44) .player:has(#ytpanel:not([hidden]))>div{
+ display:flex;flex-direction:column;gap:8px;align-items:stretch;max-width:720px!important;
+ width:100%;min-width:200px;min-height:100%;height:auto;max-height:none;margin:0 auto;padding:0;box-sizing:border-box
+}
+body.pv121Work:not(.video44) .player #ytpanel:not([hidden]){
+ display:flex;flex-direction:column;gap:6px;flex:0 0 auto;width:100%;height:auto;max-width:none;max-height:none;margin:0;min-width:200px
+}
+body.pv121Work:not(.video44) .player #ytpanel>.line{
+ display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin:0
+}
+body.pv121Work #ytpanel>.line strong{display:none!important}
+body.pv121Work #ytpanel>.line button:not(#pv121WorkButton):not([onclick="closeVideo()"]){display:none!important}
+body.pv121Work #ytpanel>.line button{min-height:36px;flex:1 1 0;margin:0;padding:7px 9px;font-size:12px}
+body.pv121Work #ytpanel>.line #pv121WorkButton{display:block!important}
+body.pv121Work #pv121WorkHint:not([hidden]){
+ margin:0;padding:8px 10px;border:1px solid #b89cfc35;border-radius:9px;background:#282135;
+ font-size:12px;line-height:1.4;color:#ded0f2
+}
+body.pv121Work:not(.video44) .player #ytframe{
+ flex:none!important;display:block!important;box-sizing:border-box;min-width:200px;min-height:200px;
+ width:100%!important;height:clamp(200px,35dvh,405px)!important;max-height:none!important;
+ background:#000;overflow:hidden;border-radius:10px
+}
+body.pv121Work:not(.video44) .player #ytframe iframe,
+body.pv121Work:not(.video44) .player #ytframe>div{
+ display:block;width:100%!important;height:100%!important;min-width:200px;min-height:200px;
+ max-width:none!important;max-height:none!important;aspect-ratio:auto!important;border:0;margin:0
+}
+body.pv121Work:not(.video44) .player #videoStatus{
+ flex:none;max-height:64px;overflow:auto;margin:0;font-size:12px;line-height:1.35
+}
+body.pv121Work:not(.video44) .player .mini{
+ flex:0 0 auto;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;
+ min-width:0;max-width:none;min-height:48px;margin:0;padding:6px;gap:6px
+}
+body.pv121Work:not(.video44) .player .mini .cover{width:36px;height:36px;flex:none}
+body.pv121Work:not(.video44) .player #now{
+ flex:1 1 100px;min-width:0;max-width:100%;font-size:12px;white-space:normal;overflow-wrap:anywhere
+}
+body.pv121Work:not(.video44) .player .mini button{
+ flex:0 1 auto;min-height:36px;padding:6px 8px;font-size:12px;margin:0
+}
+body.pv121Work:not(.video44) .player #more{
+ display:flex;flex-direction:column;flex:1 1 auto;width:100%;min-height:0;max-height:none;overflow:hidden;margin:0;padding:0
+}
+body.pv121Work:not(.video44) .player #queuePanel30[open]{
+ display:flex;flex-direction:column;flex:1 1 auto;min-height:0;max-height:none;height:auto;overflow:hidden
+}
+body.pv121Work:not(.video44) .player #queuePanel30[open]::details-content{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+body.pv121Work:not(.video44) .player #queuePanel30>summary,
+body.pv121Work:not(.video44) .player #queuePanel30 .controls{position:relative;top:auto;flex:none}
+body.pv121Work:not(.video44) .player #queuePanel30 .controls{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:5px 0}
+body.pv121Work:not(.video44) .player #queuePanel30 .controls button{min-height:30px;font-size:11px;padding:5px 7px;margin:0}
+body.pv121Work:not(.video44) .player #queue17{
+ flex:1 1 auto;max-height:clamp(75px,calc(100dvh - 400px),320px);min-height:0;
+ overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-padding-top:0
+}
+body.pv121Work .player nav{display:none!important}
+</style>
 </head><body>
 <header><b class="pvbrand"><span class="pvlogo" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" fill="currentColor"><rect x="5" y="15.0" width="4" height="10" rx="2"/><rect x="11" y="10.5" width="4" height="19" rx="2"/><rect x="17" y="5.0" width="4" height="30" rx="2"/><rect x="23" y="10.5" width="4" height="19" rx="2"/><rect x="29" y="15.0" width="4" height="10" rx="2"/></svg></span><span>Popular<em>Video</em><small>by Aprendeya</small></span></b></header><main><input id="files" type="file" accept="audio/*,video/mp4,.mp3,.mp4,.m4a,.flac,.ogg,.wav" multiple hidden><form id="searchform"><input id="q" type="search" placeholder="¿Qué quieres escuchar?" aria-label="Buscar música"><button type="button" id="clearSearch" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">×</button><button class="primary">Buscar</button></form><div id="sources" hidden><button id="ytmode">YouTube</button><button id="amode">Audius</button></div>
 <section id="welcome"><h1>Tu música. Tu estilo.</h1><div class="quick"><button onclick="go('fav')">♥ Favoritos</button><button onclick="go('lists')">♫ Mis listas</button><button onclick="go('history')">◷ Historial</button><button onclick="go('stats')">▥ Estadísticas</button></div></section>
@@ -1479,7 +1555,7 @@ function pv116Trace(event,s,code=null){
 }
 function pv116Report(){
  if(!pv116Events.length)return 'Sin eventos de reproducción en esta sesión.';
- return ['PopularVideo V120 · diagnóstico local', 'Estado: -1 sin iniciar, 0 finalizado, 1 reproduciendo, 2 pausa, 3 cargando, 5 preparado.',
+ return ['PopularVideo V121 · diagnóstico local', 'Estado: -1 sin iniciar, 0 finalizado, 1 reproduciendo, 2 pausa, 3 cargando, 5 preparado.',
   ...pv116Events.map(r=>new Date(r.time).toLocaleTimeString('es-CL')+' | '+r.event+' | '+r.visibility+' | '+r.mode+' | cola '+(r.position??'—')+'/'+r.total+' | player '+(r.playerPosition??'—')+'/'+(r.playerTotal??'—')+' | estado '+(r.state??'—')+(r.code===null?'':' | código '+r.code))].join('\n');
 }
 // V111: a click in the queue selects its actual video ID, not a possibly
@@ -2964,7 +3040,7 @@ function pv114PartyAnnouncement(room,id,isPlaying){
  if(new URLSearchParams(location.search).has('fiesta'))open();
 })();
 </script><script id="v44script">
-function expand44(force){const on=typeof force==='boolean'?force:!document.body.classList.contains('video44');document.body.classList.toggle('video44',on&&!$('ytpanel').hidden);$('expand44').textContent=document.body.classList.contains('video44')?'Reducir ⛶':'Ampliar ⛶';}
+function expand44(force){if(force===true&&document.body.classList.contains('pv121Work'))return;const on=typeof force==='boolean'?force:!document.body.classList.contains('video44');document.body.classList.toggle('video44',on&&!$('ytpanel').hidden);$('expand44').textContent=document.body.classList.contains('video44')?'Reducir ⛶':'Ampliar ⛶';}
 (()=>{const oldGo=go;go=function(v){expand44(false);return oldGo(v)};const oldClose=closeVideo;closeVideo=function(){expand44(false);return oldClose()};const oldVideo=playVideo;playVideo=function(...args){return oldVideo(...args)};const oldRender=render;render=function(){oldRender();$('navlists')?.classList.toggle('selected',view==='lists'||view.startsWith('list:'));$('results').classList.toggle('folders442',view==='lists');if(view==='lists'){const index=pv94TrackMap();state.lists.forEach((l,i)=>{const row=$('results').children[i];if(!row)return;const cover=document.createElement('div');cover.className='cover folder44';cover.textContent='♫';const art=pv94PickCover(l,index);if(art){const img=document.createElement('img');img.decoding='async';img.src=art;img.alt='Imagen representativa de '+l.name;img.loading='lazy';img.onerror=()=>img.replaceWith('♫');cover.replaceChildren(img)}const info=row.querySelector('.info');const actions=document.createElement('div');actions.className='folder442-actions';for(const b of Array.from(row.children).filter(e=>e.tagName==='BUTTON'))actions.append(b);const coverButton=document.createElement('button');coverButton.type='button';coverButton.className='folder442-open';coverButton.setAttribute('aria-label','Abrir lista '+l.name);coverButton.onclick=()=>go('list:'+l.id);coverButton.append(cover);if(info){info.replaceChildren();const name=document.createElement('strong');name.textContent=l.name;const count=document.createElement('small');count.textContent=l.ids.length+(l.ids.length===1?' canción':' canciones');info.append(name,count)}row.classList.add('folder442');row.prepend(coverButton,actions);if(info)row.append(info)})}};render();})();
 </script><script id="v45final">(()=>{const oldGo=go;go=function(v){if(v!=='search'){return45=null;back45.hidden=true}return oldGo(v)};const oldRow=row;row=function(t,r,a){oldRow(t,r,a);const m=r.lastElementChild?.querySelector('.menu');if(!m)return;const prev=m.onclick;m.onclick=function(e){prev?.call(this,e);for(const id of ['shareSong45','pubSong45'])document.getElementById(id)?.remove();if(!/^[A-Za-z0-9_-]{11}$/.test(t.video||''))return;const d=$('options');const b=document.createElement('button');b.id='shareSong45';b.textContent='Compartir por WhatsApp';b.onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(t.title+' — '+t.artist+' https://www.youtube.com/watch?v='+t.video),'_blank','noopener');const c=document.createElement('button');c.id='pubSong45';c.textContent='Publicar en Comunidad';c.onclick=()=>{d.close();window.publishSong45(t)};d.insertBefore(b,d.lastElementChild);d.insertBefore(c,d.lastElementChild)}};render()})();</script>
 
@@ -2975,6 +3051,7 @@ function expand44(force){const on=typeof force==='boolean'?force:!document.body.
 
 <script id="v51selection">
 function selectVideo51(t,items,fromRow=false){
+ if(document.body.classList.contains('pv121Work')){if(t.id!==current)play(t,items);return}
  const alreadyExpanded=document.body.classList.contains('video44');
  if(t.video&&current===t.id&&!$('ytpanel').hidden&&!alreadyExpanded){expand44(true)}
  else{
@@ -3460,7 +3537,7 @@ function pv94RenameList(id,value,expectedOwner=syncUser,expectedEpoch=syncEpoch)
  }
  document.addEventListener('fullscreenchange',fullscreenChanged);document.addEventListener('webkitfullscreenchange',fullscreenChanged);
  window.pv97OpenCinema=()=>{
-  if(!desktop.matches||panel.hidden||!vm36Allowed()||document.querySelector('dialog[open]'))return;
+  if(!desktop.matches||panel.hidden||body.classList.contains('pv121Work')||!vm36Allowed()||document.querySelector('dialog[open]'))return;
   const details=$('queuePanel30');if(details)details.open=false;
   expand44(true);
   if(!ours()&&!fullscreenElement()&&navigator.userActivation?.isActive!==false)button.onclick();
@@ -4170,4 +4247,55 @@ function pv99AskRemove(track,list,fromQueue){
  window.addEventListener('blur',close);window.addEventListener('resize',()=>{if(!dropdown.hidden&&!position())close()},{passive:true});window.visualViewport?.addEventListener('resize',()=>{if(!dropdown.hidden&&!position())close()},{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)close()});
 })();
 
-</script><script id="pv106BootComplete">window.pv106Reveal?.();</script></body></html>
+</script><script id="pv121WorkMode">
+(()=>{
+ const body=document.body,panel=$('ytpanel'),bar=panel?.querySelector(':scope > .line');
+ const details=$('queuePanel30'),player=document.querySelector('.player');
+ if(!body||!panel||!bar||!details||!player)return;
+ const desktop=window.matchMedia('(hover: hover) and (pointer: fine)');
+ const active=()=>body.classList.contains('pv121Work');
+ const button=document.createElement('button');button.id='pv121WorkButton';button.type='button';
+ button.title='Mantener el reproductor visible junto a tu trabajo';button.textContent='Modo trabajo';button.setAttribute('aria-pressed','false');bar.append(button);
+ const hint=document.createElement('p');hint.id='pv121WorkHint';hint.hidden=true;
+ hint.textContent='Windows: presiona Win + → o Win + ← y abre Word u otra ventana al lado. Mantén el video visible.';
+ bar.after(hint);
+ const cinema=$('pv114CinemaToolbar');let cinemaButton=null;
+ if(cinema){cinemaButton=document.createElement('button');cinemaButton.type='button';cinemaButton.id='pv121WorkCinema';cinemaButton.textContent='Trabajo';cinemaButton.title=button.title;cinema.append(cinemaButton)}
+ let savedQueue=false;
+ function setWork(yes){
+  if(yes){
+   if(active()||panel.hidden||!desktop.matches||document.hidden)return;
+   savedQueue=details.open;
+   // Only change the layout of existing elements. No player calls or reloads.
+   if(body.classList.contains('video44'))expand44(false);
+   body.classList.add('pv121Work');
+   if(!details.hidden)details.open=true;
+  }else{
+   if(!active())return;
+   body.classList.remove('pv121Work');
+   if(!details.hidden)details.open=savedQueue;
+   savedQueue=false;
+  }
+  hint.hidden=!active();
+  button.textContent=active()?'Volver a la aplicación':'Modo trabajo';
+  button.setAttribute('aria-pressed',String(active()));
+  if(!panel.hidden)button.focus({preventScroll:true});
+ }
+ button.onclick=()=>setWork(!active());
+ if(cinemaButton)cinemaButton.onclick=()=>setWork(true);
+ function reconcile(){
+  if(active()&&(panel.hidden||!desktop.matches||body.classList.contains('video44')))setWork(false);
+  if(button.hidden===desktop.matches)button.hidden=!desktop.matches;
+  if(cinemaButton&&cinemaButton.hidden===desktop.matches)cinemaButton.hidden=!desktop.matches;
+ }
+ if(typeof MutationObserver==='function'){
+  const watcher=new MutationObserver(reconcile);
+  watcher.observe(panel,{attributes:true,attributeFilter:['hidden']});
+  watcher.observe(body,{attributes:true,attributeFilter:['class']});
+ }
+ desktop.addEventListener?.('change',reconcile);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active()&&!document.querySelector('dialog[open]'))setWork(false)});
+ reconcile();
+})();
+</script>
+<script id="pv106BootComplete">window.pv106Reveal?.();</script></body></html>
