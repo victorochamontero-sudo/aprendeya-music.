@@ -1,4 +1,4 @@
-<!doctype html><html lang="es" class="pv106Boot pv106NoMotion"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="116-dev">
+<!doctype html><html lang="es" class="pv106Boot pv106NoMotion"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="118-dev">
 
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" as="script">
 <script id="pv106BootGuard">
@@ -778,10 +778,10 @@ body:not(.video44){background:radial-gradient(ellipse 76% 35% at 85% 0%,hsl(var(
 .pv113SectionHeading h2,.pv113SectionHeading h3{margin:0!important;font-size:clamp(20px,2.5vw,27px)}
 .pv113SectionHeading p{margin:0;font-size:12px;color:#c8bbd8}
 .pv113RecoGrid{display:grid;grid-template-columns:minmax(0,1.24fr) repeat(3,minmax(0,1fr));gap:11px}
-button.pv113Reco{isolation:isolate;position:relative;overflow:hidden;min-width:0;min-height:118px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:left;padding:14px;border:1px solid hsl(var(--hue) 42% 57% / .28);border-radius:17px;background:linear-gradient(135deg,hsl(var(--hue) 41% 27%),#171621);box-shadow:inset 0 1px 0 #ffffff0a;color:#fff}
+button.pv113Reco{isolation:isolate;position:relative;overflow:hidden;min-width:0;min-height:156px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:left;padding:15px;border:1px solid hsl(var(--hue) 42% 57% / .28);border-radius:17px;background:linear-gradient(135deg,hsl(var(--hue) 41% 27%),#171621);box-shadow:inset 0 1px 0 #ffffff0a;color:#fff}
 .pv113Reco::after{content:'↗';position:absolute;top:9px;right:11px;display:grid;place-items:center;width:29px;height:29px;border:1px solid #ffffff35;border-radius:50%;background:#11101996;color:white;font-size:17px}
-.pv113Reco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.63;z-index:-2}
-.pv113Reco::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#121018ed,transparent 112%);z-index:-1}
+.pv113Reco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 37%;opacity:.91;z-index:-2}
+.pv113Reco::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101019 0%,#101019c9 28%,#10101940 64%,#10101908 100%);z-index:-1}
 .pv113Reco strong{font-size:clamp(16px,1.8vw,21px);font-weight:650;line-height:1.13;overflow-wrap:anywhere;text-shadow:0 2px 8px #0008;max-width:100%}
 .pv113Reco small{font-size:11px;color:#eee1fa;margin-top:5px;line-height:1.2;max-width:100%;overflow-wrap:anywhere;text-shadow:0 1px 3px #000}
 @media(hover:hover){button.pv113Reco:hover,button.pv113Era:hover{border-color:#e4d5ff9a;box-shadow:0 3px 18px #0005}}
@@ -814,7 +814,7 @@ body:not(.video44) #nowart{background:linear-gradient(145deg,hsl(var(--pv113-glo
  #welcome .quick button.pv98Shortcut{min-height:54px;padding:8px;gap:8px;border-radius:14px}
  #pv113ForYou{margin:22px 0 23px}
  .pv113RecoGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- button.pv113Reco{min-height:92px;padding:11px;border-radius:14px}
+ button.pv113Reco{min-height:128px;padding:11px;border-radius:14px}
  .pv113Reco strong{font-size:17px}
  .pv113Reco::after{width:24px;height:24px;top:7px;right:8px;font-size:14px}
  .pv113EraGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
@@ -925,6 +925,109 @@ dialog.pv114Party{width:min(780px,calc(100% - 24px));max-height:88dvh;box-sizing
 @media(orientation:landscape) and (max-height:420px) and (any-pointer:coarse){
  body.video44:not(.pv114CinemaFocus):not(.pv941QueueOpen) #ytpanel>.line button,body.video44:not(.pv114CinemaFocus):not(.pv941QueueOpen) .mini button{min-height:27px;padding:4px 3px;font-size:10px}
  body.video44:not(.pv114CinemaFocus):not(.pv941QueueOpen) #videoStatus{max-height:35px}
+}
+</style>
+<style id="pv118ReducedDesktop">
+/* A reduced desktop player has a bounded two-column dock.
+   Keep the original iframe and all playback controls in place. Only songs scroll. */
+@media (min-width:768px) and (hover:hover) and (pointer:fine){
+ body:not(.video44) .player:has(#ytpanel:not([hidden])){
+  --pv118-console:clamp(172px,47dvh,340px);
+  --pv118-nav:49px;
+  --pv118-gap:7px;
+  z-index:20;
+  padding:8px clamp(10px,2vw,28px) max(6px,env(safe-area-inset-bottom));
+  background:#181722;
+  box-shadow:0 -8px 30px #0006;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden]))>div{
+  display:grid;
+  grid-template-columns:minmax(280px,41%) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr) var(--pv118-nav);
+  grid-template-areas:"video current" "video queue" "navigation navigation";
+  gap:var(--pv118-gap) 12px;
+  height:calc(var(--pv118-console) + var(--pv118-nav) + 2 * var(--pv118-gap));
+  width:100%;max-width:1640px;min-width:0;min-height:0;align-items:stretch;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #ytpanel{
+  grid-area:video;display:flex;flex-direction:column;gap:5px;
+  min-width:0;min-height:0;width:100%;height:100%;max-width:none;margin:0;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #ytpanel>.line{
+  flex:0 0 auto;display:flex;flex-wrap:nowrap;gap:5px;min-width:0;margin:0;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #ytpanel>.line strong{display:none}
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #ytpanel>.line button{
+  flex:1 1 0;min-width:0;min-height:33px;margin:0;padding:6px 5px;font-size:11px;line-height:1.2;white-space:normal;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #ytframe{
+  flex:1 1 0;min-width:0;min-height:0;width:100%;height:auto;max-height:none;
+  display:grid;place-items:center;background:#000;border-radius:9px;overflow:hidden;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #ytframe iframe,
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #ytframe>div{
+  display:block;width:100%!important;height:100%!important;min-width:0;min-height:0;
+  max-width:none!important;max-height:none!important;aspect-ratio:auto!important;margin:0;border:0;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #videoStatus{
+  flex:0 0 auto;max-height:64px;overflow:auto;min-width:0;margin:0;font-size:11px;line-height:1.25;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #videoStatus:empty{display:none}
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) .mini{
+  grid-area:current;min-height:52px;min-width:0;max-width:none;margin:0;padding:5px 8px;gap:6px;flex-wrap:nowrap;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) .mini .cover{width:38px;height:38px;flex:none}
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #now{
+  flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) .mini button{
+  flex:0 0 auto;min-height:37px;min-width:34px;padding:6px 9px;font-size:12px;margin:0;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) .mini #playbtn{min-width:77px;min-height:37px}
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #more{
+  grid-area:queue;display:flex;flex-direction:column;align-items:stretch;min-width:0;min-height:0;
+  margin:0;padding:0;overflow:hidden;max-height:none;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #queuePanel30{min-width:0;margin:0}
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #queuePanel30[open]{
+  display:flex;flex:1 1 0;flex-direction:column;min-height:0;height:100%;max-height:none;
+  overflow:hidden;scroll-padding-top:0;
+ }
+ /* Modern details uses ::details-content as a wrapper; make it shrink as well. */
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #queuePanel30[open]::details-content{
+  display:flex;flex:1 1 0;flex-direction:column;min-height:0;overflow:hidden;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #queuePanel30>summary{
+  position:relative;top:auto;flex:0 0 auto;margin:0;padding:8px 10px;
+  min-height:35px;box-shadow:none;line-height:1.3;z-index:2;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #queuePanel30[open] .controls{
+  position:relative;top:auto;flex:0 0 auto;flex-wrap:wrap;gap:4px;
+  padding:4px 0;margin:0;min-height:0;z-index:1;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #queuePanel30 .controls button{
+  padding:6px 8px;min-height:30px;margin:0;font-size:12px;white-space:nowrap;line-height:1.15;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #queue17{
+  flex:1 1 0;min-height:0;max-height:none;overflow-x:hidden;overflow-y:auto;
+  overscroll-behavior:contain;scroll-padding-top:0;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) nav{
+  grid-area:navigation;min-height:0;margin:0;padding:0;align-items:stretch;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) nav button{min-height:0;margin:0}
+}
+@media (min-width:768px) and (hover:hover) and (pointer:fine) and (max-height:460px){
+ body:not(.video44) .player:has(#ytpanel:not([hidden])){
+  --pv118-nav:39px;--pv118-gap:4px;padding-top:5px;padding-bottom:5px;
+ }
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) .mini{min-height:44px;padding:3px 6px}
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) .mini .cover{width:32px;height:32px}
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #queuePanel30>summary{min-height:30px;padding:5px 8px}
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #queuePanel30 .controls{padding:3px 0}
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #queuePanel30 .controls button{min-height:26px;padding:4px 6px;font-size:11px}
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #ytpanel>.line button{min-height:29px;padding:4px}
+ body:not(.video44) .player:has(#ytpanel:not([hidden])) #videoStatus{max-height:40px}
 }
 </style>
 </head><body>
@@ -1339,7 +1442,7 @@ function pv116Trace(event,s,code=null){
 }
 function pv116Report(){
  if(!pv116Events.length)return 'Sin eventos de reproducción en esta sesión.';
- return ['PopularVideo V116 · diagnóstico local', 'Estado: -1 sin iniciar, 0 finalizado, 1 reproduciendo, 2 pausa, 3 cargando, 5 preparado.',
+ return ['PopularVideo V118 · diagnóstico local', 'Estado: -1 sin iniciar, 0 finalizado, 1 reproduciendo, 2 pausa, 3 cargando, 5 preparado.',
   ...pv116Events.map(r=>new Date(r.time).toLocaleTimeString('es-CL')+' | '+r.event+' | '+r.visibility+' | '+r.mode+' | cola '+(r.position??'—')+'/'+r.total+' | player '+(r.playerPosition??'—')+'/'+(r.playerTotal??'—')+' | estado '+(r.state??'—')+(r.code===null?'':' | código '+r.code))].join('\n');
 }
 // V111: a click in the queue selects its actual video ID, not a possibly
@@ -1520,11 +1623,17 @@ function pv944ScheduleEnd(s,player){
    let actual;try{actual=player.getPlaylist()}catch{actual=null}const next=pv944Next(s,endedId,actual);
    if(!next){s.ended=true;if(!plan.loop)$('videoStatus').textContent='Fin de la cola de reproducción.';return}
    s.ended=true;
-   // playVideoAt uses the existing playlist and player. Do not recreate the iframe.
+   // V117: a native end-screen fallback must not depend on playVideoAt:
+   // the provider can retain the old video even when its playlist index moves.
    if(plan.direct){
     // A single-video repeat is initiated only after the player's confirmed END.
     pv104Transition(s,next.track);
     pv92Load(s,plan,0,true);
+   }else if(plan.native&&next.index>=0){
+    pv104Transition(s,next.track);
+    // Reload the validated list at the exact next reference on the SAME iframe.
+    // Single bounded visible request; no retry after autoplay is blocked.
+    pv92Load(s,{...plan,index:next.index},0,true);
    }else if(next.rebuild&&next.index>=0){
     pv104Transition(s,next.track);
     player.loadPlaylist(plan.ids,next.index,0);player.setLoop(plan.loop);
@@ -2798,6 +2907,14 @@ b.onclick=()=>{
 
 <script id="pv68showcase">
 // Shared bounded artwork cache; retain old valid entries, deduplicate network requests.
+function pv117ArtistThumbnail(items,artist){
+ const key=value=>String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/(?:\s*[-–—]?\s*(?:vevo|topic|tema|official|oficial|music|musica|channel|canal))+$/i,'').replace(/[^\p{L}\p{N}]/gu,'');
+ const target=key(artist);if(!target)return null;
+ const eligible=items.filter(x=>!/(?:karaoke|tribute|tributo|reaction|reacci[oó]n|cover|parodia|fanmade)/i.test(x.snippet?.title||''));
+ const channel=eligible.find(x=>key(x.snippet?.channelTitle)===target);
+ const credited=eligible.find(x=>key(String(x.snippet?.title||'').split(/\s+[-–—:]\s+/)[0])===target);
+ return channel||credited||null;
+}
 function pv101CreateArtLoader({search,read,write,canStart,clock=Date.now,defer=f=>setTimeout(f,350),cancel=clearTimeout,max=160}){
  const ttl=30*86400000;
  const validUrl=u=>typeof u==='string'&&u.startsWith('https://')&&u.length<2048;
@@ -2831,10 +2948,11 @@ function pv101CreateArtLoader({search,read,write,canStart,clock=Date.now,defer=f
    active++;
    (async()=>{
     try{
-     const res=await search({q:key+(/en vivo|live performance/i.test(key)?'':' official music'),maxResults:'5'});
+     const strict=key.startsWith('@artist:'),query=strict?key.slice(8):key;
+     const res=await search({q:query+(/en vivo|live performance/i.test(query)?'':' official music'),maxResults:'5'});
      if(!res.ok)return '';
      const data=await res.json(),items=(Array.isArray(data.items)?data.items:[]).filter(x=>x.id?.videoId&&x.snippet?.thumbnails&&!/karaoke|tribute|reaction/i.test(x.snippet.title||''));
-     const item=items.find(x=>/vevo|official|topic/i.test(x.snippet.channelTitle||''))||items[0];
+     const item=strict?pv117ArtistThumbnail(items,query):(items.find(x=>/vevo|official|topic/i.test(x.snippet.channelTitle||''))||items[0]);
      const url=item?.snippet?.thumbnails?.high?.url||item?.snippet?.thumbnails?.medium?.url;
      if(!validUrl(url))return '';
      put(key,url);return url;
@@ -2852,7 +2970,7 @@ function pv101CreateArtLoader({search,read,write,canStart,clock=Date.now,defer=f
   if(hit){cache.delete(key);changed()}
   const existing=jobs.get(key);
   if(existing){existing.listeners.add(cb);return}
-  jobs.set(key,{listeners:new Set([cb])});pending.push(key);pump();
+  jobs.set(key,{listeners:new Set([cb])});if(key.startsWith('@artist:'))pending.unshift(key);else pending.push(key);pump();
  }
  return {request,invalidate,pump,flush};
 }
@@ -2865,6 +2983,10 @@ const loader=pv101CreateArtLoader({
  canStart:()=>view==='home'&&!welcome.hidden&&!document.hidden
 });
 function resolveArt(img,query){loader.request(query,url=>{if(url)img.src=url})}
+window.pv117Artwork={
+ request:(artist,callback)=>loader.request('@artist:'+artist,callback),
+ invalidate:(artist,url)=>loader.invalidate('@artist:'+artist,url)
+};
 const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
  for(const e of entries)if(e.isIntersecting){
   observer.unobserve(e.target);const img=e.target.querySelector('img');if(img)resolveArt(img,img.dataset.query)
@@ -3547,12 +3669,42 @@ function pv99AskRemove(track,list,fromQueue){
   }
   return [...artists.values()].sort((a,b)=>b.weight-a.weight).slice(0,12);
  }
+ const artworkWanted=new Set(),artworkJobs=new Map();
  function artMap(){
-  // Existing metadata only: no extra API calls on startup.
   const map=new Map(window.pv113ExistingArt||[]);
   let cache={};try{cache=JSON.parse(localStorage.getItem('pv79Artwork')||'{}')||{}}catch{}
-  for(const [name,entry] of Object.entries(cache))if(typeof entry?.url==='string'&&entry.url.startsWith('https://')&&Date.now()-entry.at<30*86400000)map.set(pv113NameKey(name),entry.url);
+  for(const [name,entry] of Object.entries(cache))if(name.startsWith('@artist:')&&typeof entry?.url==='string'&&entry.url.startsWith('https://')&&Date.now()-entry.at<30*86400000)map.set(pv113NameKey(name.slice(8)),entry.url);
   return map;
+ }
+ function addArtwork(b,name,url){
+  if(typeof url!=='string'||!url.startsWith('https://')||url.length>2048)return;
+  const img=node('img');img.src=url;img.loading='lazy';img.decoding='async';img.alt='';
+  img.onerror=()=>{
+   img.remove();window.pv117Artwork?.invalidate(name,url);
+   const key=pv113NameKey(name);if(artworkJobs.get(key)?.url===url)artworkJobs.delete(key);
+   if(!b.dataset.pv117ArtRetry&&b.isConnected!==false&&view==='home'&&!document.hidden){b.dataset.pv117ArtRetry='1';requestArtwork(b,name)}
+  };
+  b.append(img);
+ }
+ function requestArtwork(b,name){
+  const key=pv113NameKey(name),service=window.pv117Artwork;
+  if(!service||!key)return;
+  if(artworkJobs.has(key)){const job=artworkJobs.get(key);if(job.url)addArtwork(b,name,job.url);else if(!job.done)job.cards.push(b);return}
+  const job={cards:[b],url:'',done:false};artworkJobs.set(key,job);
+  service.request(name,url=>{
+   job.done=true;job.url=url||'';
+   if(url)for(const card of job.cards)if(card.isConnected!==false)addArtwork(card,name,url);
+   job.cards=[];
+  });
+ }
+ const artObserver=typeof window.IntersectionObserver==='function'?new window.IntersectionObserver(entries=>{
+  for(const e of entries)if(e.isIntersecting){artObserver.unobserve(e.target);const name=e.target.dataset.pv117Artist;if(name)requestArtwork(e.target,name)}
+ },{rootMargin:'80px'}):null;
+ function artwork(b,name,url){
+  if(url){addArtwork(b,name,url);return}
+  if(!window.pv117Artwork)return;
+  if(artObserver){b.dataset.pv117Artist=name;artObserver.observe(b);artworkWanted.add(b)}
+  else requestArtwork(b,name);
  }
  function refresh(){
   if(view!=='home'||welcome.hidden)return;
@@ -3560,15 +3712,15 @@ function pv99AskRemove(track,list,fromQueue){
   const stamp=JSON.stringify([syncUser||'guest',day,recommendations]);
   if(stamp===signature)return;
   signature=stamp;
-  const art=artMap();grid.replaceChildren();
+  const art=artMap();for(const card of artworkWanted)artObserver?.unobserve(card);artworkWanted.clear();grid.replaceChildren();
   note.textContent=recommendations.some(r=>r.match)?'Basado en tu historial y favoritos':'Una selección diferente cada día';
   for(const r of recommendations){
    const b=node('button','','pv113Reco');b.type='button';b.style.setProperty('--hue',pv113Hash(r.name)%360);
    const url=art.get(pv113NameKey(r.name));
-   if(url){const img=node('img');img.src=url;img.loading='lazy';img.decoding='async';img.alt='';img.onerror=()=>img.remove();b.append(img)}
+   if(url)artwork(b,r.name,url);
    b.append(node('strong',r.name),node('small',r.match?'Si te gusta '+r.reason:r.reason));
    b.onclick=()=>{const related=pv95Styles[r.reason]?pv95StyleContext(r.reason):null;pv95OpenQuery(related?.choices.find(c=>pv113NameKey(c.label)===pv113NameKey(r.name))?.query||r.name,related||undefined)};
-   grid.append(b);
+   grid.append(b);if(!url)artwork(b,r.name,'');
   }
   forYou.hidden=!recommendations.length;
  }
