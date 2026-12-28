@@ -1,4 +1,4 @@
-<!doctype html><html lang="es" class="pv106Boot pv106NoMotion"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="113-dev">
+<!doctype html><html lang="es" class="pv106Boot pv106NoMotion"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="114-dev">
 
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" as="script">
 <script id="pv106BootGuard">
@@ -825,6 +825,107 @@ body:not(.video44) #nowart{background:linear-gradient(145deg,hsl(var(--pv113-glo
 }
 @media(max-width:359px){#welcome h1{font-size:28px}.pv113Reco strong{font-size:14px}.pv113Era strong{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.pv113Reco,.pv113Era,.pvstory .pvslide{animation:none!important;transition:none!important}}
+</style>
+<style id="pv114Experience">
+/* Cinema 2.0: the film surface and every YouTube-native control remain visible.
+   The app controls occupy their own row, never an overlapping video layer. */
+#pv114CinemaButton,#pv114CinemaToolbar{display:none}
+body.video44 #pv114CinemaButton{display:block;background:#42325d;color:#f5eaff;border:1px solid #c5a8ff4a;min-height:33px}
+#pv114CinemaToolbar[hidden]{display:none!important}
+body.video44.pv114CinemaFocus .player{
+ position:fixed;inset:0;padding:max(4px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));
+ box-sizing:border-box;height:100%;height:100dvh;max-height:100dvh;overflow:hidden;background:#08080b;
+}
+body.video44.pv114CinemaFocus .player>div{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto auto!important;gap:4px;width:100%;height:100%;max-width:none;max-height:100%;min-width:0;min-height:0;align-items:stretch
+}
+body.video44.pv114CinemaFocus #ytpanel:not([hidden]){display:contents!important}
+body.video44.pv114CinemaFocus #ytframe{
+ grid-column:1;grid-row:1;align-self:stretch;min-width:0;min-height:0;max-height:none;width:100%;height:100%;background:#000;display:grid;place-items:center;border-radius:0;
+}
+body.video44.pv114CinemaFocus #ytframe iframe,body.video44.pv114CinemaFocus #ytframe>div{
+ width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-width:0;min-height:0;aspect-ratio:auto!important;border:0;margin:0;
+}
+body.video44.pv114CinemaFocus #ytpanel>.line,body.video44.pv114CinemaFocus .mini,body.video44.pv114CinemaFocus #more,body.video44.pv114CinemaFocus nav{display:none!important}
+body.video44.pv114CinemaFocus #videoStatus{grid-column:1;grid-row:3;max-height:min(70px,20dvh);overflow:auto;margin:0 8px;font-size:11px;line-height:1.2;min-width:0}
+body.video44.pv114CinemaFocus #videoStatus:empty{display:none}
+body.video44.pv114CinemaFocus #videoStatus .pv104Actions{display:flex}
+body.video44.pv114CinemaFocus #pv114CinemaToolbar:not([hidden]){
+ display:flex;grid-column:1;grid-row:2;align-items:center;gap:6px;min-width:0;background:#15131c;padding:4px;border-radius:9px
+}
+#pv114CinemaToolbar button{white-space:nowrap;min-height:37px;padding:7px 12px;font-size:12px;border-radius:8px;background:#282334}
+#pv114CinemaToolbar button:first-child{background:#463164;color:#fff}
+#pv114CinemaTitle{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:3px;font-size:12px;color:#e7ddef}
+@media(max-width:480px){
+ #pv114CinemaToolbar{gap:4px}
+ #pv114CinemaToolbar button{min-height:36px;padding:6px 8px}
+ #pv114CinemaTitle{display:none}
+ #pv114CinemaToolbar button:first-child{margin-right:auto}
+}
+@media(orientation:landscape) and (max-height:650px) and (any-pointer:coarse){
+ body.video44 #pv114CinemaButton{min-height:28px;padding:4px 3px;font-size:10px}
+ #pv114CinemaToolbar button{min-height:34px}
+}
+/* Fiesta 2.0 · a real room shared across devices, not a second library. */
+dialog.pv114Party{width:min(780px,calc(100% - 24px));max-height:88dvh;box-sizing:border-box;overflow:auto;padding:clamp(14px,3vw,24px);background:#1c1a27;border:1px solid #c5a8ff35;color:#f8f4ff}
+.pv114Party h2,.pv114Party h3{margin:0;line-height:1.25;overflow-wrap:anywhere}
+.pv114Party h2{font-size:24px}
+.pv114Party p{margin:6px 0;line-height:1.35}
+.pv114Party .pv114PartyHeader{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.pv114Party .pv114RoomHero{background:radial-gradient(ellipse at 100% 0%,#7946ba75,transparent 65%),linear-gradient(145deg,#382850,#252039);border:1px solid #a182d441;border-radius:19px;padding:17px;margin:8px 0 12px}
+.pv114Party .pv114RoomHero h3{font-size:clamp(22px,5vw,31px);font-weight:700;letter-spacing:-.04em}
+.pv114Party .pv114RoomMeta{font-size:12px;color:#e1d4f4}
+.pv114Party .pv114PartyActions,.pv114Party .pv114PartyRowActions,.pv114Party .pv114Reactions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pv114Party button{margin:0;min-height:39px;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+.pv114Party button.primary{background:#c5a8ff;color:#211436}
+.pv114Party input,.pv114Party select,.pv114Party textarea{width:100%;min-width:0;font-size:14px;border-radius:11px}
+.pv114Party input,.pv114Party select{min-height:43px}
+.pv114Party label{display:block;margin:7px 0 4px;font-size:12px;color:#dfd4ed}
+.pv114Party .pv114JoinForm{display:grid;gap:8px}
+.pv114Party .pv114PartyStatus{font-size:12px;color:#ccbae8;overflow-wrap:anywhere;min-height:18px}
+.pv114Party .pv114PartySection{margin:18px 0 0}
+.pv114Party .pv114PartySection h3{font-size:18px;margin-bottom:8px}
+.pv114Party .pv114SongRow{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid #ffffff10;border-radius:13px;background:#24212f;padding:8px;margin:5px 0}
+.pv114Party .pv114SongRow[data-current="true"]{border-color:#c5a8ff;background:#463160}
+.pv114Party .pv114SongRow .pv114SongArt{width:62px;aspect-ratio:16/10;border-radius:8px;object-fit:cover;background:#40305a}
+.pv114Party .pv114SongRow .pv114SongText{min-width:0}
+.pv114Party .pv114SongRow strong{display:block;font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+.pv114Party .pv114SongRow small{display:block;color:#cfc4dc;font-size:11px;line-height:1.25;margin-top:5px;overflow-wrap:anywhere}
+.pv114Party .pv114PartyRowActions{justify-content:flex-end;max-width:238px}
+.pv114Party .pv114PartyRowActions button{min-height:36px;padding:7px 10px;font-size:12px}
+.pv114Party button[aria-pressed="true"]{background:#5a3e76;border-color:#c8a5ff;color:#f7edff}
+.pv114Party .pv114Vote{background:#332941;color:#e9d8ff;border-color:#8f75be4a}
+.pv114Party .pv114Reaction{min-width:54px;background:#2a243b;border:1px solid #ffffff18;font-size:16px}
+.pv114Party .pv114Rank{padding:7px 10px;margin:4px 0;border-radius:10px;background:#2e263d;display:flex;justify-content:space-between;gap:8px;font-size:13px;overflow-wrap:anywhere}
+.pv114Party .pv114Rank span:first-child{min-width:0}
+.pv114Party .pv114Rank span:last-child{white-space:nowrap;flex-shrink:0;color:#e4caff;font-weight:650}
+.pv114Party .pv114Dedication{border:1px solid #ffffff15;background:#282334;border-radius:12px;padding:10px 12px;margin-top:7px;overflow-wrap:anywhere}
+.pv114Party .pv114Dedication strong{font-size:13px;color:#dec9f9;display:block}
+.pv114Party .pv114Dedication p{font-size:14px;color:#f4eff9;white-space:pre-wrap}
+.pv114Party .pv114Dedication small{font-size:11px;color:#cfc4dc}
+.pv114Party .pv114Dedication button{min-height:32px;font-size:11px;padding:4px 8px;margin-top:5px}
+.pv114Party .pv114HostTools{margin-top:8px}
+.pv114Party .pv114HostTools>summary{cursor:pointer;font-size:13px;padding:9px 0;color:#dcc7fa}
+.pv114Party .pv114DedicationForm{display:grid;gap:7px;margin-top:10px}
+.pv114Party .pv114DedicationForm textarea{resize:vertical;min-height:64px;padding:10px}
+.pv114Party .pv114Muted{font-size:12px;color:#c9bfd9}
+@media(max-width:580px){
+ dialog.pv114Party{padding:12px;max-height:91dvh}
+ .pv114Party .pv114SongRow{grid-template-columns:52px minmax(0,1fr);gap:7px;padding:8px}
+ .pv114Party .pv114SongRow .pv114SongArt{width:52px}
+ .pv114Party .pv114PartyRowActions{grid-column:2;max-width:none;justify-content:flex-start}
+ .pv114Party .pv114PartyRowActions button{min-height:34px;font-size:12px;padding:6px 8px}
+ .pv114Party .pv114RoomHero{padding:13px}
+ .pv114Party .pv114PartyActions button{flex:1 1 auto;min-height:40px}
+}
+
+.pv114Party .pv114PartyHeader{position:sticky;top:-1px;z-index:4;background:#1c1a27;padding-bottom:5px}
+.pv114Party .pv114PartyStatus:empty{display:none}
+.pv114Party .pv114PartyStatus:not(:empty){position:sticky;top:47px;z-index:3;background:#302442;border:1px solid #9874c54a;border-radius:8px;padding:8px}
+@media(orientation:landscape) and (max-height:420px) and (any-pointer:coarse){
+ body.video44:not(.pv114CinemaFocus):not(.pv941QueueOpen) #ytpanel>.line button,body.video44:not(.pv114CinemaFocus):not(.pv941QueueOpen) .mini button{min-height:27px;padding:4px 3px;font-size:10px}
+ body.video44:not(.pv114CinemaFocus):not(.pv941QueueOpen) #videoStatus{max-height:35px}
+}
 </style>
 </head><body>
 <header><b class="pvbrand"><span class="pvlogo" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" fill="currentColor"><rect x="5" y="15.0" width="4" height="10" rx="2"/><rect x="11" y="10.5" width="4" height="19" rx="2"/><rect x="17" y="5.0" width="4" height="30" rx="2"/><rect x="23" y="10.5" width="4" height="19" rx="2"/><rect x="29" y="15.0" width="4" height="10" rx="2"/></svg></span><span>Popular<em>Video</em><small>by Aprendeya</small></span></b></header><main><input id="files" type="file" accept="audio/*,video/mp4,.mp3,.mp4,.m4a,.flac,.ogg,.wav" multiple hidden><form id="searchform"><input id="q" type="search" placeholder="¿Qué quieres escuchar?" aria-label="Buscar música"><button type="button" id="clearSearch" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">×</button><button class="primary">Buscar</button></form><div id="sources" hidden><button id="ytmode">YouTube</button><button id="amode">Audius</button></div>
@@ -2121,21 +2222,281 @@ async function browse(){
 function detail(l){open(l.title);++seq;const user=syncUser;const single=String(l.list_id).startsWith('45000000-');const items=(Array.isArray(l.videos)?l.videos:[]).filter(valid).map(v=>tracks.find(t=>t.id==='yt:'+v)||{id:'yt:'+v,video:v,title:single?l.title:'Video de YouTube · '+v,artist:'Lista de '+l.alias,art:'https://i.ytimg.com/vi/'+v+'/mqdefault.jpg'});const by=document.createElement('p');by.className='pv108DetailAlias';by.textContent='Publicado por '+l.alias;panel.querySelector('h2').after(by);for(const t of items){const b=btn('▶ '+t.title,()=>{panel.close();play(t,items)});b.style.cssText='display:block;width:100%;text-align:left;margin:5px 0';panel.append(b)}const saveBtn=btn('Guardar copia en Mis listas',async()=>{if(!user||user!==syncUser||!db)return;saveBtn.disabled=true;try{for(const t of items)if(!tracks.some(x=>x.id===t.id))await put(t);if(user!==syncUser)return;const name=l.title.slice(0,100);let target=pv94FindList(name);if(!target){target={id:crypto.randomUUID(),name,ids:[]};state.lists.push(target);window.vm37Event?.('list')}const before=target.ids.length;pv99AddFolderIds(target,items.map(t=>t.id));for(let i=before;i<target.ids.length;i++)window.vm37Event?.('song');save();load();panel.close();go('lists');msg('Lista guardada')}catch{note('No se pudo guardar.')}finally{saveBtn.disabled=false}});panel.append(saveBtn,btn('Volver a Comunidad',browse))}
 window.publishSong45=t=>publish({id:'45000000-'+Array.from(t.video).map(c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join('').padEnd(24,'0').replace(/^(....)(....)(....)(............)$/,'$1-$2-$3-$4'),name:t.title,ids:['yt:'+t.video],single45:true});const home=btn('🌎 Comunidad',browse);home.style.cssText='background:#275c83;color:white';$('welcome').querySelector('.quick').append(home);const libCommunity=btn('🌎 Comunidad',browse);libCommunity.classList.add('pvCommunity75');$('librarytabs').append(libCommunity);const previous=render;render=function(){previous();if(view==='lists'){const rows=$('results').children;state.lists.forEach((l,i)=>rows[i]?.append(btn('Comunidad',()=>{const latest=state.lists.find(x=>x.id===l.id);if(latest)publish(latest);else msg('La lista ya no existe')})))}else if(view.startsWith('list:')){const l=state.lists.find(x=>x.id===view.slice(5));/* publicar disponible en la tarjeta */}};render();
 })();
-</script><script id="party43">(()=>{
-let room=null,owner=null,busy=false;const d=document.createElement('dialog');d.classList.add('social53');d.style.cssText='width:min(680px,94vw);max-height:85dvh;overflow:auto';document.body.append(d);const el=(tag,t,parent=d)=>{let x=document.createElement(tag);x.textContent=t;parent.append(x);return x};const button=(t,f,parent=d)=>{let b=el('button',t,parent);b.onclick=f;return b};const input=(hint,parent=d)=>{let x=el('input','',parent);x.placeholder=hint;x.setAttribute('aria-label',hint);return x};let status=el('p','');function error(e){status.textContent=e.message||'Error de conexión'}
-async function rpc(a,p={},id=room?.id||null){if(!syncUser||!syncClient)throw Error('Inicia sesión gratis');let user=syncUser;let x=await syncClient.rpc('vm43_action',{a,r:id,p});if(x.error)throw x.error;if(user!==syncUser)throw Error('La sesión cambió');owner=user;room=x.data;try{localStorage.setItem('vm43-room-'+user,room.id)}catch{}return room}
-function act(a,p){return async()=>{try{await rpc(a,p);paint()}catch(e){error(e)}}}
-function open(){if(!d.open)d.showModal();if(owner!==syncUser)room=null;paint()}
-function paint(){d.replaceChildren();el('h2','🎉 Aprendeya Fiesta');button('Cerrar',()=>d.close());status=el('p','');if(!syncUser){status.textContent='Inicia sesión gratis para participar.';return}if(!room){let n=input('Nombre de la fiesta'),alias=input('Tu alias'),mode=el('select','');mode.append(new Option('Fiesta controlada','true'),new Option('Fiesta libre','false'));button('Crear fiesta',async()=>{try{await rpc('create',{title:n.value,alias:alias.value,controlled:mode.value==='true'});paint()}catch(e){error(e)}});let code=input('Código de invitación');code.value=new URLSearchParams(location.search).get('fiesta')||'';button('Unirse',async()=>{try{await rpc('join',{alias:alias.value},code.value.trim());paint()}catch(e){error(e)}});let saved=localStorage.getItem('vm43-room-'+syncUser);if(saved)button('Recuperar última fiesta',async()=>{try{await rpc('read',{},saved);paint()}catch(e){error(e)}});return}
-el('h3',room.title);el('p',(room.host?'👑 Anfitrión':'Invitado')+' · '+room.members+' participantes · '+(room.closed?'Finalizada':room.controlled?'Controlada':'Libre'));let link=new URL(location.href);link.search='';link.hash='';link.searchParams.set('fiesta',room.id);button('Copiar invitación',async()=>{try{await navigator.clipboard.writeText(link.href);status.textContent='Invitación copiada'}catch{status.textContent=link.href}});button('WhatsApp',()=>window.open('https://wa.me/?text='+encodeURIComponent('Únete a mi fiesta: '+link.href),'_blank','noopener'));button('Actualizar',act('read'));button('Otra fiesta',()=>{room=null;paint()});if(!room.closed){if(room.host){button(room.controlled?'Cambiar a libre':'Cambiar a controlada',act('mode',{controlled:!room.controlled}));button('Finalizar',()=>{if(confirm('¿Finalizar fiesta?'))act('close',{})()})}button('Buscar y proponer música',()=>{d.close();go('search');nav45('party',open);$('q').focus();msg('Busca música y pulsa 🎉 en el resultado para proponerla.')})}
-el('p','Sonando: '+(room.songs.find(s=>s.video===room.current)?.title||'Sin canción anunciada'));let approved=room.songs.filter(s=>s.approved);el('p',approved.length+' canciones listas · '+(room.songs.length-approved.length)+' pendientes').className='socialcount53';function track(s){return {id:'yt:'+s.video,video:s.video,title:s.title,artist:s.artist,art:'https://i.ytimg.com/vi/'+s.video+'/mqdefault.jpg'}}
-for(let s of room.songs){let line=el('div','');line.className='track';let info=el('div','',line);info.className='info';el('strong',s.title,info);let meta=el('div',[s.artist,s.alias?'Propuesta por: '+s.alias:'',s.approved?'':'Pendiente'].filter(Boolean).join(' · '),info);meta.style.cssText='font-size:12px;opacity:.75;margin-top:4px;overflow-wrap:anywhere';if(room.host&&!room.closed){if(!s.approved)button('Aceptar',act('approve',{video:s.video}),line);else button('▶',async()=>{try{await rpc('playing',{video:s.video});d.close();play(track(s),approved.map(track))}catch(e){error(e)}},line);button('×',act('remove',{video:s.video}),line);let i=room.songs.indexOf(s);if(i>0)button('↑',act('move',{video:s.video,other:room.songs[i-1].video}),line)}}
-if(room.host)button('Guardar lista en mi biblioteca',async()=>{try{if(!db)throw Error('Biblioteca no disponible');const ownerAtSave=syncUser,epochAtSave=syncEpoch,title=pv94CleanName(room.title)||'Fiesta';const catalog=pv94TrackMap();const items=approved.map(song=>{const t=track(song);return catalog.get(t.id)||t});if(!items.length){status.textContent='No hay canciones aprobadas';return}await pv93PutMany(items);if(ownerAtSave!==syncUser||epochAtSave!==syncEpoch)return;let l=pv94FindList(title);if(!l){l={id:crypto.randomUUID(),name:title,ids:[]};state.lists.push(l);window.vm37Event?.('list')}const known=pv94TrackMap();for(const t of items)known.set(t.id,t);tracks=[...known.values()];const added=quickInsert29(l,items.map(t=>t.id));save();for(let i=0;i<added;i++)window.vm37Event?.('song');load();status.textContent=added?added+' canciones guardadas':'La lista ya está guardada'}catch(e){error(e)}})
+</script><script id="party43">
+// Shared room helpers: old RPC remains a safe fallback until the additive SQL is installed.
+function pv114PartyMissing(err){
+ return !!err&&['PGRST202','42883'].includes(String(err.code))&&/vm114_party_action/i.test(String(err.message||'')+' '+String(err.details||''));
 }
-let old=row;row=function(t,r,a){old(t,r,a);if(room&&!room.closed&&owner===syncUser&&t.video){let b=button('🎉',async()=>{try{await rpc('add',{video:t.video,title:t.title,artist:t.artist});msg('Propuesta enviada a '+room.title)}catch(e){msg(e.message||'No se pudo proponer')}},r.lastElementChild);b.title='Proponer a la fiesta';b.setAttribute('aria-label',b.title)}};
-let nav=button('♫ Listas',()=>go('lists'),document.querySelector('.player nav'));nav.id='navlists';let home=button('🎉 Fiesta',open,$('welcome').querySelector('.quick'));home.style.background='#753dbb';
-let last=null;setInterval(async()=>{if(document.hidden||!room||owner!==syncUser||busy||room.closed)return;busy=true;try{if(room.host&&current?.startsWith('yt:')&&videoPlaying&&current!==last&&room.songs.some(s=>s.approved&&'yt:'+s.video===current)){last=current;await rpc('playing',{video:current.slice(3)})}else await rpc('read');if(d.open&&!d.contains(document.activeElement))paint();else if(d.open&&document.activeElement===document.body)paint()}catch{}finally{busy=false}},5000);
-if(new URLSearchParams(location.search).has('fiesta'))open();
+const pv114PartySocialActions=new Set(['vote','react','dedicate','remove_dedication']);
+async function pv114PartyRequest(client,mode,a,r,p){
+ const args={a,r,p};
+ if(mode!=='legacy'){
+  const x=await client.rpc('vm114_party_action',args);
+  if(!x.error)return {data:x.data,mode:'social'};
+  if(!pv114PartyMissing(x.error))throw x.error;
+ }
+ if(pv114PartySocialActions.has(a))throw Error('Las funciones sociales se activan instalando la actualización de Fiesta en Supabase.');
+ const legacy=await client.rpc('vm43_action',args);
+ if(legacy.error)throw legacy.error;
+ return {data:legacy.data,mode:'legacy'};
+}
+function pv114PartySongs(room){
+ return (Array.isArray(room?.songs)?room.songs:[]).filter(s=>s&&pv112ExactId(s.video));
+}
+function pv114PartyTrack(s){
+ if(!pv112ExactId(s?.video))return null;
+ return {id:'yt:'+s.video,video:s.video,title:String(s.title||'Video guardado'),artist:String(s.artist||'YouTube'),art:'https://i.ytimg.com/vi/'+s.video+'/mqdefault.jpg'};
+}
+function pv114PartyVotes(room,video){
+ const v=room?.social?.votes?.[video],count=Number(v?.count);
+ return {count:Number.isFinite(count)&&count>0?Math.floor(count):0,mine:v?.mine===true};
+}
+function pv114PartyRank(room){
+ return pv114PartySongs(room).map((song,index)=>({song,index,votes:pv114PartyVotes(room,song.video).count}))
+  .filter(x=>x.votes>0).sort((a,b)=>b.votes-a.votes||a.index-b.index);
+}
+function pv114PartyAnnouncement(room,id,isPlaying){
+ if(!room?.host||room.closed||!isPlaying||typeof id!=='string'||!id.startsWith('yt:'))return null;
+ const v=id.slice(3);return pv112ExactId(v)&&v!==room.current&&pv114PartySongs(room).some(s=>s.video===v&&s.approved)?v:null;
+}
+(()=>{
+ let room=null,owner=null,epoch=-1,context=0,mode=null,actionBusy=false,pollInFlight=null,painted='',draftText='',draftVideo='',lobby={name:'',alias:'',code:'',controlled:true},hostExpanded=false,tabMode='queue';
+ const d=document.createElement('dialog');d.classList.add('social53','pv114Party');d.setAttribute('aria-label','Popular Fiesta');document.body.append(d);
+ const el=(tag,t='',parent=d,cls='')=>{const x=document.createElement(tag);if(t)x.textContent=t;if(cls)x.className=cls;parent.append(x);return x};
+ const button=(t,f,parent=d,cls='',key='')=>{const b=el('button',t,parent,cls);b.type='button';b.onclick=f;if(key)b.dataset.pv114Focus=key;return b};
+ const field=(tag,hint,value,parent,change)=>{const label=el('label',hint,parent),id='pv114-'+hint.replace(/[^a-zA-Z0-9]/g,'');const x=el(tag,'',parent);x.id=id;label.htmlFor=id;x.setAttribute('aria-label',hint);if(tag!=='select')x.placeholder=hint;x.value=value;x.oninput=()=>change(x.value);return x};
+ let status=null;
+ const setStatus=t=>{if(status)status.textContent=t||''};
+ const errText=e=>e?.message||'No se pudo conectar con la fiesta. Intenta de nuevo.';
+ const savedRoom=()=>{try{return localStorage.getItem('vm43-room-'+syncUser)||''}catch{return ''}};
+ function resetAccount(){
+  if(owner===syncUser&&epoch===syncEpoch)return false;
+  context++;owner=syncUser;epoch=syncEpoch;room=null;mode=null;painted='';draftText='';draftVideo='';hostExpanded=false;tabMode='queue';
+  lobby={name:'',alias:'',code:new URLSearchParams(location.search).get('fiesta')||'',controlled:true};
+  return true;
+ }
+ async function request(a,p={},id=room?.id||null){
+  const user=syncUser,session=syncEpoch,generation=context,client=syncClient,oldMode=mode;
+  if(!user||!client)throw Error('Inicia sesión gratis');
+  const result=await pv114PartyRequest(client,oldMode,a,id,p);
+  if(syncUser!==user||syncEpoch!==session||context!==generation)return null;
+  if(!result.data||typeof result.data.id!=='string'||!Array.isArray(result.data.songs))throw Error('La respuesta de la fiesta no es válida');
+  mode=result.mode;room=result.data;owner=user;epoch=session;
+  try{localStorage.setItem('vm43-room-'+user,room.id)}catch{}
+  return room;
+ }
+ async function action(a,p={},id=room?.id||null,after=null,quiet=false){
+  if(actionBusy)return;
+  const changedAccount=resetAccount();if(changedAccount&&a!=='create'&&a!=='join'){if(d.open)paint();return}
+  const generation=context,user=syncUser,session=syncEpoch;
+  actionBusy=true;
+  if(!quiet)setStatus('Actualizando…');
+  try{
+   if(pollInFlight)await pollInFlight;
+   if(generation!==context||user!==syncUser||session!==syncEpoch)return;
+   const data=await request(a,p,id);if(!data)return;
+   if(typeof after==='function')after(data);
+   if(d.open)paint();
+   if(!quiet)setStatus(a==='vote'?'Voto actualizado':a==='react'?'Reacción actualizada':a==='dedicate'?'Dedicatoria enviada':a==='remove_dedication'?'Dedicatoria retirada':a==='add'?'Propuesta enviada':'');
+  }catch(e){
+   if(generation===context&&user===syncUser&&session===syncEpoch){if(d.open)setStatus(errText(e));else msg(errText(e))}
+  }finally{actionBusy=false}
+ }
+ function act(a,p){return ()=>action(a,p)}
+ function other(){
+  context++;room=null;painted='';draftText='';draftVideo='';hostExpanded=false;tabMode='queue';paint()
+ }
+ function open(){
+  resetAccount();
+  if(!d.open)d.showModal();
+  if(mode==='legacy')mode=null; // If the administrator has since installed SQL, retry on reopen.
+  paint();
+  if(room&&!room.closed&&!pollInFlight&&!actionBusy)void poll();
+ }
+ function capture(){
+  const focus=document.activeElement?.dataset?.pv114Focus;
+  return {scroll:d.scrollTop||0,focus};
+ }
+ function restore(s){
+  d.scrollTop=s.scroll;
+  if(s.focus){const target=[...d.querySelectorAll('[data-pv114-focus]')].find(x=>x.dataset.pv114Focus===s.focus);target?.focus({preventScroll:true})}
+ }
+ function section(parent,title){const s=el('section','',parent,'pv114PartySection');el('h3',title,s);return s}
+ function songLabel(s){return String(s?.title||'Video guardado')}
+ function paint(){
+  resetAccount();const s=capture();d.replaceChildren();
+  const head=el('div','',d,'pv114PartyHeader');el('h2','Popular Fiesta',head);button('Cerrar ×',()=>d.close(),head,'','close');
+  status=el('p','',d,'pv114PartyStatus');status.setAttribute('role','status');
+  if(!syncUser){
+   setStatus('Inicia sesión gratis para crear una fiesta o participar.');
+   button('Mi cuenta',()=>{d.close();vm36Open(false)},d,'primary');painted='guest';restore(s);return;
+  }
+  if(!room){
+   const f=el('div','',d,'pv114JoinForm');
+   const alias=field('input','Tu alias',lobby.alias,f,v=>lobby.alias=v);alias.maxLength=40;
+   const name=field('input','Nombre de la fiesta',lobby.name,f,v=>lobby.name=v);name.maxLength=80;
+   const modeSelect=field('select','Tipo de fiesta','',f,()=>{});modeSelect.append(new Option('Controlada · el anfitrión aprueba','true'),new Option('Libre · todos pueden proponer','false'));modeSelect.value=String(lobby.controlled);modeSelect.onchange=()=>lobby.controlled=modeSelect.value==='true';
+   button('Crear fiesta',()=>action('create',{title:name.value,alias:alias.value,controlled:modeSelect.value==='true'},null),f,'primary','create');
+   const join=section(d,'¿Tienes una invitación?');
+   const code=field('input','Código de invitación',lobby.code,join,v=>lobby.code=v);
+   button('Unirse',()=>{
+    let value=code.value.trim();try{value=new URL(value).searchParams.get('fiesta')||value}catch{}
+    action('join',{alias:alias.value},value);
+   },join,'','join');
+   const previous=savedRoom();if(previous)button('Recuperar última fiesta',()=>action('read',{},previous),join,'','resume');
+   painted='lobby';restore(s);return;
+  }
+  const songs=pv114PartySongs(room),approved=songs.filter(x=>x.approved),social=room.social&&typeof room.social==='object'?room.social:null;
+  const hero=el('div','',d,'pv114RoomHero');el('h3',room.title||'Fiesta',hero);
+  el('p',(room.host?'Anfitrión':'Invitado')+' · '+room.members+' participantes · '+(room.closed?'Finalizada':room.controlled?'Controlada':'Libre'),hero,'pv114RoomMeta');
+  const playing=songs.find(x=>x.video===room.current);
+  el('p',playing?'▶ Sonando: '+songLabel(playing):'Todavía no hay una canción anunciada',hero);
+  const actions=el('div','',hero,'pv114PartyActions');
+  const link=new URL(location.href);link.search='';link.hash='';link.searchParams.set('fiesta',room.id);
+  button('Copiar invitación',async()=>{try{await navigator.clipboard.writeText(link.href);setStatus('Invitación copiada')}catch{setStatus(link.href)}},actions,'','copy');
+  button('WhatsApp',()=>window.open('https://wa.me/?text='+encodeURIComponent('Únete a mi fiesta: '+link.href),'_blank','noopener'),actions,'','whatsapp');
+  button('Actualizar',act('read'),actions,'','refresh');
+  button('Otra fiesta',other,actions,'','other');
+  if(!room.closed){
+   button('Buscar y proponer música',()=>{d.close();go('search');nav45('party',open);$('q').focus();msg('Busca música y pulsa 🎉 en el resultado para proponerla.')},actions,'primary','propose');
+  }
+  if(room.host){
+   const host=el('details','',d,'pv114HostTools');host.open=hostExpanded;
+   host.ontoggle=()=>{if(host.isConnected)hostExpanded=host.open};
+   el('summary','Opciones del anfitrión',host);
+   const tools=el('div','',host,'pv114PartyActions');
+   if(!room.closed){
+    button(room.controlled?'Cambiar a libre':'Cambiar a controlada',act('mode',{controlled:!room.controlled}),tools,'','mode');
+    button('Finalizar fiesta',()=>{if(confirm('¿Finalizar fiesta?'))action('close')},tools,'','finish');
+   }
+   if(approved.length)button('Guardar lista en mi biblioteca',()=>saveParty(approved),tools,'','save');
+  }
+  if(social){
+   const react=section(d,'Reacciones');
+   const emojis=[['heart','❤️','Me encanta'],['fire','🔥','Fuego'],['clap','👏','Aplausos'],['dance','💃','A bailar'],['star','⭐','Excelente']];
+   const strip=el('div','',react,'pv114Reactions');
+   for(const [key,emoji,label] of emojis){
+    const count=Math.max(0,Number(social.reactions?.[key])||0),mine=social.myReaction===key;
+    const b=button(emoji+' '+count,act('react',{reaction:mine?null:key}),strip,'pv114Reaction','react:'+key);b.setAttribute('aria-pressed',String(mine));b.setAttribute('aria-label',label+', '+count+' reacciones');b.disabled=!!room.closed;
+   }
+   const ranking=pv114PartyRank(room);
+   if(ranking.length){
+    const rank=section(d,'Más votadas');
+    ranking.slice(0,3).forEach((x,i)=>{const item=el('div','',rank,'pv114Rank');el('span',(i+1)+'. '+songLabel(x.song)+(x.song.approved?'':' · Pendiente'),item);el('span','♥ '+x.votes,item)});
+   }
+  }else if(mode==='legacy'&&room.host){
+   el('p','Votos y dedicatorias disponibles al activar Fiesta 2.0 en Supabase.',d,'pv114Muted');
+  }
+  const queueSection=section(d,'Canciones de la fiesta');
+  el('p',approved.length+' listas · '+(songs.length-approved.length)+' pendientes',queueSection,'pv114RoomMeta');
+  if(social&&songs.length>1){
+   const toggles=el('div','',queueSection,'pv114PartyActions');
+   for(const [value,label] of [['queue','En cola'],['votes','Por votos']]){
+    const b=button(label,()=>{tabMode=value;paint()},toggles,'','sort:'+value);b.setAttribute('aria-pressed',String(tabMode===value));b.title='Cambiar la visualización, no el orden de reproducción'
+   }
+  }
+  const display=tabMode==='votes'&&social?[...songs].sort((a,b)=>pv114PartyVotes(room,b.video).count-pv114PartyVotes(room,a.video).count):songs;
+  if(!display.length)el('p','Todavía no hay canciones. Propón la primera.',queueSection,'pv114Muted');
+  for(const song of display){
+   const line=el('div','',queueSection,'pv114SongRow');line.dataset.current=String(song.video===room.current);
+   const img=el('img','',line,'pv114SongArt');img.src='https://i.ytimg.com/vi/'+song.video+'/mqdefault.jpg';img.alt='';img.loading='lazy';img.decoding='async';img.onerror=()=>{img.removeAttribute('src')};
+   const info=el('div','',line,'pv114SongText');el('strong',songLabel(song),info);el('small',[song.artist,song.alias?'Por '+song.alias:'',song.video===room.current?'Sonando':song.approved?'':'Pendiente'].filter(Boolean).join(' · '),info);
+   const tools=el('div','',line,'pv114PartyRowActions');
+   if(social){
+    const v=pv114PartyVotes(room,song.video);
+    const vote=button((v.mine?'♥':'♡')+' '+v.count,act('vote',{video:song.video,liked:!v.mine}),tools,'pv114Vote','vote:'+song.video);vote.setAttribute('aria-pressed',String(v.mine));vote.setAttribute('aria-label',(v.mine?'Quitar voto de ':'Votar por ')+songLabel(song)+', '+v.count+' votos');vote.disabled=!!room.closed;
+   }
+   if(room.host&&!room.closed){
+    if(song.approved)button('▶',()=>playParty(song),tools,'primary','play:'+song.video).setAttribute('aria-label','Reproducir '+songLabel(song));
+    else button('Aceptar',act('approve',{video:song.video}),tools,'','approve:'+song.video);
+    const position=songs.indexOf(song);
+    if(position>0&&tabMode==='queue')button('↑',act('move',{video:song.video,other:songs[position-1].video}),tools,'','move:'+song.video).setAttribute('aria-label','Subir '+songLabel(song));
+    button('×',act('remove',{video:song.video}),tools,'','remove:'+song.video).setAttribute('aria-label','Quitar '+songLabel(song));
+   }
+  }
+  if(social){
+   const dedication=section(d,'Dedicatorias');
+   if(!room.closed){
+    const f=el('div','',dedication,'pv114DedicationForm');
+    const select=field('select','Dedicar una canción (opcional)','',f,v=>draftVideo=v);
+    select.append(new Option('Dedicatoria general',''),...approved.map(s=>new Option(songLabel(s),s.video)));
+    select.value=approved.some(s=>s.video===draftVideo)?draftVideo:'';
+    select.onchange=()=>draftVideo=select.value;
+    const text=field('textarea','Tu dedicatoria',draftText,f,v=>draftText=v);text.maxLength=160;text.rows=2;
+    button('Enviar dedicatoria',()=>{const message=text.value.trim();if(!message){setStatus('Escribe una dedicatoria para enviar.');text.focus();return}action('dedicate',{message,video:select.value||null},room.id,()=>{draftText='';draftVideo='';})},f,'primary','dedicate');
+   }
+   const items=Array.isArray(social.dedications)?social.dedications:[];
+   if(!items.length)el('p','Aún no hay dedicatorias.',dedication,'pv114Muted');
+   for(const item of items){
+    const card=el('article','',dedication,'pv114Dedication');el('strong',item.alias||'Participante',card);el('p',item.message,card);if(item.title)el('small','Para la canción: '+item.title,card);
+    if(!room.closed&&(room.host||item.mine))button('Retirar',act('remove_dedication',{id:item.id}),card,'','dedication:'+item.id);
+   }
+  }
+  painted=JSON.stringify([mode,room]);restore(s);
+ }
+ function playParty(song){
+  if(!room?.host||room.closed||!song.approved||owner!==syncUser||epoch!==syncEpoch)return;
+  if(!vm36Allowed()){setStatus('Inicia sesión para reproducir');return}
+  const items=pv114PartySongs(room).filter(x=>x.approved).map(pv114PartyTrack).filter(Boolean),track=items.find(t=>t.video===song.video);
+  if(!track)return;
+  // This is a real user selection; only the existing official player is used.
+  // The polling loop announces the video only after actual playback begins.
+  d.close();
+  pv111WithMode('direct',()=>{
+   // Start the selected room's queue without toggling a playing video off.
+   shuffling=false;repeatOne=false;audio.loop=lv.loop=false;
+   if(current===track.id&&!$('ytpanel').hidden){
+    queue=items;refreshQueue();if(!videoPlaying)toggle();expand44(true);
+   }else selectVideo51(track,items);
+  });
+ }
+ async function saveParty(approved){
+  if(actionBusy)return;
+  const ownerAtSave=syncUser,epochAtSave=syncEpoch,generation=context;actionBusy=true;
+  try{
+   if(!db)throw Error('Biblioteca no disponible');
+   const title=pv94CleanName(room.title)||'Fiesta',catalog=pv94TrackMap();
+   const items=approved.map(pv114PartyTrack).filter(Boolean).map(t=>catalog.get(t.id)||t);
+   if(!items.length){setStatus('No hay canciones aprobadas');return}
+   await pv93PutMany(items);if(ownerAtSave!==syncUser||epochAtSave!==syncEpoch||generation!==context)return;
+   let l=pv94FindList(title);if(!l){l={id:crypto.randomUUID(),name:title,ids:[]};state.lists.push(l);window.vm37Event?.('list')}
+   const known=pv94TrackMap();for(const t of items)known.set(t.id,t);tracks=[...known.values()];
+   const added=quickInsert29(l,items.map(t=>t.id));save();for(let i=0;i<added;i++)window.vm37Event?.('song');load();setStatus(added?added+' canciones guardadas':'La lista ya está guardada');
+  }catch(e){setStatus(errText(e))}finally{actionBusy=false}
+ }
+ let old=row;row=function(t,r,a){
+  old(t,r,a);const normalized=pv112NormalizeTrack(t);
+  if(!room||room.closed||owner!==syncUser||epoch!==syncEpoch||!pv112ExactId(normalized?.video))return;
+  const roomAtRender=room.id,epochAtRender=epoch;
+  const b=button('🎉',()=>{
+   if(!room||room.id!==roomAtRender||room.closed||owner!==syncUser||epochAtRender!==syncEpoch){msg('Abre la fiesta actual antes de proponer música.');return}
+   return action('add',{video:normalized.video,title:normalized.title,artist:normalized.artist},roomAtRender,data=>msg('Propuesta enviada a '+data.title),true)
+  },r.lastElementChild);
+  b.title='Proponer a la fiesta';b.setAttribute('aria-label',b.title)
+ };
+ const nav=button('♫ Listas',()=>go('lists'),document.querySelector('.player nav'));nav.id='navlists';
+ const home=button('🎉 Fiesta',open,$('welcome').querySelector('.quick'));home.style.background='#753dbb';
+ function editing(){return d.contains(document.activeElement)&&document.activeElement?.matches('input,textarea,select,[contenteditable="true"]')}
+ async function poll(){
+  if(document.hidden)return;
+  if(resetAccount()&&d.open)paint();
+  if(!room||room.closed||actionBusy||pollInFlight)return;
+  const announce=pv114PartyAnnouncement(room,current,videoPlaying);
+  // No network polling for an idle closed dialog; host playback can still announce.
+  if(!d.open&&!announce)return;
+  const generation=context;
+  const work=(async()=>{
+   try{
+    await request(announce?'playing':'read',announce?{video:announce}:{});
+    if(generation===context&&d.open&&JSON.stringify([mode,room])!==painted&&!editing())paint()
+   }catch{}
+  })();
+  pollInFlight=work;try{await work}finally{if(pollInFlight===work)pollInFlight=null}
+ }
+ setInterval(()=>{void poll()},5000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)void poll()});
+ d.addEventListener('focusout',()=>{if(d.open)queueMicrotask(()=>{if(d.open&&!actionBusy&&!editing()&&room&&JSON.stringify([mode,room])!==painted)paint()})});
+ if(new URLSearchParams(location.search).has('fiesta'))open();
 })();
 </script><script id="v44script">
 function expand44(force){const on=typeof force==='boolean'?force:!document.body.classList.contains('video44');document.body.classList.toggle('video44',on&&!$('ytpanel').hidden);$('expand44').textContent=document.body.classList.contains('video44')?'Reducir ⛶':'Ampliar ⛶';}
@@ -3137,6 +3498,62 @@ function pv99AskRemove(track,list,fromQueue){
  const oldShowArt=showArt;showArt=function(t,...args){const result=oldShowArt.call(this,t,...args);if(t?.id)document.documentElement.style.setProperty('--pv113-glow',pv113Hash(t.artist||t.id)%360);return result};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
  refresh();
+})();
+
+</script>
+<script id="pv114Cinema">
+// Cinema 2.0: this layer only changes the app's surrounding layout;
+// the official iframe, its controls and its playback lifecycle stay intact.
+(()=>{
+ const body=document.body,player=document.querySelector('.player'),panel=$('ytpanel'),details=$('queuePanel30');
+ const bar=panel?.querySelector(':scope > .line'),host=player?.firstElementChild;
+ if(!panel||!details||!bar||!host)return;
+ const button=(text,label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;return b};
+ const expanded=()=>body.classList.contains('video44')&&!panel.hidden;
+ const active=()=>body.classList.contains('pv114CinemaFocus');
+ let savedQueue=false;
+ const toolbar=document.createElement('div');toolbar.id='pv114CinemaToolbar';toolbar.hidden=true;toolbar.setAttribute('role','group');toolbar.setAttribute('aria-label','Controles del modo cine');
+ const enter=button('Solo video','Ampliar el video y compactar los controles',()=>setFocus(true));enter.id='pv114CinemaButton';enter.setAttribute('aria-pressed','false');bar.append(enter);
+ const restore=button('‹ Controles','Volver a los controles del reproductor',()=>setFocus(false,true));
+ const previous=button('⏮','Canción anterior',()=>pv111UserStep(-1));
+ const playback=button('▶','Reproducir o pausar',()=>toggle());
+ const next=button('⏭','Siguiente canción',()=>pv111UserStep(1));
+ const title=document.createElement('span');title.id='pv114CinemaTitle';
+ const queueButton=button('Cola','Abrir cola de reproducción',()=>{setFocus(false,false);if(!details.hidden){details.open=true;details.querySelector('summary')?.focus({preventScroll:true})}});
+ toolbar.append(restore,title,previous,playback,next,queueButton);host.append(toolbar);
+ function setFocus(yes,restoreQueue=false){
+  if(yes){
+   if(!expanded()||active())return;
+   savedQueue=details.open;
+   if(details.open)details.open=false;
+   body.classList.add('pv114CinemaFocus');
+  }else{
+   if(!active())return;
+   body.classList.remove('pv114CinemaFocus');
+   if(restoreQueue&&expanded()&&!details.hidden)details.open=savedQueue;
+   savedQueue=false;
+  }
+  toolbar.hidden=!active();enter.setAttribute('aria-pressed',String(active()));
+  if(yes)restore.focus({preventScroll:true});else if(expanded()&&restoreQueue)enter.focus({preventScroll:true});
+ }
+ function reconcile(){
+  if(!expanded()&&active())setFocus(false,false);
+  const trackTitle=$('now')?.textContent||'';
+  if(title.textContent!==trackTitle)title.textContent=trackTitle;
+  queueButton.disabled=details.hidden;
+  const playing=!!videoPlaying;const label=playing?'⏸':'▶';if(playback.textContent!==label)playback.textContent=label;
+  playback.setAttribute('aria-label',playing?'Pausar':'Reproducir');
+ }
+ if(typeof MutationObserver==='function'){
+  const watcher=new MutationObserver(reconcile);
+  watcher.observe(body,{attributes:true,attributeFilter:['class']});
+  watcher.observe(panel,{attributes:true,attributeFilter:['hidden']});
+  watcher.observe(details,{attributes:true,attributeFilter:['hidden']});
+  const now=$('now');if(now)watcher.observe(now,{childList:true,characterData:true,subtree:true});
+  const play=$('playbtn');if(play)watcher.observe(play,{childList:true,characterData:true,subtree:true});
+ }
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active())setFocus(false,true)});
+ reconcile();
 })();
 
 </script>
