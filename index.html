@@ -1,4 +1,4 @@
-<!doctype html><html lang="es" class="pv106Boot pv106NoMotion"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="115-dev">
+<!doctype html><html lang="es" class="pv106Boot pv106NoMotion"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PopularVideo by Aprendeya</title><meta name="app-version" content="116-dev">
 
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" as="script">
 <script id="pv106BootGuard">
@@ -1322,6 +1322,26 @@ function pv104StopWatch(s){
  if(s.pv104Timer!=null){clearTimeout(s.pv104Timer);s.pv104Timer=null}
  s.pv104Slow=false;
 }
+const pv116Events=[];
+function pv116Trace(event,s,code=null){
+ try{
+  const p=s?.player;
+  let position=null,count=null,status=null;
+  try{const a=p?.getPlaylist?.();if(Array.isArray(a))count=a.length}catch{}
+  try{const i=p?.getPlaylistIndex?.();if(Number.isInteger(i)&&i>=0)position=i+1}catch{}
+  try{const n=p?.getPlayerState?.();if(Number.isInteger(n))status=n}catch{}
+  const index=queue.findIndex(x=>x.id===current);
+  const row={time:Date.now(),event,visibility:document.hidden?'oculta':'visible',mode:s?.plan?.native?'lista':s?.plan?.direct?'individual':'otro',position:index>=0?index+1:null,total:queue.length,playerPosition:position,playerTotal:count,state:status,code:Number.isInteger(code)?code:null};
+  const last=pv116Events[pv116Events.length-1];
+  if(last&&Object.keys(row).filter(k=>k!=='time').every(k=>last[k]===row[k]))return;
+  pv116Events.push(row);if(pv116Events.length>100)pv116Events.shift();
+ }catch{}
+}
+function pv116Report(){
+ if(!pv116Events.length)return 'Sin eventos de reproducción en esta sesión.';
+ return ['PopularVideo V116 · diagnóstico local', 'Estado: -1 sin iniciar, 0 finalizado, 1 reproduciendo, 2 pausa, 3 cargando, 5 preparado.',
+  ...pv116Events.map(r=>new Date(r.time).toLocaleTimeString('es-CL')+' | '+r.event+' | '+r.visibility+' | '+r.mode+' | cola '+(r.position??'—')+'/'+r.total+' | player '+(r.playerPosition??'—')+'/'+(r.playerTotal??'—')+' | estado '+(r.state??'—')+(r.code===null?'':' | código '+r.code))].join('\n');
+}
 // V111: a click in the queue selects its actual video ID, not a possibly
 // desynchronised provider playlist index. Mobile behaviour is unchanged.
 let pv111Mode=null;
@@ -1496,6 +1516,7 @@ function pv944ScheduleEnd(s,player){
   if(!vm36Allowed()){vm36Refresh();return}
   try{
    if(player.getPlayerState()!==0)return;
+   pv116Trace('respaldo visible',s);
    let actual;try{actual=player.getPlaylist()}catch{actual=null}const next=pv944Next(s,endedId,actual);
    if(!next){s.ended=true;if(!plan.loop)$('videoStatus').textContent='Fin de la cola de reproducción.';return}
    s.ended=true;
@@ -1532,7 +1553,8 @@ function pv92Show(t){
 function pv92Load(s,plan,position,autoplay,seeded=false){
  if(!plan||!Array.isArray(plan.ids)||!plan.ids.length||!plan.ids.every(pv112ExactId)||!Number.isInteger(plan.index)||plan.index<0||plan.index>=plan.ids.length)throw Error('Referencia de video inválida');
  position=Number.isFinite(position)&&position>=0?position:0;
- pv944CancelEnd(s);s.plan=plan;s.ended=false;s.started=false;s.failed=false;s.loading=true;s.autoplay=autoplay;s.requested=plan.group[plan.index];s.pv105Paused=!autoplay;s.pv105Blocked=false;
+ pv944CancelEnd(s);s.plan=plan;s.pv116Pending=null;s.ended=false;s.started=false;s.failed=false;s.loading=true;s.autoplay=autoplay;s.requested=plan.group[plan.index];s.pv105Paused=!autoplay;s.pv105Blocked=false;
+ pv116Trace(autoplay?'cargar lista':'preparar lista',s);
  if(autoplay)pv104Watch(s);else{pv104StopWatch(s);s.loading=false}
  // Updating the queue must not resume a song the user paused.
  if(plan.direct){
@@ -1642,8 +1664,10 @@ function pv105State(s,player,status){
     const track=pv92Track(s,player),actualId=pv107VideoId(player);const token=s.token;
     // A queued event from the old playlist index must not replace the latest selection.
     if(s.pv102Target&&(track&&track.id!==s.pv102Target||actualId&&actualId!==s.requested?.video))return;
+    pv116Trace('evento',s,status);
     if(status===1){
      pv944CancelEnd(s);if(!track)return;
+     s.pv116Pending=null;
      pv104StopWatch(s);s.pv104Technical=false;s.pv102Target=null;s.pv105Paused=false;s.pv105Blocked=false;
      if(!vm36Allowed()){vm36Refresh();return}
      const recovered=pv97LearnTrack(track,player),needsQueue=current!==track.id||recovered||!s.started||s.loading||s.lastStarted!==track.id;
@@ -1651,7 +1675,12 @@ function pv105State(s,player,status){
      s.started=true;s.ended=false;s.failed=false;s.loading=false;videoPlaying=true;syncPlay();
      window.vmStoryStart?.(track,token);
      if(s.lastStarted!==track.id){s.lastStarted=track.id;window.vm37Event?.('started');recordHistory(track.id)}
-     if(needsQueue)refreshQueue();
+     if(needsQueue){
+      // Updating the whole queue is visual work, not required for native
+      // advancement. Defer it until the user actually returns to the page.
+      if(document.hidden&&s.plan?.native)s.pv116RefreshQueue=true;
+      else{s.pv116RefreshQueue=false;refreshQueue()}
+     }
      const duration=Number(player.getDuration());$('videoStatus').textContent=duration>0?'Duración: '+Math.floor(duration/60)+':'+String(Math.floor(duration%60)).padStart(2,'0'):'';
     }else{
      videoPlaying=false;syncPlay();
@@ -1659,9 +1688,16 @@ function pv105State(s,player,status){
      if(status===-1&&!s.started&&!s.failed&&!s.pv104Slow&&!s.pv105Blocked)$('videoStatus').textContent='Preparando video… Si aparece ▶, tócalo.';
      if(status===3){
       pv944CancelEnd(s);
-      if(!s.loading&&track&&track.id!==current){s.requested=track;pv92Show(track);s.loading=true;s.started=false;s.ended=false;refreshQueue();$('videoStatus').textContent='Cargando '+track.title+'…';pv104Watch(s)}
+      if(!s.loading&&track&&track.id!==current){
+       if(s.plan?.native&&s.started&&s.lastStarted===current&&!s.pv102Target){
+        // A buffering notification is not proof that the next song played.
+        // If the provider ends on the previous video, the confirmed index
+        // remains available for a normal visible-only continuation.
+        s.pv116Pending=track.id;$('videoStatus').textContent='Preparando siguiente canción…';
+       }else{s.requested=track;pv92Show(track);s.loading=true;s.started=false;s.ended=false;refreshQueue();$('videoStatus').textContent='Cargando '+track.title+'…';pv104Watch(s)}
+      }
      }
-     if(status===0)pv105ConfirmedEnd(s,player);
+     if(status===0){s.pv116Pending=null;pv105ConfirmedEnd(s,player)}
     }
 
 }
@@ -1682,14 +1718,14 @@ async function playVideo(t,a,force=false,parameterRecovery=false){
   if(!pv112ExactId(initialVideo))throw Error('Referencia inválida');
   videoPlayer=new YT.Player(host,{videoId:initialVideo,playerVars:{autoplay:0,playsinline:1,controls:1,origin:location.origin},events:{
    onReady:e=>{if(!alive())return;s.player=e.target;s.ready=true;try{e.target.setVolume(Number($('volume17').value))}catch{}try{pv92Load(s,pv92Plan(s.requested,queue),0,true,true)}catch{s.pv104Technical=true;pv104Fail(s,s.requested||t,'conexión')}},
-   onAutoplayBlocked:()=>{if(!alive())return;s.pv105Blocked=true;pv944CancelEnd(s);pv104StopWatch(s);s.ended=true;s.loading=false;s.autoplay=false;videoPlaying=false;syncPlay();const actual=pv92Track(s,s.player);$('videoStatus').textContent=actual?.id===current?'Pulsa Escuchar o el botón ▶ del video para iniciar. El navegador requiere tu toque.':'Pulsa Escuchar para iniciar la canción seleccionada. El navegador requiere tu toque.'},
+   onAutoplayBlocked:()=>{if(!alive())return;pv116Trace('reproducción automática bloqueada',s);s.pv105Blocked=true;pv944CancelEnd(s);pv104StopWatch(s);s.ended=true;s.loading=false;s.autoplay=false;videoPlaying=false;syncPlay();const actual=pv92Track(s,s.player);$('videoStatus').textContent=actual?.id===current?'Pulsa Escuchar o el botón ▶ del video para iniciar. El navegador requiere tu toque.':'Pulsa Escuchar para iniciar la canción seleccionada. El navegador requiere tu toque.'},
    onStateChange:e=>{if(alive())pv105State(s,e.target,e.data)},
    onError:e=>{
     if(!alive())return;
     const reported=pv92Track(s,e.target),actualId=pv107VideoId(e.target);
     if(s.pv102Target&&(reported&&reported.id!==s.pv102Target||actualId&&actualId!==s.requested?.video))return;
     const track=reported||(!s.started?s.requested:null);
-    s.pv112LastError=Number(e.data);
+    s.pv112LastError=Number(e.data);pv116Trace('error del reproductor',s,s.pv112LastError);
     // One bounded technical repair for the desktop invalid-parameter error,
     // only while the user's selected video is still pending. Not an autoplay
     // workaround, never used for restricted, private or deleted videos.
@@ -1712,8 +1748,10 @@ function setVolume17(){let v=Number($('volume17').value);audio.volume=v/100;try{
 setInterval(pv105CheckEnd,1800);
 function pv115Visibility(){
  const s=pv92Session;
+ if(s)pv116Trace(document.hidden?'salida de ventana':'regreso a ventana',s);
  if(document.hidden){if(s)pv944CancelEnd(s);return}
  pv105CheckEnd();
+ if(s===pv92Session&&s?.pv116RefreshQueue){s.pv116RefreshQueue=false;refreshQueue()}
 }
 document.addEventListener('visibilitychange',pv115Visibility);
 window.addEventListener('pageshow',pv115Visibility);
@@ -2181,7 +2219,20 @@ let adminEpoch=0,adminBusy=false,adminRetry=null;
 async function checkAdmin(){if(!c||!u||adminBusy)return;const epoch=adminEpoch;adminBusy=true;const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),8000);try{const r=await c.rpc('vm39_is_admin').abortSignal(controller.signal);if(epoch!==adminEpoch)return;if(r.error)throw r.error;visibleAdmin(r.data===true);if(ab.hidden&&d.open)d.close();}catch(e){console.warn('Videomusic: verificación administrativa pendiente',e.code||e.name)}finally{clearTimeout(timeout);if(epoch===adminEpoch)adminBusy=false}}
 window.vm37Auth=(client,user)=>{const changed=u?.id!==user?.id;c=client;u=user;ready=true;if(changed||!u){adminEpoch++;adminBusy=false;visibleAdmin(false);if(d.open)d.close();}clearTimeout(adminRetry);adminRetry=setTimeout(()=>{adminRetry=null;if(u)checkAdmin();window.vm37Event('visit');pv96Pulse(changed)},0)};
 setInterval(()=>{if(!document.hidden)checkAdmin()},5000);window.addEventListener('focus',checkAdmin);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAdmin()});
-let panelEpoch=0;async function panel(){if(!u||ab.hidden)return;const request=++panelEpoch;d.replaceChildren();d.style.width='min(94vw,1050px)';d.style.maxHeight='88dvh';d.className='pvAdminPanel';const add=(tag,text,parent=d)=>{let e=document.createElement(tag);e.textContent=text;parent.append(e);return e};add('h2','Centro de administración');let close=add('button','Cerrar');close.onclick=()=>d.close();let refresh=add('button','Actualizar');refresh.onclick=panel;if(!d.open)d.showModal();let id=u?.id;let loading=add('p','Consultando estadísticas…');try{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);let [r,users,extra,visits]=await Promise.allSettled([c.rpc('vm37_stats').abortSignal(controller.signal),c.rpc('vm38_users').abortSignal(controller.signal),c.rpc('vm38_extra').abortSignal(controller.signal),c.rpc('vm96_visit_stats').abortSignal(controller.signal)]).then(results=>results.map(x=>x.status==='fulfilled'?x.value:{error:x.reason||true,data:null})).finally(()=>clearTimeout(timer));if(u?.id!==id||!d.open||request!==panelEpoch)return;loading.remove();add('small','Consulta realizada: '+new Date().toLocaleString('es-CL',{timeZone:'America/Santiago'}));if(r.error||users.error||extra.error)add('p','Algunos datos no están disponibles. Actualiza para reintentar. Los guiones no representan cero.');pv96RenderVisitStats(add,visits,r.error?null:r.data);add('h3','Actividad y cuentas');let grid=add('div','');grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:16px 0';let labels={registered:'Cuentas confirmadas',new_today:'Nuevos registros hoy',active_today:'Usuarios activos hoy',guests_today:'Navegadores invitados hoy',plays:'Solicitudes acumuladas',shares:'Enlaces creados',lists:'Listas creadas registradas',songs:'Canciones agregadas (V38)',started:'Videos iniciados (V38)'};let data={...(r.error?{}:r.data),...(extra.error?{}:extra.data)};let colors=['#753dbb','#18794e','#245b91','#80600c','#b92e48'];Object.entries(labels).forEach(([k,v],i)=>{let card=add('div','',grid);card.style.cssText='padding:14px;border-radius:12px;background:'+colors[i%colors.length];add('small',v,card);add('h2',String(data[k]??'—'),card)});add('small','Cuentas activas: cuentas distintas con eventos hoy. Invitados: identificadores de navegador distintos; no se suman como personas únicas. Día según horario de Chile.');add('h3','Usuarios registrados');const directory=Array.isArray(users.data)&&!users.error?users.data:null;if(directory){const confirmed=directory.filter(x=>x.confirmed===true).length;const pending=directory.filter(x=>x.confirmed===false).length;const recent=directory.filter(x=>x.recent===true).length;add('p',`${directory.length} cuentas en directorio · ${confirmed} confirmadas · ${pending} pendientes · ${recent} con actividad reciente`);if(!r.error&&r.data?.registered!=null&&Number(r.data.registered)!==confirmed)add('p','Aviso: el total confirmado no coincide con el directorio en esta consulta. Actualiza para verificar.');}let search=add('input','');search.placeholder='Buscar nombre o correo';search.setAttribute('aria-label','Buscar usuarios');let wrap=add('div','');wrap.style.overflowX='auto';let table=add('table','',wrap);table.style.cssText='width:100%;border-collapse:collapse;text-align:left';let head=add('tr','',table);['Nombre','Correo','Registro','Último ingreso','Última actividad','Estado reciente','Confirmación'].forEach(x=>add('th',x,head));let fmt=x=>x?new Date(x).toLocaleString('es-CL',{timeZone:'America/Santiago'}):'—';let rows=[];if(directory&&directory.length===0)add('p','No hay cuentas en el directorio.');if(users.error)add('p','No se pudo consultar el directorio de usuarios.');for(let x of (directory||[])){let tr=add('tr','',table);[x.name,x.email,fmt(x.created),fmt(x.last_login),fmt(x.last_activity),x.recent?'Activo recientemente':x.last_activity?'Sin actividad reciente':'Sin datos',x.confirmed?'Confirmada':'Pendiente'].forEach(v=>{let td=add('td',v||'—',tr);td.style.cssText='padding:8px;border-bottom:1px solid #514460'});rows.push([tr,(x.name+' '+x.email).toLowerCase()])}let count=add('small',directory?`${rows.length} cuentas visibles`:'Directorio no disponible');search.oninput=()=>{let n=0;rows.forEach(([tr,key])=>{tr.hidden=!key.includes(search.value.trim().toLowerCase());if(!tr.hidden)n++});if(directory)count.textContent=`${n} de ${rows.length} cuentas visibles`;};add('h3','Actividad diaria · últimos 30 días');let max=Math.max(1,...(r.data?.daily||[]).map(x=>x.users));for(let x of r.data?.daily||[]){add('p',x.day+' · '+x.users+' usuarios');let bar=add('div','');bar.style.cssText='height:10px;border-radius:5px;background:#a78bfa;width:'+100*x.users/max+'%'}add('small','Activo recientemente: actividad registrada en los últimos 3 minutos. No equivale a conexión en tiempo real. Los eventos son registros del navegador, no una medición auditada de personas o escuchas completas.');}catch(e){if(d.open&&request===panelEpoch&&u?.id===id){if(!loading.isConnected)d.append(loading);loading.textContent='No se pudieron consultar las estadísticas. Código: '+(e.message||'conexión')+'. Presiona Actualizar.'}}}ab.onclick=()=>{ab.closest('dialog')?.close();panel()};
+let panelEpoch=0;async function panel(){if(!u||ab.hidden)return;const request=++panelEpoch;d.replaceChildren();d.style.width='min(94vw,1050px)';d.style.maxHeight='88dvh';d.className='pvAdminPanel';const add=(tag,text,parent=d)=>{let e=document.createElement(tag);e.textContent=text;parent.append(e);return e};add('h2','Centro de administración');let close=add('button','Cerrar');close.onclick=()=>d.close();let refresh=add('button','Actualizar');refresh.onclick=panel;
+ const diagnostics=add('button','Diagnóstico de reproducción');diagnostics.type='button';
+ diagnostics.onclick=()=>{
+  let box=d.querySelector('#pv116Diagnostic');
+  if(!box){box=add('section','');box.id='pv116Diagnostic';const help=add('small','Registro temporal de esta sesión. No contiene canciones, correos ni datos de cuenta.',box);
+   const pre=add('pre','',box);pre.style.cssText='white-space:pre-wrap;overflow:auto;max-height:45vh;word-break:break-word;background:#171520;border:1px solid #574865;padding:12px;border-radius:10px;text-align:left';
+   const copy=add('button','Copiar diagnóstico',box);copy.type='button';
+   copy.onclick=async()=>{try{await navigator.clipboard.writeText(pre.textContent);copy.textContent='Copiado'}catch{copy.textContent='Selecciona el texto para copiarlo'}};
+   const dismiss=add('button','Cerrar diagnóstico',box);dismiss.type='button';dismiss.onclick=()=>box.remove();
+   diagnostics.after(box)
+  }
+  box.querySelector('pre').textContent=pv116Report();
+ };
+ if(!d.open)d.showModal();let id=u?.id;let loading=add('p','Consultando estadísticas…');try{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);let [r,users,extra,visits]=await Promise.allSettled([c.rpc('vm37_stats').abortSignal(controller.signal),c.rpc('vm38_users').abortSignal(controller.signal),c.rpc('vm38_extra').abortSignal(controller.signal),c.rpc('vm96_visit_stats').abortSignal(controller.signal)]).then(results=>results.map(x=>x.status==='fulfilled'?x.value:{error:x.reason||true,data:null})).finally(()=>clearTimeout(timer));if(u?.id!==id||!d.open||request!==panelEpoch)return;loading.remove();add('small','Consulta realizada: '+new Date().toLocaleString('es-CL',{timeZone:'America/Santiago'}));if(r.error||users.error||extra.error)add('p','Algunos datos no están disponibles. Actualiza para reintentar. Los guiones no representan cero.');pv96RenderVisitStats(add,visits,r.error?null:r.data);add('h3','Actividad y cuentas');let grid=add('div','');grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:16px 0';let labels={registered:'Cuentas confirmadas',new_today:'Nuevos registros hoy',active_today:'Usuarios activos hoy',guests_today:'Navegadores invitados hoy',plays:'Solicitudes acumuladas',shares:'Enlaces creados',lists:'Listas creadas registradas',songs:'Canciones agregadas (V38)',started:'Videos iniciados (V38)'};let data={...(r.error?{}:r.data),...(extra.error?{}:extra.data)};let colors=['#753dbb','#18794e','#245b91','#80600c','#b92e48'];Object.entries(labels).forEach(([k,v],i)=>{let card=add('div','',grid);card.style.cssText='padding:14px;border-radius:12px;background:'+colors[i%colors.length];add('small',v,card);add('h2',String(data[k]??'—'),card)});add('small','Cuentas activas: cuentas distintas con eventos hoy. Invitados: identificadores de navegador distintos; no se suman como personas únicas. Día según horario de Chile.');add('h3','Usuarios registrados');const directory=Array.isArray(users.data)&&!users.error?users.data:null;if(directory){const confirmed=directory.filter(x=>x.confirmed===true).length;const pending=directory.filter(x=>x.confirmed===false).length;const recent=directory.filter(x=>x.recent===true).length;add('p',`${directory.length} cuentas en directorio · ${confirmed} confirmadas · ${pending} pendientes · ${recent} con actividad reciente`);if(!r.error&&r.data?.registered!=null&&Number(r.data.registered)!==confirmed)add('p','Aviso: el total confirmado no coincide con el directorio en esta consulta. Actualiza para verificar.');}let search=add('input','');search.placeholder='Buscar nombre o correo';search.setAttribute('aria-label','Buscar usuarios');let wrap=add('div','');wrap.style.overflowX='auto';let table=add('table','',wrap);table.style.cssText='width:100%;border-collapse:collapse;text-align:left';let head=add('tr','',table);['Nombre','Correo','Registro','Último ingreso','Última actividad','Estado reciente','Confirmación'].forEach(x=>add('th',x,head));let fmt=x=>x?new Date(x).toLocaleString('es-CL',{timeZone:'America/Santiago'}):'—';let rows=[];if(directory&&directory.length===0)add('p','No hay cuentas en el directorio.');if(users.error)add('p','No se pudo consultar el directorio de usuarios.');for(let x of (directory||[])){let tr=add('tr','',table);[x.name,x.email,fmt(x.created),fmt(x.last_login),fmt(x.last_activity),x.recent?'Activo recientemente':x.last_activity?'Sin actividad reciente':'Sin datos',x.confirmed?'Confirmada':'Pendiente'].forEach(v=>{let td=add('td',v||'—',tr);td.style.cssText='padding:8px;border-bottom:1px solid #514460'});rows.push([tr,(x.name+' '+x.email).toLowerCase()])}let count=add('small',directory?`${rows.length} cuentas visibles`:'Directorio no disponible');search.oninput=()=>{let n=0;rows.forEach(([tr,key])=>{tr.hidden=!key.includes(search.value.trim().toLowerCase());if(!tr.hidden)n++});if(directory)count.textContent=`${n} de ${rows.length} cuentas visibles`;};add('h3','Actividad diaria · últimos 30 días');let max=Math.max(1,...(r.data?.daily||[]).map(x=>x.users));for(let x of r.data?.daily||[]){add('p',x.day+' · '+x.users+' usuarios');let bar=add('div','');bar.style.cssText='height:10px;border-radius:5px;background:#a78bfa;width:'+100*x.users/max+'%'}add('small','Activo recientemente: actividad registrada en los últimos 3 minutos. No equivale a conexión en tiempo real. Los eventos son registros del navegador, no una medición auditada de personas o escuchas completas.');}catch(e){if(d.open&&request===panelEpoch&&u?.id===id){if(!loading.isConnected)d.append(loading);loading.textContent='No se pudieron consultar las estadísticas. Código: '+(e.message||'conexión')+'. Presiona Actualizar.'}}}ab.onclick=()=>{ab.closest('dialog')?.close();panel()};
 const oldPlay=play;play=function(...a){if(vm36Allowed()&&a[0])window.vm37Event('play');return oldPlay.apply(this,a)};setInterval(()=>{if(!document.hidden||videoPlaying||!audio.paused){window.vm37Event('visit');pv96Pulse()}},60000);window.addEventListener('focus',()=>{window.vm37Event('visit');pv96Pulse()});window.addEventListener('online',()=>pv96Pulse());document.addEventListener('visibilitychange',()=>{if(!document.hidden)pv96Pulse()});let note=document.createElement('small');note.textContent='Estadísticas de uso: contamos ingresos mediante un identificador aleatorio de navegador y actividad agregada. El contador de invitados no solicita correo, nombre ni búsquedas.';note.style.cssText='display:block;padding:8px 14px;color:#b9a4e5';document.querySelector('main').append(note);
 })();
 </script><script>
@@ -2533,7 +2584,14 @@ function expand44(force){const on=typeof force==='boolean'?force:!document.body.
 function selectVideo51(t,items,fromRow=false){
  const alreadyExpanded=document.body.classList.contains('video44');
  if(t.video&&current===t.id&&!$('ytpanel').hidden&&!alreadyExpanded){expand44(true)}
- else{play(t,items);if(t.video&&current===t.id&&!$('ytpanel').hidden)expand44(true)}
+ else{
+  const s=pv92Session,group=items.map(pv112NormalizeTrack);
+  const folderStart=fromRow&&view.startsWith('list:')&&!pv107Mobile()&&t.video&&current!==t.id&&
+   s?.plan?.direct&&!s.pv115NativeRejected&&!repeatOne&&group.length>1&&group.every(x=>pv112ExactId(x?.video))&&
+   new Set(group.map(x=>x.video)).size===group.length;
+  if(folderStart)pv111WithMode('native',()=>play(t,items));else play(t,items);
+  if(t.video&&current===t.id&&!$('ytpanel').hidden)expand44(true)
+ }
  if(fromRow&&!alreadyExpanded&&t.video&&current===t.id&&!$('ytpanel').hidden&&view.startsWith('list:'))window.pv97OpenCinema?.();
 }
 </script>
